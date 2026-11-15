@@ -1859,14 +1859,21 @@ body[data-dsh-maid-atelier][data-maid-panel-page]
   pointer-events: none;
 }
 
-/* The page root only lifts; it must not carry the filter. `z-index: 2` clears
-   the stage (0), the sheet (1) and the trims (1), and the stacking context
-   traps nothing because host overlays portal to body. */
+/* The root clears the artwork without a filter that would trap fixed overlays.
+   Controls also use the base token as inverse ink, so it stays opaque here;
+   the column sheet owns the visible backdrop independently. */
 body[data-dsh-maid-atelier][data-maid-panel-page]
   [data-slot='main']
   > * {
   position: relative;
   z-index: 2;
+  --dsw-alias-bg-base: #f8faff;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme][data-maid-panel-page]
+  [data-slot='main']
+  > * {
+  --dsw-alias-bg-base: #0d193b;
 }
 
 /* Convert the host's header collapse into unitless progress: the page sheet

@@ -1,5 +1,7 @@
 # DSH Skin Manager
 
+当前适配 `dsh-external/mirror` 的 `177e67313e96cee3a0c47506e8e238cc8c2b0a8b`，管理请求使用 WebServer 的路由认证和 owner 身份参数。该构建与官方 `dsh-v0.2.2-rc.3` 标签的版本号相同，但官方标签尚未提供此路由接口；仅凭版本号不能判断是否适用。
+
 `skin-manager` 是常驻的通用皮肤管理模块。它在 DSH 设置页注册“皮肤管理”一级页面，并提供：
 
 - 从当前 Web profile 的依赖中发现所有带有效 `skin.json` 的皮肤；
