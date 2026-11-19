@@ -549,14 +549,18 @@ body[data-dsh-orca-link][data-orca-panel-page]
   pointer-events: none;
 }
 
-/* The page root only lifts above the sheet; it must not carry the filter. Its
-   cards take the skin's own surface instead of the 24% base wash, so a row
-   still reads as a row on the sheet. Host overlays portal to body, so the new
-   stacking context traps nothing. */
+/* The page root only lifts above the sheet; it must not carry the filter. Host
+   overlays portal to body, so the new stacking context traps nothing. Pages
+   paint sticky rows with the base token, so it stays opaque here; the column
+   sheet owns the visible backdrop. */
 body[data-dsh-orca-link][data-orca-panel-page] [data-slot='main'] > * {
   position: relative;
   z-index: 2;
-  --dsw-alias-bg-base: var(--orca-surface);
+  --dsw-alias-bg-base: #fdfaf4;
+}
+
+body[data-dsh-orca-link][data-ds-dark-theme][data-orca-panel-page] [data-slot='main'] > * {
+  --dsw-alias-bg-base: #0c111a;
 }
 
 /* Host primitives spend `disabled` as a 40% opacity budget, priced against the

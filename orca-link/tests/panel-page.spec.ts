@@ -29,8 +29,13 @@ describe('ORCA panel pages', () => {
     const root = block(`${GATE} ${PAGE}`)
     expect(root).toContain('position: relative')
     expect(root).toContain('z-index: 2')
-    expect(root).toContain('--dsw-alias-bg-base: var(--orca-surface)')
     expect(root).not.toContain('backdrop-filter')
+  })
+
+  it('keeps the base token opaque for sticky page rows, in both themes', () => {
+    expect(block(`${GATE} ${PAGE}`)).toContain('--dsw-alias-bg-base: #fdfaf4')
+    expect(block(`body[data-dsh-orca-link][data-ds-dark-theme][data-orca-panel-page] ${PAGE}`))
+      .toContain('--dsw-alias-bg-base: #0c111a')
   })
 
   it('squares the whole page subtree, whatever plugin draws it', () => {
