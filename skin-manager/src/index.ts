@@ -30,9 +30,16 @@ interface WebRoute {
   handler(req: IncomingMessage, res: ServerResponse): void | Promise<void>
 }
 
+type HostConnection = {
+  /** dsh ≤0.2.2: the Host/Origin fence plus authentication rejection status. */
+  requestRejection?(req: IncomingMessage): number | undefined
+  /** dsh ≥0.2.2-rc.2: replaces requestRejection; { peer } admits, { rejection } refuses. */
+  admit?(request: { headers: IncomingMessage['headers'] }): { rejection?: number } | { peer?: unknown }
+}
+
 type HostContext = Context & {
   webServer: { register(route: WebRoute): () => void }
-  connection: { requestRejection(req: IncomingMessage): number | undefined }
+  connection: HostConnection
   clientModules: { graph(): { entries: { id: string }[] } }
   loader: { entries(): Iterable<SkinLoaderEntry> }
 }
@@ -1098,8 +1105,49 @@ export function makeSkinManagerRoute(
   }
 }
 
+/**
+ * Resolve one request's rejection status across dsh versions.
+ *
+ * dsh ≤0.2.2 exposes `connection.requestRejection`; 0.2.2-rc.2 removed it in
+ * favour of `connection.admit`, whose `admit()` reads `connection.authentication`
+ * and therefore needs that injection on the calling context. Callers acquire the
+ * admission through {@link admissionFor} and pass it here per request.
+ */
+export function rejectionOf(admission: (req: IncomingMessage) => number | undefined, req: IncomingMessage): number | undefined {
+  return admission(req)
+}
+
+/**
+ * Build the per-request admission for the running host.
+ *
+ * When the host still carries `requestRejection` it is used as-is. Otherwise the
+ * `admit` seam is reached through a context that injects `connection.authentication`;
+ * until that service resolves, the admission refuses with 503 (fail closed), which is
+ * the same outcome the route had before this fallback existed.
+ * @param ctx - the plugin context whose `connection` serves the route.
+ * @returns a synchronous admission matching the route callback signature.
+ */
+export function admissionFor(ctx: HostContext): (req: IncomingMessage) => number | undefined {
+  if (typeof ctx.connection.requestRejection === 'function') {
+    return req => ctx.connection.requestRejection?.(req)
+  }
+  let admit: ((req: IncomingMessage) => number | undefined) | undefined
+  const injectable = ctx as HostContext & { inject?: (deps: string[], callback: (inner: HostContext) => void) => unknown }
+  if (typeof ctx.connection.admit === 'function' && typeof injectable.inject === 'function') {
+    injectable.inject(['connection.authentication'], inner => {
+      const connection = inner.connection
+      admit = req => {
+        const outcome = connection.admit?.({ headers: req.headers })
+        return outcome !== undefined && 'rejection' in outcome ? outcome.rejection : undefined
+      }
+    })
+  }
+  return req => (admit === undefined ? 503 : admit(req))
+}
+
 /** Register the switching route with lifecycle-owned cleanup. */
 export function apply(ctx: HostContext): void {
+  const admission = admissionFor(ctx)
   const profilePatch = resolveRuntimeProfilePatch(ctx.baseUrl)
   const patchPaths = patchTargetsForProfile(profilePatch)
   const catalog = (): SkinCatalogEntry[] => discoverInstalledSkins(profilePatch)
@@ -1116,7 +1164,7 @@ export function apply(ctx: HostContext): void {
       () => discoverSkinDirectories(profilePatch),
       compatibility => grantThroughHost(ctx, compatibility),
       desktopIcon?.control,
-      request => ctx.connection.requestRejection(request),
+      request => admission(request),
       installed => skinSwitchState(
         patchPaths.map(path => existsSync(path) ? readFileSync(path, 'utf8') : ''),
         installed, ctx.clientModules.graph().entries, ctx.loader.entries(),
