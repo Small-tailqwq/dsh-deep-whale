@@ -1895,6 +1895,19 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-sidebar-right-panel='fulls
   background: #182850;
 }
 
+/* Push panels slide in beside the transcript. The host leaves this state
+   unpainted, so the stock light theme bleeds through the right column.
+   Fullscreen already has its own opaque floor above; docked reading
+   surfaces are painted on the dock children below. Paint only while
+   open — the closed panel itself must remain transparent. */
+body[data-dsh-maid-atelier] [data-sidebar-right-panel]:not([data-sidebar-right-panel='fullscreen'])[data-sidebar-right-open] {
+  background: #ebf0fa;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-sidebar-right-panel]:not([data-sidebar-right-panel='fullscreen'])[data-sidebar-right-open] {
+  background: #182850;
+}
+
 /* Docked tabs and floating tabs now share a resident panel. Paint only the
    reading surfaces; the closed panel itself must remain transparent. */
 body[data-dsh-maid-atelier] [data-sidebar-right-panel] :is([data-dockkit-pane], [data-dockkit-empty], [data-dockkit-float]) {
