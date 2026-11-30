@@ -3131,6 +3131,33 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] [class*='fis
   filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.42));
 }
 
+/* The hero row's trailing options seat hosts controls injected by other
+   client plugins — the forge worktree toggle, for one. Those arrive with the
+   host's transparent resting ink, which lands at roughly 1.1:1 against the
+   palace artwork directly behind the row. Give the seat a quiet plate of its
+   own instead of naming the plugin: identifying one plugin's DOM would put
+   its markup inside the skin, and the next injection would go unread again. */
+body[data-dsh-maid-atelier] [data-phase='hero'] [class*='heroOptions'] {
+  /* Vertical offsets only. The host pushes the seat to the trailing edge with
+     margin-left: auto, so the plate must not reset that. */
+  margin-top: -3px;
+  margin-bottom: -3px;
+  padding: 2px 9px;
+  border: 1px solid rgba(197, 164, 104, 0.42);
+  border-radius: 999px;
+  corner-shape: round;
+  background: rgba(255, 253, 248, 0.82);
+  box-shadow: 0 4px 14px rgba(19, 38, 87, 0.1);
+  backdrop-filter: blur(2.5px) saturate(0.96);
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme]
+  [data-phase='hero'] [class*='heroOptions'] {
+  border-color: rgba(214, 184, 126, 0.42);
+  background: rgba(13, 25, 59, 0.74);
+  box-shadow: 0 4px 14px rgba(2, 8, 24, 0.34);
+}
+
 body[data-dsh-maid-atelier] button[class*='workspace'][aria-expanded],
 body[data-dsh-maid-atelier] button[class*='workspace']:hover,
 body[data-dsh-maid-atelier] button[class*='seat'][aria-expanded],
