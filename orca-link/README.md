@@ -30,7 +30,7 @@ DSH 0.2.2-rc.3 起，新会话按钮由宿主的 `sidebar.session.action` 行渲
 推荐连同皮肤管理器一起，从 npm 安装稳定版：
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1'
 ```
 
 PowerShell 版本见仓库 README。未指定 dist-tag 时 npm 使用 `latest`。首次安装后重启一次 DSH，然后在“设置 → 皮肤管理”中选择“虎鲸链路”；之后切换走配置热重载。独立子包 link 仅用于本地开发。

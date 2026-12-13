@@ -67,6 +67,9 @@ for (const pkg of packages) {
   const meta = json(pkg, 'package.json')
   test(pkg + ' ships its declared module, patch and locally resolved resources', async () => {
     const lock = json(pkg, 'package-lock.json')
+    assert.equal(lock.version, meta.version)
+    assert.equal(lock.name, meta.name)
+    assert.equal(lock.packages[''].name, meta.name)
     assert.equal(lock.packages[''].version, meta.version)
     assert.equal(meta.dsh.client.platform, 'web')
     assert.equal(meta.dsh.bundle.patch, './cordis.patch.yml')

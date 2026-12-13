@@ -10,9 +10,9 @@ Open **Plugins → Add plugin** in the sidebar. Add the packages you want one at
 
 | Plugin | npm package name |
 |---|---|
-| [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier` |
-| [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link` |
-| [Skin Manager](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager` |
+| [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.1` |
+| [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1` |
+| [Skin Manager](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1` |
 
 For the latest code from GitHub, paste one of these entries at a time into the same field.
 
@@ -43,9 +43,9 @@ Choose npm or GitHub. Run only the lines for packages you need. If they are alre
 
 ```sh
 # npm
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager'
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier'
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1'
 
 # GitHub main
 dsh plugin --profile web add 'github:Small-tailqwq/dsh-deep-whale#main&path:/skin-manager'
@@ -65,10 +65,10 @@ Restart DSH once after adding packages. With the manager enabled, open **Setting
 dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager' '@smalltailqwq/dsh-client-ui-skin-maid-atelier' '@smalltailqwq/dsh-client-ui-skin-orca-link'
 ```
 
-With its default settings, the bundled pnpm 11.7.0 prefers npm releases at least 24 hours old. To request a new release immediately, use an explicit caret range in **Add plugin**, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.11`. The equivalent CLI command is
+With its default settings, the bundled pnpm 11.7.0 prefers npm releases at least 24 hours old. To request a new release immediately, use an explicit caret range in **Add plugin**, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.1`. The equivalent CLI command is
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.11'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.1'
 ```
 
 This keeps the caret range for future updates and records an exception in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`. Omitting the caret pins the version. Other pnpm versions and policies can differ. The npm age check does not apply to GitHub installs.
