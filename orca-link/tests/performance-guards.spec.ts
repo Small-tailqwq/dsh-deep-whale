@@ -37,7 +37,7 @@ describe('ORCA LINK performance guards', () => {
   it('uses the stable scene attribute instead of a body-wide phase query', () => {
     expect(css).toContain("body[data-dsh-orca-link][data-orca-scene='hero'] .standby")
     expect(css).not.toContain("body[data-dsh-orca-link]:has([data-phase='hero'])")
-    const handleOwner = String.raw`\[data-phase='active'\]\s+\[data-conversation-content\]\s*>\s*\[data-width-handle\]\[data-side\]`
+    const handleOwner = String.raw`\[data-phase='active'\]\s+\[data-conversation-content\]\s*>\s*\[data-slot-factory-children='conversation\.content:widthControls'\]\s*>\s*\[data-width-handle\]\[data-side\]`
     expect(css).toMatch(new RegExp(`${handleOwner}::after\\s*\\{`))
     expect(css).toMatch(new RegExp(`${handleOwner}:is\\(:hover, \\[data-dragging\\]\\)::after\\s*\\{`))
     expect(css).not.toMatch(/\[data-phase='active'\]\s*>\s*\[data-width-handle\]/)
@@ -153,16 +153,18 @@ describe('ORCA LINK performance guards', () => {
     dispose()
   })
 
-  it('follows the DSH 0.1.7-rc.2 settings panel portaled beside #root', async () => {
-    // rc.2 SettingsRoot: createPortal(<overlay role=presentation><mask/><panel
-    // role=dialog data-shortcut-modal="settings"/></overlay>, document.body).
+  it('follows the settings panel portaled beside #root', async () => {
+    // SettingsRoot renders `{open && <Portal><overlay role=presentation><mask/>
+    // <panel role=dialog data-shortcut-modal="settings"/></overlay></Portal>}`;
+    // the portal is a display: contents `[data-document-portal]` body child.
     document.body.innerHTML = '<div id="root"><div data-slot="sidebar.settings"><div><button aria-expanded="false"></button></div></div></div>'
     const dispose = installOrcaSettingsOverlay(document.body)
     expect(document.body.hasAttribute('data-orca-settings-open')).toBe(false)
 
     const overlay = document.createElement('div')
-    overlay.setAttribute('role', 'presentation')
-    overlay.innerHTML = '<div aria-hidden="true"></div><div role="dialog" aria-modal="true" data-shortcut-modal="settings"><nav></nav></div>'
+    overlay.setAttribute('data-document-portal', '')
+    overlay.style.display = 'contents'
+    overlay.innerHTML = '<div role="presentation"><div aria-hidden="true"></div><div role="dialog" aria-modal="true" data-shortcut-modal="settings"><nav></nav></div></div>'
     document.body.append(overlay)
     await Promise.resolve()
     expect(document.body.hasAttribute('data-orca-settings-open')).toBe(true)

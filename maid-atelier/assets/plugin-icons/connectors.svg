@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="m16 21-1.5 1.5a5 5 0 0 1-7-7l5-5a5 5 0 0 1 7 0" stroke="url(#maid-connectors)" stroke-width="3" stroke-linecap="round"/>
+  <path d="m20 15 1.5-1.5a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7 0" stroke="url(#maid-connectors)" stroke-width="3" stroke-linecap="round"/>
+  <path d="m14 22 8-8" stroke="#c5a468" stroke-width="2.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="maid-connectors" x1="0" y1="6" x2="0" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ea5da"/>
+      <stop offset="1" stop-color="#31498f"/>
+    </linearGradient>
+  </defs>
+</svg>

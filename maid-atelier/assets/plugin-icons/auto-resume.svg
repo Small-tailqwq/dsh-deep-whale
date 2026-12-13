@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M27 13a10 10 0 1 0 .4 9" stroke="url(#maid-auto-resume)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21.5 13.5H28V7" stroke="#c5a468" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m15.5 13.5 7 4.5-7 4.5Z" fill="#526aa8" stroke="#526aa8" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="maid-auto-resume" x1="0" y1="6" x2="0" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ea5da"/>
+      <stop offset="1" stop-color="#31498f"/>
+    </linearGradient>
+  </defs>
+</svg>

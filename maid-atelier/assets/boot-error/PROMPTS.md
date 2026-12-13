@@ -2,13 +2,7 @@
 
 2026-09-06，使用内置 OpenAI imagegen，以用户提供的双鲸鱼娘参考图为角色、服装和姿势依据，单次生成 `characters-magenta.png`。原参考图中的价格表不属于素材内容。
 
-`prepare.py` 在画布中线拆分两人，去除首次生成的洋红背景并处理边缘，输出具有真实 alpha 的 `left.webp`、`right.webp` 和源码内嵌模块。没有对生成结果进行再次 imagegen 编辑。素材许可及角色署名见包根目录 `NOTICE` 和 `LICENSE`。
-
-处理命令（需要 Pillow、NumPy、OpenCV）：
-
-```sh
-python assets/boot-error/prepare.py
-```
+没有对生成结果进行再次 imagegen 编辑。素材许可及角色署名见包根目录 `NOTICE` 和 `LICENSE-ARTWORK`。
 
 最终提示词：
 

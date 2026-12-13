@@ -6,22 +6,24 @@ import { installOrcaIcons } from '../src/client/icons.ts'
 
 interface IconFixture { component: string; name: string | null; svg: string; symbolId?: string }
 interface LoaderFixture { component: string; name: string; html: string; sources: Record<string, string> }
-const pinned = JSON.parse(readFileSync(resolve('tests/fixtures/dsh-icons.json'), 'utf8'))
-const target: { icons: IconFixture[]; symbols: Record<string, string>; sources: Record<string, string>; loaders: LoaderFixture[] } = process.env.DSH_ICON_FIXTURE
-  ? JSON.parse(readFileSync(process.env.DSH_ICON_FIXTURE, 'utf8'))
-  : pinned
+const target: {
+  hostVersion: string; hostCommit: string; icons: IconFixture[]; symbols: Record<string, string>
+  sources: Record<string, string>; loaders: LoaderFixture[]
+} = JSON.parse(readFileSync(process.env.DSH_ICON_FIXTURE ?? resolve('tests/fixtures/dsh-icons.json'), 'utf8'))
 let dispose: (() => void) | undefined
 afterEach(() => { vi.restoreAllMocks(); dispose?.(); dispose = undefined; document.body.innerHTML = '' })
 
 it('pins icon fixtures to the verified host baseline', () => {
   const manifest = JSON.parse(readFileSync(resolve('skin.json'), 'utf8'))
   // The manifest schema records RC builds; alpha verification lives in this fixture.
-  if (!pinned.hostVersion.includes('-alpha.')) expect(pinned.hostVersion.replace('-rc.', 'rc')).toBe(manifest.dshCompatibility)
-  expect(pinned.hostCommit).toMatch(/^[a-f0-9]{40}$/)
+  if (!process.env.DSH_ICON_FIXTURE && target.hostVersion.includes('-rc.')) {
+    expect(target.hostVersion.replace('-rc.', 'rc')).toBe(manifest.dshCompatibility)
+  }
+  expect(target.hostCommit).toMatch(/^[a-f0-9]{40}$/)
 })
 
 it('decorates auto-review permission controls and releases their marker', () => {
-  const glyph = (pinned.icons as IconFixture[]).find(icon => icon.component === 'PermissionIconAutoReviewRegular')!
+  const glyph = target.icons.find(icon => icon.component === 'PermissionIconAutoReviewRegular')!
   document.body.innerHTML = `<div data-composer-seat><button>${glyph.svg}</button></div><div role="menuitem">${glyph.svg}</div>`
   dispose = installOrcaIcons(document.body)
   const controls = Array.from(document.querySelectorAll('button, [role="menuitem"]'))
@@ -32,8 +34,7 @@ it('decorates auto-review permission controls and releases their marker', () => 
 })
 
 it('redraws the connected timeline glyph and restores its native nodes', () => {
-  // DSH 0.2.3-alpha.2 (4b399c39a6d1): packages/experimental/timeline/src/client/TimelineIcon.tsx.
-  document.body.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M3.5 4.75v2M3.5 9.25v2"/><circle cx="3.5" cy="3.5" r="1.25"/><circle cx="3.5" cy="8" r="1.25"/><circle cx="3.5" cy="12.5" r="1.25"/><path d="M7 3.5h6M7 8h4M7 12.5h6"/></svg>'
+  document.body.innerHTML = target.icons.find(icon => icon.component === 'TimelineIcon')!.svg
   const host = document.querySelector('svg')!
   const original = host.outerHTML
   const nodes = Array.from(host.childNodes)
@@ -109,10 +110,18 @@ it('retains native symbol geometry, handles href changes and yields unknown symb
   expect(host.getAttribute('width')).toBe('28')
   expect(host.getAttribute('height')).toBe('28')
   expect(host.querySelector('[data-orca-link-icon-art] > svg')?.getAttribute('viewBox')).toBe('0 0 16 16')
-  use.setAttribute('href', '#dsw-icon-plus-outline-regular')
+  for (const [component, name] of [['Clock', 'clock'], ['User', 'user'], ['Users', 'users']]) {
+    const id = target.icons.find(icon => icon.component === 'Icon' + component + 'OutlineMedium')!.symbolId!
+    use.setAttribute('href', '#' + id)
+    host.setAttribute('data-icon', id)
+    await nextMutation()
+    expect(host.getAttribute('data-orca-link-icon')).toBe(name)
+  }
+  const plus = target.icons.find(icon => icon.component === 'IconPlusOutlineRegular')!.symbolId!
+  use.setAttribute('href', '#' + plus)
   await nextMutation()
   expect(host.hasAttribute('data-orca-link-icon')).toBe(false)
-  host.setAttribute('data-icon', 'dsw-icon-plus-outline-regular')
+  host.setAttribute('data-icon', plus)
   await nextMutation()
   expect(host.getAttribute('data-orca-link-icon')).toBe('plus')
   host.setAttribute('data-icon', 'dsw-icon-unknown-regular')
@@ -140,8 +149,8 @@ it.each(target.loaders)('$component loader fixtures pin their native DOM and CSS
   for (const [path, blob] of Object.entries(sources)) expect(target.sources[path], `Review loader contract: ${path}`).toBe(blob)
 })
 
-const fileLoading = pinned.loaders.find((loader: LoaderFixture) => loader.component === 'FileUpload')!.html
-const platformLoading = pinned.loaders.find((loader: LoaderFixture) => loader.component === 'PlatformAuthorization')!.html
+const fileLoading = target.loaders.find((loader: LoaderFixture) => loader.component === 'FileUpload')!.html
+const platformLoading = target.loaders.find((loader: LoaderFixture) => loader.component === 'PlatformAuthorization')!.html
 const nextMutation = () => new Promise(resolve => setTimeout(resolve, 0))
 
 it('decorates both HTML loaders while retaining progress, controls and native nodes', () => {
@@ -182,7 +191,7 @@ it('handles HTML loader mount, removal and reactivation without duplicate art', 
 })
 
 it('leaves unrelated spinners and another activation’s art intact', () => {
-  const glyph = pinned.icons.find((icon: IconFixture) => icon.component === 'Calendar')!
+  const glyph = target.icons.find((icon: IconFixture) => icon.component === 'Calendar')!
   document.body.innerHTML = fileLoading + glyph.svg + '<button><span class="unrelated_spinner"></span></button>'
   dispose = installOrcaIcons(document.body)
   const hourglass = document.querySelector('[data-orca-link-loader-art]')!
@@ -204,8 +213,8 @@ it('restores native HTML loaders if installation fails while creating their art'
 })
 
 it('updates password visibility art on a retained native SVG', async () => {
-  const on = pinned.icons.find((icon: IconFixture) => icon.component === 'ApiKeyEyeOn')!
-  const off = pinned.icons.find((icon: IconFixture) => icon.component === 'ApiKeyEyeOff')!
+  const on = target.icons.find((icon: IconFixture) => icon.component === 'ApiKeyEyeOn')!
+  const off = target.icons.find((icon: IconFixture) => icon.component === 'ApiKeyEyeOff')!
   document.body.innerHTML = `<button aria-label="Show key">${on.svg}</button>`
   dispose = installOrcaIcons(document.body)
   const svg = document.querySelector('svg')!
@@ -222,38 +231,40 @@ it('updates password visibility art on a retained native SVG', async () => {
   expect(document.querySelector('button')?.getAttribute('aria-label')).toBe('Show key')
 })
 
-it('updates a retained StateDot when its host state changes', async () => {
-  const glyph = (pinned.icons as IconFixture[]).find(icon => icon.component === 'StateDotOngoingLarge')!
-  document.body.innerHTML = glyph.svg
-  const host = document.querySelector('svg')!
-  const original = host.innerHTML
+const stateDotLoading = target.loaders.find((loader: LoaderFixture) => loader.component === 'StateDotOngoing')!.html
+
+it('replaces the StateDot loader spans and retires the art when the host swaps in a solid dot', async () => {
+  document.body.innerHTML = `<div role="status">${stateDotLoading}</div>`
+  const host = document.querySelector<HTMLElement>('span[data-state]')!
+  const original = host.outerHTML
+  const spans = Array.from(host.children)
   dispose = installOrcaIcons(document.body)
-  expect(host.getAttribute('data-orca-link-icon')).toBe('loading')
-  expect(host.querySelector('[data-orca-link-icon-art]')?.getAttribute('transform')).toBe('translate(0 0) scale(1.5)')
-  host.setAttribute('data-state', 'error')
-  await new Promise(resolve => setTimeout(resolve, 0))
-  expect(host.hasAttribute('data-orca-link-icon')).toBe(false)
-  expect(host.innerHTML).toBe(original)
-  host.setAttribute('data-state', 'ongoing')
-  await new Promise(resolve => setTimeout(resolve, 0))
-  expect(host.getAttribute('data-orca-link-icon')).toBe('loading')
+  expect(host.hasAttribute('data-orca-link-loader')).toBe(true)
+  expect(host.querySelector(':scope > [data-orca-link-loader-art]')?.getAttribute('data-orca-link-icon')).toBe('loading')
+  spans.forEach((span, index) => { expect(host.children[index]).toBe(span) })
+  // StateDot renders solid states from another component, so React swaps the node.
+  host.replaceWith(Object.assign(document.createElement('span'), { className: 'state_dot' }))
+  await nextMutation()
+  expect(host.hasAttribute('data-orca-link-loader')).toBe(false)
+  expect(host.outerHTML).toBe(original)
 })
 
 it('distinguishes explicit task execution from response, approval and plugin waits', () => {
-  const glyph = (pinned.icons as IconFixture[]).find(icon => icon.component === 'StateDotOngoing')!.svg
+  const glyph = stateDotLoading
   document.body.innerHTML = `
     <div data-testid="todo-panel"><li data-status="in_progress"><span class="todo_glyph">${glyph}</span></li></div>
     <div data-tool="bash">${glyph}</div><div data-terminal>${glyph}</div>
-    <div role="status">${glyph}</div><div data-approval-card>${glyph}</div>
+    <span data-activity-status-slot><span data-slot="conversation.session.panel.activity.item.status">${glyph}</span></span>
+    <div role="status">${glyph}</div><div data-approval-key="request-1" aria-busy="false">${glyph}</div>
     <div data-tool="ask_user_question">${glyph}</div>
     <li data-state="running"><span class="plugins_updateStepDot">${glyph}</span></li>`
   const original = document.body.innerHTML
   dispose = installOrcaIcons(document.body)
-  const states = Array.from(document.querySelectorAll('svg[data-state]'))
+  const states = Array.from(document.querySelectorAll('span[data-state] > [data-orca-link-loader-art]'))
   expect(states.map(svg => svg.getAttribute('data-orca-link-icon'))).toEqual([
-    'task-loading', 'task-loading', 'task-loading', 'loading', 'loading', 'loading', 'loading',
+    'task-loading', 'task-loading', 'task-loading', 'task-loading', 'loading', 'loading', 'loading', 'loading',
   ])
-  expect(document.querySelectorAll('[data-orca-task-fill]')).toHaveLength(3)
+  expect(document.querySelectorAll('[data-orca-task-fill]')).toHaveLength(4)
   expect(document.querySelectorAll('[data-orca-hourglass]')).toHaveLength(4)
   dispose()
   dispose = undefined
@@ -261,21 +272,22 @@ it('distinguishes explicit task execution from response, approval and plugin wai
 })
 
 it('reclassifies a retained loader moved between task and waiting owners and restores it', async () => {
-  const glyph = (pinned.icons as IconFixture[]).find(icon => icon.component === 'StateDotOngoingLarge')!.svg
-  document.body.innerHTML = `<div data-tool="read">${glyph}</div><div role="status"></div>`
-  const svg = document.querySelector('svg')!
-  const original = svg.outerHTML
+  document.body.innerHTML = `<div data-tool="read">${stateDotLoading}</div><div role="status"></div>`
+  const host = document.querySelector<HTMLElement>('span[data-state]')!
+  const original = host.outerHTML
+  const art = () => host.querySelectorAll(':scope > [data-orca-link-loader-art]')
   dispose = installOrcaIcons(document.body)
-  expect(svg.getAttribute('data-orca-link-icon')).toBe('task-loading')
-  document.querySelector('[role="status"]')!.append(svg)
+  expect(art()[0]?.getAttribute('data-orca-link-icon')).toBe('task-loading')
+  document.querySelector('[role="status"]')!.append(host)
   await nextMutation()
-  expect(svg.getAttribute('data-orca-link-icon')).toBe('loading')
-  expect(svg.querySelector('[data-orca-task-fill]')).toBeNull()
-  document.querySelector('[data-tool]')!.append(svg)
+  expect(art()).toHaveLength(1)
+  expect(art()[0]?.getAttribute('data-orca-link-icon')).toBe('loading')
+  expect(host.querySelector('[data-orca-task-fill]')).toBeNull()
+  document.querySelector('[data-tool]')!.append(host)
   await nextMutation()
-  expect(svg.getAttribute('data-orca-link-icon')).toBe('task-loading')
-  expect(svg.querySelectorAll(':scope > [data-orca-link-icon-art]')).toHaveLength(1)
+  expect(art()).toHaveLength(1)
+  expect(art()[0]?.getAttribute('data-orca-link-icon')).toBe('task-loading')
   dispose()
   dispose = undefined
-  expect(svg.outerHTML).toBe(original)
+  expect(host.outerHTML).toBe(original)
 })

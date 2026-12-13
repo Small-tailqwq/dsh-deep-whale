@@ -1,24 +1,7 @@
 /**
- * `@deepseek-ai/dsh-client-ui-layout` closes its narrow sidebar only from the
- * toggle button. Two gestures a phone user expects are therefore missing:
- *
- * 1. picking a session calls `openSession`, which never touches
- *    `narrowExpanded`, so the drawer keeps covering the conversation after a
- *    session switch and has to be closed by hand;
- * 2. tapping outside the open drawer does nothing at all — the host's
- *    `overlayLayer` is only an overlay container (`pointer-events: none`, no
- *    handler), not a scrim, so the drawer stays up until the toggle is found
- *    again.
- *
- * Both are mirrored here: a row activation closes the overlay on the next
- * frame, and a pointer that lands outside the open column dismisses it. The tap
- * that dismisses is then swallowed, because on a phone the control behind the
- * drawer is usually the composer — and its send button sits exactly in the
- * corner a reader aims at when dismissing.
- *
- * A settings dialog opened from the drawer is deliberately *not* a dismissal:
- * closing one surface must not close another the reader opened. The drawer
- * stays where it was and the dialog closes on its own.
+ * A session activation may leave the drawer open. Recheck on the next frame
+ * before touching its toggle, since selectPanel can already have closed it.
+ * The host owns the drawer mask and any nested dialog.
  *
  * The overlay is the host's own mode, not a width this module guesses. The
  * layout marks the frame with `data-sidebar-drawer` exactly while it runs the
@@ -27,10 +10,10 @@
  * and dismissing it there would swallow the tap that was meant for the
  * conversation.
  */
-const DRAWER_FRAME_SELECTOR = '[data-sidebar-drawer]'
+const DRAWER_FRAME_SELECTOR = '[data-sidebar-drawer]:not([data-sidebar-collapsed])'
 const SIDEBAR_COLUMN_SELECTOR = "[class*='sidebarCol']"
 const SESSION_ROW_SELECTOR = '[data-maid-session-row], [role="treeitem"][class*="sessionRow"]'
-const ROW_AFFORDANCE_SELECTOR = '[role="menu"], [role="dialog"], input, textarea, [aria-haspopup]'
+const ROW_AFFORDANCE_SELECTOR = '[role="menu"], [role="dialog"]:not([data-shortcut-modal="sidebar"]), input, textarea, [aria-haspopup]'
 /** Popups own the tap that dismisses them, so the drawer waits its turn. */
 const OPEN_POPUP_SELECTOR = [
   '[role="menu"]',
@@ -59,13 +42,12 @@ export function installMaidMobileDrawerAutoClose(body: HTMLElement): () => void 
   let swallowTimer: ReturnType<typeof setTimeout> | null = null
 
   const drawerOpen = (): boolean => doc.querySelector(DRAWER_FRAME_SELECTOR) !== null
-    && doc.querySelector('div[data-sidebar-collapsed]') === null
     && (doc.querySelector(SIDEBAR_COLUMN_SELECTOR)?.getBoundingClientRect().width ?? 0) > 0
 
   const closeDrawer = (): void => {
     if (!drawerOpen()) return
     doc.querySelector(SIDEBAR_COLUMN_SELECTOR)
-      ?.querySelector<HTMLElement>("button[class*='toggle']")
+      ?.querySelector<HTMLElement>('button[data-sidebar-toggle]')
       ?.click()
   }
 

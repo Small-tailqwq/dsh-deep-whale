@@ -1,0 +1,20 @@
+{
+  "cua-bundle": "computer-use",
+  "timeline": "timeline",
+  "experimental-terminal-bundle": "terminal",
+  "experimental-voice-input-bundle": "voice-input",
+  "read-aloud-bundle": "read-aloud",
+  "experimental-auto-review": "auto-review",
+  "experimental-inspector-profile": "inspector",
+  "experimental-forge-bundle": "tool-worktree",
+  "experimental-cot-translation-bundle": "cot-translation",
+  "experimental-session-search": "session-search",
+  "experimental-session-titles-bundle": "session-titles",
+  "experimental-badge-skill-bundle": "skill-badge",
+  "experimental-ralph-bundle": "loop",
+  "experimental-plugin-market-bundle": "plugin-market",
+  "experimental-liveshare": "liveshare",
+  "session-auto-resume": "auto-resume",
+  "client-ui-connectors": "connectors",
+  "office-frame-forwarding-bundle": "office-preview"
+}

@@ -43,7 +43,7 @@ describe('preset plugin icons', () => {
   })
 
   it.each(['maid-atelier', 'orca-link'])('%s matches installed and market fallback owners while preserving custom images', skin => {
-    // DSH 0.2.3-alpha.2 (4b399c39a6d1): CardHead, DetailTop, EntryCard and EntryDetail.
+    // Mirror 177e67313e96: CardHead, DetailTop, EntryCard and EntryDetail.
     document.body.innerHTML = `
       <li data-plugin-item="shell"><div class="host_cardHead"><span class="host_cardIcon" id="shell"><svg></svg></span></div></li>
       <li data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"><div class="host_cardHead"><span class="host_cardIcon" id="voice"><img src="/voice.svg"></span></div></li>
@@ -86,6 +86,32 @@ describe('preset plugin icons', () => {
     }
     definition.apply(null)
     expect(document.body.innerHTML).toBe(original)
+  })
+
+  it.each(['maid-atelier', 'orca-link'])('uses the reviewed %s artwork on every visible experimental card and detail', skin => {
+    const expected: Record<string, string> = JSON.parse(readFileSync(resolve('tests/fixtures/experimental-icons.json'), 'utf8'))
+    const root = resolve('..', skin)
+    const style = document.createElement('style')
+    style.textContent = readFileSync(join(root, 'src/client/plugin-icons.generated.module.css'), 'utf8')
+    document.head.append(style)
+    const attr = JSON.parse(readFileSync(join(root, 'skin.json'), 'utf8')).bodyAttr
+    document.body.setAttribute(attr, '')
+    cleanups.push(() => { style.remove(); document.body.removeAttribute(attr) })
+    const rules = [...style.sheet!.cssRules] as CSSStyleRule[]
+    for (const [name, art] of Object.entries(expected)) {
+      const pkg = '@deepseek-ai/dsh-' + name
+      document.body.innerHTML = `
+        <li data-plugin-package="${pkg}"><div class="x_cardHead"><span class="x_cardIcon"><img></span></div></li>
+        <div data-plugin-detail="${pkg}"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img></span></div></div></div>`
+      const svg = readFileSync(join(root, 'assets/plugin-icons', art + '.svg'), 'utf8')
+      for (const icon of document.querySelectorAll('.x_cardIcon')) {
+        const matched = rules.filter(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && icon.matches(rule.selectorText))
+        expect(matched, pkg).toHaveLength(1)
+        // CSSOM serializes parentheses in unquoted data URLs as CSS escapes.
+        const value = matched[0]!.style.getPropertyValue('--dsh-preset-plugin-icon')
+        expect(value.replace(/\\([()])/g, '$1'), pkg).toContain(encodeURIComponent(svg))
+      }
+    }
   })
 
   it.each(['maid-atelier', 'orca-link'])('embeds the original %s SVG bytes in the active skin stylesheet', skin => {

@@ -5,8 +5,13 @@ import { repository } from './inventory.mjs'
 const require = createRequire(join(repository, 'orca-link/package.json'))
 export const { chromium } = require('playwright')
 
+export function launchFixtureBrowser() {
+  const executablePath = process.env.CHROME_PATH
+  return chromium.launch(executablePath ? { executablePath, headless: true } : { channel: 'chrome', headless: true })
+}
+
 export async function matchFixtureDocuments(rows, snapshots, exports, progress) {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true })
+  const browser = await launchFixtureBrowser()
   try {
     const context = await browser.newContext()
     await context.route('**/*', route => route.abort())

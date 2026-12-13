@@ -1,0 +1,15 @@
+{
+  "extends": "./orca-link/tsconfig.json",
+  "include": [
+    "scripts/host-release.mts",
+    "skin-manager/src/client/primitives.d.ts",
+    "skin-manager/tests/fixtures/primitives.tsx",
+    "skin-manager/src/protocol.ts",
+    "skin-manager/tests/shipped-settings.types.ts",
+    "maid-atelier/src/client/boot-error.ts",
+    "maid-atelier/src/client/customization.ts",
+    "orca-link/src/client/customization.ts",
+    "orca-link/src/client/settings-overlay.ts",
+    "shared/attribute-lease.ts"
+  ]
+}

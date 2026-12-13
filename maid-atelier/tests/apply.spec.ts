@@ -138,33 +138,14 @@ afterEach(async () => {
 })
 
 describe('Maid Atelier skin apply', () => {
-  it('gives direct toolviews the tool-row ink and strip, and keeps transcript cards on the content palette', () => {
-    document.body.setAttribute('data-dsh-maid-atelier', '')
-    document.body.innerHTML = `
-      <div data-chat-flow>
-        <div data-slot="tool.call.toolview"><div>
-          <div data-disclosure-header><div data-disclosure-row class="fixture_row"></div></div>
-        </div></div>
-      </div>
-    `
-    const flow = document.querySelector<HTMLElement>('[data-chat-flow]')!
-    const header = document.querySelector<HTMLElement>('[data-disclosure-header]')!
-    const row = document.querySelector<HTMLElement>('.fixture_row')!
-    expect(declarations(flow, false)).toContain('--dsw-specific-sidebar-fill: var(--dsw-alias-bg-layer-1);')
-    expect(declarations(header, false)).toContain('--dsw-alias-label-tertiary: #405273;')
-    expect(declarations(header, true)).toContain('--dsw-alias-label-tertiary: #b8c5e1;')
-    expect(declarations(row, false)).toContain('backdrop-filter: blur(8px) saturate(0.92);')
-    expect(declarations(row, true)).toContain('backdrop-filter: blur(8px) saturate(0.92);')
-  })
-
-  it('styles the resident alpha1 header and its session fragment without styling nested panel headers', () => {
+  it('styles the resident header and its session fragment without styling nested panel headers', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `
       <div data-slot="conversation.header"><header id="chrome">
         <div data-conversation-header-leading></div>
         <div data-slot="conversation.session.header">
           <div><span>Current session</span><div role="dialog"><header id="nested"></header></div></div>
-          <div data-tab-row><div role="tablist" data-conversation-tabs><button role="tab" aria-selected="true" id="tab"></button></div></div>
+          <div class="fixture_tabs"><div role="tablist" data-conversation-tabs><button role="tab" aria-selected="true" id="tab"></button></div></div>
         </div>
       </header></div>
     `
@@ -198,7 +179,7 @@ describe('Maid Atelier skin apply', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `
       <div data-slot="conversation.header"><header>
-        <div data-slot="conversation.session.header"><div data-tab-row>
+        <div data-slot="conversation.session.header"><div class="fixture_tabs">
           <div role="tablist" data-conversation-tabs>
             <button role="tab" aria-selected="true" id="selected">对话</button>
             <button role="tab" aria-selected="false" id="idle">轨迹</button>
@@ -224,11 +205,13 @@ describe('Maid Atelier skin apply', () => {
       }
     }
   })
-  it('keeps a closed alpha1 right panel transparent while its floating tab retains a reading floor', () => {
+  it('keeps the collapsing right track painted while the resident panel clears and its float stays readable', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `
-      <div data-sidebar-right-panel="fullscreen" id="panel">
-        <div data-dockkit-host="float"><section data-dockkit-float="files" id="float"></section></div>
+      <div data-rightbar-col>
+        <div data-sidebar-right-panel="fullscreen" id="panel">
+          <div data-dockkit-host="float"><section data-dockkit-float="files" id="float"></section></div>
+        </div>
       </div>
     `
     const rules = flatCssRules(CSS)
@@ -237,11 +220,24 @@ describe('Maid Atelier skin apply', () => {
     expect(panel.matches(floor.selector)).toBe(false)
     panel.setAttribute('data-sidebar-right-open', '')
     expect(panel.matches(floor.selector)).toBe(true)
+    panel.setAttribute('data-sidebar-right-panel', 'push')
+    expect(panel.matches(floor.selector)).toBe(false)
+    for (const [dark, fill] of [[false, '#ebf0fa'], [true, '#182850']] as const) {
+      document.body.toggleAttribute('data-ds-dark-theme', dark)
+      const push = rules.find(rule => rule.selector.includes('[data-sidebar-right-panel]:not(')
+        && rule.body.includes('background: ' + fill))!
+      expect(panel.matches(push.selector)).toBe(true)
+      panel.removeAttribute('data-sidebar-right-open')
+      expect(panel.matches(push.selector)).toBe(false)
+      expect(document.querySelector('[data-rightbar-col]')!.matches(push.selector)).toBe(true)
+      panel.setAttribute('data-sidebar-right-open', '')
+    }
+    document.body.removeAttribute('data-ds-dark-theme')
     const floating = rules.find(rule => rule.body.includes('--dsw-alias-bg-base: #ebf0fa'))!
     expect(document.querySelector('#float')!.matches(floating.selector)).toBe(true)
   })
 
-  it('targets the alpha2 turn rail outside the transcript in every locale and follow state', async () => {
+  it('targets the turn rail outside the transcript in every locale and follow state', async () => {
     document.body.innerHTML = `
       <div data-phase="active">
         <div data-conversation-content="">
@@ -262,8 +258,10 @@ describe('Maid Atelier skin apply', () => {
               </div>
             </div>
           </div>
-          <div data-width-handle="left" data-side="left"></div>
-          <div data-width-handle="right" data-side="right"></div>
+          <div data-slot-factory-children="conversation.content:widthControls" style="display: contents">
+            <div data-width-handle="left" data-side="left"></div>
+            <div data-width-handle="right" data-side="right"></div>
+          </div>
         </div>
       </div>
     `
@@ -276,15 +274,15 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).not.toContain("nav[aria-label='轮次导航']")
     expect(CSS).not.toContain("[aria-label^='跳转到第']")
     expect(CSS).toMatch(
-      /\[data-phase='active'\]\s+\[data-conversation-content\]\s*>\s*\[data-width-handle='left'\]\[data-side='left'\]::after\s*,/s,
+      /\[data-phase='active'\]\s+\[data-conversation-content\]\s*>\s*\[data-slot-factory-children='conversation\.content:widthControls'\]\s*>\s*\[data-width-handle='left'\]\[data-side='left'\]::after\s*,/s,
     )
     expect(CSS).not.toMatch(
       /\[data-phase='active'\]\s*>\s*\[data-width-handle=(?:'left'|'right')\]/,
     )
-    // The handle sits beside the scrollport's slot anchor, not directly over
-    // the scroll body: the glow must still resolve on the 0.2.2 DOM.
+    // The handles sit in the widthControls factory root beside the scrollport's
+    // slot anchor, not directly over the scroll body.
     expect(document.querySelector('[data-width-handle="right"]')!.matches(
-      "[data-phase='active'] [data-conversation-content] > [data-width-handle='right'][data-side='right']",
+      "[data-phase='active'] [data-conversation-content] > [data-slot-factory-children='conversation.content:widthControls'] > [data-width-handle='right'][data-side='right']",
     )).toBe(true)
   })
 
@@ -292,7 +290,7 @@ describe('Maid Atelier skin apply', () => {
     expect(unpairedFullRoundRules(CSS)).toEqual([])
   })
 
-  it('declares only the public rc.6 client manifest', () => {
+  it('declares only the public client manifest', () => {
     const manifest = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf8'))
     expect(manifest.dsh.client).toEqual({ inject: ['@deepseek-ai/dsh-client-ui-layout'], platform: 'web' })
     expect(manifest).not.toHaveProperty('dshClient')
@@ -427,6 +425,17 @@ describe('Maid Atelier skin apply', () => {
     )
   })
 
+  it('plates structured compaction checkpoints without changing their disabled state', () => {
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    document.body.innerHTML = '<button data-compaction-seq="3" disabled></button><button></button>'
+    const [checkpoint, other] = document.querySelectorAll('button')
+    for (const dark of [false, true]) {
+      expect(declarations(checkpoint!, dark)).toContain('background: var(--dsw-alias-bg-layer-2)')
+      expect(declarations(other!, dark)).not.toContain('background: var(--dsw-alias-bg-layer-2)')
+    }
+    expect(checkpoint!.disabled).toBe(true)
+  })
+
   it('projects relational page state onto skin-owned attributes', async () => {
     document.body.innerHTML = `
       <header><div role="tablist" data-conversation-tabs></div></header>
@@ -484,25 +493,30 @@ describe('Maid Atelier skin apply', () => {
     await flushMutations()
     expect(document.body.hasAttribute('data-maid-panel-page')).toBe(false)
 
-    // rc.2 portals the settings dialog to <body> inside a presentation mask; only
-    // that direct body child is tagged, and the tag leaves with the dialog.
-    const mask = document.createElement('div')
-    mask.setAttribute('role', 'presentation')
-    mask.innerHTML = '<div role="dialog" aria-modal="true" data-shortcut-modal="settings"></div>'
-    document.body.append(mask)
-    const unrelated = document.createElement('div')
-    unrelated.setAttribute('role', 'presentation')
-    unrelated.innerHTML = '<div role="dialog" aria-modal="true" data-shortcut-modal="shortcuts"></div>'
+    // The settings dialog's presentation mask mounts in a display: contents
+    // `[data-document-portal]` layer that joins <body> already filled; only that
+    // mask is tagged, and the tag leaves with the layer.
+    const portalLayer = (inner: string): HTMLElement => {
+      const layer = document.createElement('div')
+      layer.setAttribute('data-document-portal', '')
+      layer.style.display = 'contents'
+      layer.innerHTML = `<div role="presentation">${inner}</div>`
+      return layer
+    }
+    const layer = portalLayer('<div role="dialog" aria-modal="true" data-shortcut-modal="settings"></div>')
+    const mask = layer.firstElementChild!
+    document.body.append(layer)
+    const unrelated = portalLayer('<div role="dialog" aria-modal="true" data-shortcut-modal="shortcuts"></div>')
     document.body.append(unrelated)
     await flushMutations()
     expect(mask.hasAttribute('data-maid-settings-overlay')).toBe(true)
-    expect(unrelated.hasAttribute('data-maid-settings-overlay')).toBe(false)
+    expect(unrelated.firstElementChild!.hasAttribute('data-maid-settings-overlay')).toBe(false)
 
-    mask.remove()
+    layer.remove()
     await flushMutations()
     expect(document.querySelector('[data-maid-settings-overlay]')).toBeNull()
 
-    document.body.append(mask)
+    document.body.append(layer)
     await flushMutations()
     expect(mask.hasAttribute('data-maid-settings-overlay')).toBe(true)
     await fiber.dispose()
@@ -546,15 +560,24 @@ describe('Maid Atelier skin apply', () => {
     expect(querySelector).not.toHaveBeenCalled()
   })
 
-  it('uses the public desktop frame marker without a private window global', async () => {
-    document.body.innerHTML = '<div class="fixture_frame" data-desktop></div>'
-    fiber = await mount()
-
-    const sheet = document.querySelector<HTMLStyleElement>(
-      "style[data-skin-chrome='sidebar-width-rule']",
-    )!.sheet!
-    const variables = sheet.cssRules[1] as CSSStyleRule
-    expect(variables.style.getPropertyValue('--maid-titlebar-height')).toBe('32px')
+  it('uses the Windows content boundary without overriding native frame rows', async () => {
+    const html = document.documentElement
+    html.dataset.windowsTitlebar = ''
+    html.style.setProperty('--dsh-windows-titlebar-height', '40px')
+    try {
+      document.body.innerHTML = '<div class="fixture_frame"><div class="fixture_sidebarCol"></div></div>'
+      const frame = document.querySelector<HTMLElement>('.fixture_frame')!
+      vi.spyOn(frame.firstElementChild!, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ y: 40, height: 720, width: 280 }))
+      fiber = await mount()
+      const sheet = document.querySelector<HTMLStyleElement>("style[data-skin-chrome='sidebar-width-rule']")!.sheet!
+      const variables = sheet.cssRules[1] as CSSStyleRule
+      expect(variables.style.getPropertyValue('--maid-titlebar-height')).toBe('40px')
+      const rules = [...sheet.cssRules] as CSSStyleRule[]
+      expect(rules.filter(rule => rule.style.gridTemplateRows && frame.matches(rule.selectorText))).toHaveLength(0)
+    } finally {
+      html.removeAttribute('data-windows-titlebar')
+      html.style.removeProperty('--dsh-windows-titlebar-height')
+    }
   })
 
   it('seats a sidebar frame copy beneath the open settings mask', async () => {
@@ -592,7 +615,7 @@ describe('Maid Atelier skin apply', () => {
     expect(document.body.hasAttribute('data-maid-settings-in-sidebar')).toBe(false)
   })
 
-  it('follows the DSH 0.1.7-rc.2 settings panel portaled beside #root without slot workarounds', async () => {
+  it('follows the settings panel in its document portal without sidebar workarounds', async () => {
     document.body.innerHTML = `
       <div class="AppFrame_sidebarCol">
         <div>
@@ -606,8 +629,9 @@ describe('Maid Atelier skin apply', () => {
     shortcuts.setAttribute('role', 'presentation')
     shortcuts.innerHTML = '<div class="fixture_mask"></div><div role="dialog" aria-modal="true" data-shortcut-modal="shortcuts"></div>'
     document.body.append(shortcuts)
-    // rc.2 SettingsRoot: createPortal(overlay, document.body) with the panel
-    // named by `data-shortcut-modal="settings"`.
+    const layer = document.createElement('div')
+    layer.dataset.documentPortal = ''
+    layer.style.display = 'contents'
     const overlay = document.createElement('div')
     overlay.setAttribute('role', 'presentation')
     const mask = document.createElement('div')
@@ -617,7 +641,8 @@ describe('Maid Atelier skin apply', () => {
     dialog.setAttribute('aria-modal', 'true')
     dialog.dataset.shortcutModal = 'settings'
     overlay.append(mask, dialog)
-    document.body.append(overlay)
+    layer.append(overlay)
+    document.body.append(layer)
     await flushMutations()
 
     expect(document.body.hasAttribute('data-maid-settings-open')).toBe(true)
@@ -627,13 +652,13 @@ describe('Maid Atelier skin apply', () => {
     expect(document.body.hasAttribute('data-maid-settings-in-sidebar')).toBe(false)
     expect(document.querySelector('[data-maid-settings-backdrop-frame]')).toBeNull()
 
-    overlay.remove()
+    layer.remove()
     await flushMutations()
     expect(document.body.hasAttribute('data-maid-settings-open')).toBe(false)
     shortcuts.remove()
   })
 
-  it('anchors the public rc.6 settings slot to the real sidebar footer', async () => {
+  it('anchors the settings slot to the real sidebar footer', async () => {
     document.body.innerHTML = `
       <div class="AppFrame_sidebarCol">
         <div>
@@ -1212,25 +1237,24 @@ describe('Maid Atelier skin apply', () => {
     expect(declarations(byId('review-header'), false)).not.toContain('maidAtelierWorkspaceHeaderEnter')
   })
 
-  it('keys the permission glyph colours on the 0.2.3 PermissionIcon drawings', () => {
-    // 0.2.3-alpha.2 redrew the workspace-write and full-access shields; the
-    // read-only check stroke kept its opening.
-    expect(CSS).toMatch(/path\[d\^='M5\.08545 8\.13775L7\.18455'\]\) \{\s*color: var\(--maid-permission-read\);/)
-    expect(CSS).toMatch(/path\[d\^='M14 6\.68994V4L9\.40444'\]\) \{\s*color: var\(--maid-permission-write\);/)
-    expect(CSS).toMatch(/path\[d\^='M8 4\.5V10'\]\) \{\s*color: var\(--maid-permission-full\);/)
-  })
-
-  it('lets seat visibility states apply in embedded conversations too', () => {
-    // The composer modules decide which seats carry these attributes (embedded
-    // seats only with the setting on), so the stylesheet accepts either phase marker.
-    const css = CSS.replace(/\r\n/g, '\n')
-    for (const state of ['hidden', 'capsule', 'expanding']) {
-      const seat = `[data-composer-seat][data-maid-composer-${state}]`
-      expect(css).not.toContain(`  [data-phase='active']\n  ${seat}`)
-      expect(css).toContain(`:is([data-phase='active'], [data-content-phase='active'])\n  ${seat}`)
+  it('matches permission colours to the host glyphs in the menu and mode trigger', () => {
+    const path = process.env.DSH_ICON_FIXTURE ?? resolve('../orca-link/tests/fixtures/dsh-icons.json')
+    const icons: { component: string; svg: string }[] = JSON.parse(readFileSync(path, 'utf8')).icons
+    const rules = flatCssRules(CSS).filter(rule => rule.body.includes('color: var(--maid-permission-'))
+    const doc = document.implementation.createHTMLDocument()
+    doc.body.setAttribute('data-dsh-maid-atelier', '')
+    for (const [kind, colour] of [['ReadOnly', 'read'], ['WorkspaceWrite', 'write'], ['FullAccess', 'full']]) {
+      const svg = icons.find(icon => icon.component === 'PermissionIcon' + kind + 'Regular')!.svg
+      doc.body.innerHTML = `<button role="menuitem"><span class="fixture_itemIcon">${svg}</span></button>
+        <button data-maid-mode-trigger><span class="fixture_triggerIcon">${svg}</span></button>`
+      const glyphs = doc.querySelectorAll('svg')
+      expect(glyphs).toHaveLength(2)
+      for (const glyph of glyphs) {
+        const matched = rules.filter(rule => glyph.matches(rule.selector))
+        expect(matched, kind).toHaveLength(1)
+        expect(matched[0]!.body).toContain('color: var(--maid-permission-' + colour + ');')
+      }
     }
-    // The fade between those states belongs to every seat that can carry them.
-    expect(css).toMatch(/:is\(\[data-phase='active'\], \[data-content-phase='active'\]\)\n  \[data-composer-seat\] \{\s*transition:\s*opacity 260ms/)
   })
 
   it('installs and restores the raster control plates', async () => {
@@ -1356,9 +1380,41 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).toMatch(/\[class\*='triggerEffort'\]\s*\{[^}]*color: #a77c36/s)
   })
 
-  it('anchors the model-menu rules to the native input.model seat', () => {
-    expect(CSS).toMatch(/\[data-composer-card\]:has\(\s*\[data-slot='conversation\.input\.model'\][\s\S]*?\[aria-expanded='true'\]\s*\+ \[role='menu'\]\[class\$='_menu'\]\s*\)\s*\{[^}]*backdrop-filter: none/s)
-    expect(CSS).toMatch(/\[data-composer-card\]\s*\[data-slot='conversation\.input\.model'\]\s*\[class\$='_root'\]:has\(> button\[class\$='_trigger'\]\[aria-haspopup='menu'\]\)\s*> \[role='menu'\]\[class\$='_menu'\]\s*\{[^}]*backdrop-filter: none/s)
+  it('shares the question card glass and palette with plan reviews', () => {
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    document.body.innerHTML = '<div data-plan-review-key="plan"><section></section></div>'
+    const card = document.querySelector('section')!
+    for (const dark of [false, true]) {
+      expect(declarations(card.parentElement!, dark)).toContain(dark ? '#edf1fa' : '#142044')
+      const surface = declarations(card, dark)
+      expect(surface).toContain('backdrop-filter: blur(16px)')
+      expect(surface).toContain(dark ? 'rgba(19, 35, 76, 0.98)' : 'rgba(255, 254, 250, 0.97)')
+    }
+    document.body.removeAttribute('data-ds-dark-theme')
+  })
+
+  it('leaves model menu filtering to the portaled MenuSurface', () => {
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    document.body.innerHTML = `
+      <div data-phase="hero"><div data-composer-card>
+        <div data-slot="conversation.input.model"><div class="model_root">
+          <button class="model_trigger" aria-haspopup="menu" aria-expanded="true"></button>
+        </div></div>
+      </div></div>
+      <div data-document-portal><div data-model-menu data-menu-material="translucent" role="menu">
+        <div aria-hidden="true"></div>
+        <div data-menu-group><div data-menu-group-heading></div></div>
+      </div></div>
+    `
+    const menu = document.querySelector<HTMLElement>('[data-model-menu]')!
+    const heading = menu.querySelector<HTMLElement>('[data-menu-group-heading]')!
+    const card = document.querySelector<HTMLElement>('[data-composer-card]')!
+    for (const dark of [false, true]) {
+      expect(declarations(heading, dark)).toContain(dark ? 'color: #d1b47e' : 'color: #8a6a36')
+      expect(declarations(menu, dark)).not.toContain('backdrop-filter:')
+      expect(declarations(card, dark)).toContain(dark ? 'blur(3px)' : 'blur(2.5px)')
+    }
+    document.body.removeAttribute('data-ds-dark-theme')
   })
 
   it('composes one scale-owned composer frame across hero and workspace widths', () => {
@@ -1538,27 +1594,16 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).not.toMatch(/\[data-maid-sidebar-size='rail'\]\s*\[data-skin-chrome='titlebar-brand'\]\s*\{[^}]*display: none/s)
   })
 
-  it('re-asserts the frameless frame rows through CSSOM env(), bypassing the module pipeline', async () => {
+  it('positions drag handles at the measured content boundary', async () => {
     fiber = await mount()
     const sheet = document.querySelector<HTMLStyleElement>("[data-skin-chrome='sidebar-width-rule']")
     const cssText = [...(sheet?.sheet?.cssRules ?? [])].map(rule => rule.cssText).join(' ')
-    // jsdom's CSS parser drops the env() declaration body (the real browser
-    // keeps `grid-template-rows: env(titlebar-area-height, 40px) 1fr`), so
-    // assert the repaired selectors and the handle boundary instead.
-    expect(cssText).toContain('[data-wco]')
-    expect(cssText).toContain('[data-desktop]')
     expect(cssText).toContain('handle"]')
     expect(cssText).toContain('top: var(--maid-titlebar-height, 0px)')
   })
 
-  it('starts the top curtain below the frameless title-bar row', () => {
-    // The offset height must come from the runtime variable, never from env():
-    // the CSS-modules pipeline rewrites env() identifiers, so a hardcoded
-    // env() rule would silently fall back to 0 and paint over the title bar.
-    const trimOffsetRule = CSS.match(
-      /\[data-skin-chrome='top-trim'\]\s*\{\s*top: var\(--maid-titlebar-height, 0px\)/s,
-    )?.[1] ?? ''
-    expect(trimOffsetRule).not.toBeNull()
+  it('seats the top curtain flush with the column that already clears the title bar', () => {
+    expect(CSS).toMatch(/\[data-skin-chrome='top-trim'\]\s*\{\s*top:\s*0;\s*\}/)
     expect(CSS).not.toMatch(/env\(titlebar-area-height/)
   })
 
@@ -1857,7 +1902,7 @@ describe('Maid Atelier skin apply', () => {
     expect(crowdedOtherRule).toContain('translate: -100vw 0')
   })
 
-  it('recovers the rc.6 rail search after its stale click collapses the wide field', async () => {
+  it('recovers the rail search after its stale click collapses the wide field', async () => {
     document.body.innerHTML = `
       <div class="AppFrame_sidebarCol">
         <div class="fixture_search">
@@ -1951,10 +1996,10 @@ describe('Maid Atelier skin apply', () => {
   it('lights the running terminal indicator through the native ongoing state', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `<div data-terminal>
-      <svg class="hash_spinner hash_runState" data-state="ongoing"></svg>
+      <span class="hash_spinner hash_runState" data-state="ongoing" aria-hidden="true"></span>
       <span class="hash_dot hash_runState" data-state="done"></span>
       <span class="hash_dot hash_runState" data-state="error"></span>
-    </div><svg class="hash_spinner" data-state="ongoing"></svg>`
+    </div><span class="hash_spinner" data-state="ongoing" aria-hidden="true"></span>`
     const indicators = [...document.querySelectorAll<HTMLElement>('[data-state]')]
     for (const dark of [false, true]) {
       expect(declarations(indicators[0]!, dark)).toContain('drop-shadow(0 0 6px rgba(197, 164, 104, 0.7))')
@@ -2051,7 +2096,7 @@ describe('Maid Atelier skin apply', () => {
         <div class="renderer-seat">
           <div class="assistant-root">
             <div class="assistant-body">
-              <div class="hash_markdown_hash" data-fixture="markdown"></div>
+              <div class="fixture_markdown rendered" data-fixture="markdown"></div>
               <div data-variant="think" data-fixture="think"></div>
               <div data-variant="others" data-fixture="command"></div>
             </div>
@@ -2202,7 +2247,7 @@ describe('Maid Atelier skin apply', () => {
     const cardZ = Number(CSS.match(/body\[data-dsh-maid-atelier\] \[data-composer-card\] \{[^}]*z-index: (\d+)/)?.[1])
     const dockZ = Number(dockRule.match(/z-index: (\d+)/)?.[1])
     expect(dockZ).toBeGreaterThan(cardZ)
-    expect(CSS).toMatch(/\[data-slot='conversation\.composer\.dock'\] > \* \[class\*='sep'\]\s*\{[^}]*rgba\(74, 93, 130, 0\.55\)/s)
+    expect(CSS).toMatch(/\[data-slot='conversation\.composer\.dock'\] > \[data-slot-item\] > \* \[class\*='sep'\]\s*\{[^}]*rgba\(74, 93, 130, 0\.55\)/s)
     expect(CSS).toMatch(/\[data-ds-dark-theme\]\s*\[data-composer-card\] \+ div\[class\*='dock'\]\s*\{[^}]*--maid-dock-tint: rgba\(10, 20, 48, 0\.48\)[^}]*color: #aebdde/s)
   })
 
@@ -2596,8 +2641,9 @@ describe('Maid Atelier skin apply', () => {
   })
 
   it('keeps the settings panel translucent above the dimmed composer', () => {
-    // rc.1 mounts the overlay in the settings slot; rc.2 portals it to <body>.
-    const overlay = /:is\(\[data-slot='sidebar\.settings'\] \[role='presentation'\], :where\(body\) > \[role='presentation'\]\[data-maid-settings-overlay\]\)/.source
+    // rc.1 mounts the overlay in the settings slot; later hosts portal it into a
+    // `[data-document-portal]` layer under <body>.
+    const overlay = /:is\(\[data-slot='sidebar\.settings'\] \[role='presentation'\], :where\(body > \[data-document-portal\]\) > \[role='presentation'\]\[data-maid-settings-overlay\]\)/.source
     const settingsSurfaceRule = CSS.match(
       new RegExp(`${overlay}\\s*> \\[role='dialog'\\]\\[aria-modal='true'\\]\\s*\\{([^}]*)\\}`, 's'),
     )?.[1] ?? ''
@@ -2853,32 +2899,37 @@ describe('Maid Atelier skin apply', () => {
     expect(accentRule).toContain('inset: 7px auto 7px 5px')
   })
 
-  it('keeps the official StateDot circle pair and pauses its arc on phones and reduced motion', () => {
+  it('keeps the official StateDot loader and pauses its arc on phones and reduced motion', () => {
     const runningDotRule = CSS.match(
-      /\[data-maid-session-row\] svg\[data-state='ongoing'\]\s*\{([^}]*)\}/s,
+      /\[data-maid-session-row\] span\[data-state='ongoing'\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
-    // StateDot.tsx at c36a83ff: both circles live in the rotating group;
-    // animation and arc geometry come from the host's CSS module.
+    // StateDot.tsx at f7cb98e4: the rotor span turns and each clipped arc span
+    // breathes; size and animation come from inline style and the host module.
     document.body.innerHTML = `<div data-maid-session-row>
-      <svg data-state="ongoing" viewBox="0 0 24 24"><g>
-        <circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="9.5"/>
-      </g></svg>
+      <span class="hash_spinner" data-state="ongoing" aria-hidden="true"
+        style="width: 14px; height: 14px; --dsh-state-dot-stroke: 1.1666666666666667px; --dsh-state-dot-inset: 0.875px;">
+        <span class="hash_spinnerTrack"></span>
+        <span class="hash_spinnerRotor">
+          <span class="hash_spinnerClip" data-side="left"><span class="hash_spinnerArc"></span></span>
+          <span class="hash_spinnerClip" data-side="right"><span class="hash_spinnerArc"></span></span>
+        </span>
+      </span>
     </div>`
-    const runningChildren = "[data-maid-session-row] svg[data-state='ongoing'] > g > circle"
+    const runningChildren = "[data-maid-session-row] span[data-state='ongoing'] span"
     const phoneRules = [...CSS.matchAll(
       /@media \(max-width: 700px\)\s*\{([\s\S]*?)\n\}/g,
     )].map(match => match[1]).join('\n')
     const reducedMotionRules = [...CSS.matchAll(
       /@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/g,
     )].map(match => match[1]).join('\n')
-    expect(runningDotRule).toContain('width: 12px')
+    expect(runningDotRule).toContain('width: 12px !important')
+    expect(runningDotRule).toContain('height: 12px !important')
     expect(runningDotRule).toContain('radial-gradient')
-    expect(runningDotRule).toContain('shape-rendering: geometricPrecision')
-    expect(document.querySelectorAll(runningChildren)).toHaveLength(2)
+    expect(document.querySelectorAll(runningChildren)).toHaveLength(6)
     expect(phoneRules).toContain(runningChildren)
     expect(phoneRules).toContain('animation: maidAtelierSessionJewelPulse')
     expect(reducedMotionRules).toContain(runningChildren)
-    expect(reducedMotionRules).toMatch(/svg\[data-state='ongoing'\]\s*\{[^}]*animation: none[^}]*will-change: auto/s)
+    expect(reducedMotionRules).toMatch(/span\[data-state='ongoing'\]\s*\{[^}]*animation: none[^}]*will-change: auto/s)
     expect(reducedMotionRules).toContain('animation: none')
   })
 

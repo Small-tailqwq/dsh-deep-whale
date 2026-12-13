@@ -35,15 +35,6 @@ Click an image for the full size.
 > [!NOTE]
 > If you use dsh-web (you installed `@linxin666/dsh-web-all`), install `maid-atelier` and `orca-link` from dsh-web's own skin center instead of running the commands below. The two distributions are adapted separately, and mixing them in one profile breaks the layout.
 
-Pick the release line for your DSH version first:
-
-| DSH | Skin version | How to install |
-|---|---|---|
-| 0.2.2 | 0.1.x (npm `latest`) | Use the package names below as they are |
-| 0.2.3 series (from alpha.2) | 0.2.x preview (npm `next`) | Append `@next` to each package name, e.g. `@smalltailqwq/dsh-client-ui-skin-maid-atelier@next` |
-
-The GitHub source's `main` branch follows the `next` line.
-
 ### Official desktop app
 
 1. Choose one or more skins. Open **Plugins** in the sidebar, click **Add plugin**, and install the corresponding npm packages below one at a time.
@@ -65,7 +56,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-With its default configuration, DSH's bundled pnpm 11.7.0 prefers npm versions published at least 24 hours ago. To install a specific new release immediately, enter `package-name@^version` in the same **Add plugin** field, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.12` (without a command prefix). This explicit `add` installs the new release and records its exact version in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`, while keeping the dependency as a caret range. This behavior describes the bundled version and default configuration; other pnpm versions or custom policies may differ. GitHub sources are not subject to this npm package-age check.
+With its default configuration, DSH's bundled pnpm 11.7.0 prefers npm versions published at least 24 hours ago. To install a specific new release immediately, enter `package-name@^version` in the same **Add plugin** field, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.11` (without a command prefix). This explicit `add` installs the new release and records its exact version in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`, while keeping the dependency as a caret range. This behavior describes the bundled version and default configuration; other pnpm versions or custom policies may differ. GitHub sources are not subject to this npm package-age check.
 
 The desktop app manages its own `desktop` profile; you do not need to set up a `dsh` command. The `web` commands below do not install skins into the desktop app.
 
@@ -113,11 +104,7 @@ Then **restart DSH once**. If you installed the manager, open **Settings → Ski
 
 - For one skin, you can omit the other skin's and the manager's `add` commands; without the manager, the customization panel, graphical version-compatibility approval and automatic management of mutual exclusion between skins are unavailable. Once installed, keep the manager enabled. For multiple skins, install and keep it enabled to prevent them from running together.
 - If you installed both skins, DSH still looks like the official default after the first restart. That's expected: two skins running together clash, so the manager turns both off and lets you pick one.
-- Rather not type commands? Send this line to any AI assistant (or DSH itself) and it will install everything by following [INSTALL.md](INSTALL.md):
-
-  ```
-  Read https://github.com/Small-tailqwq/dsh-deep-whale/INSTALL.md and install this repository's skins as instructed
-  ```
+- See the [installation guide](INSTALL.md) for desktop and Web instructions.
 
 ## Updating
 
@@ -140,7 +127,7 @@ This works for both sources: npm installs move to the newest release, GitHub ins
 With its default configuration, DSH's bundled pnpm 11.7.0 prefers npm versions published at least 24 hours ago, so `update` may stay on an older release. To install a specific new release immediately, explicitly `add` it with `@^<version>` after the package name: pnpm installs it and records its exact version in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`, while keeping the dependency as a caret range. Other pnpm versions or custom policies may differ. Version numbers are listed under [Releases](https://github.com/Small-tailqwq/dsh-deep-whale/releases):
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.12'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.11'
 ```
 
 Keep the `^`: without it the package is pinned to that exact version and later `update` runs won't upgrade it.
@@ -149,7 +136,7 @@ Keep the `^`: without it the package is pinned to that exact version and later `
 
 **The skin disappeared after upgrading DSH**
 
-Each skin declares its supported DSH version range (the `latest` line supports DSH 0.2.2; the `next` line supports 0.2.3-alpha.2 through the stable 0.2.3 release). When DSH moves ahead of a skin, DSH disables the skin and falls back to the official UI, so an outdated skin can't hide controls such as the input box.
+Each skin declares its supported DSH version range (currently 0.3.0-rc.1 through the stable 0.3.0 release). When DSH moves ahead of a skin, DSH disables the skin and falls back to the official UI, so an outdated skin can't hide controls such as the input box.
 
 Update the skins first. If no update is out yet and you'd like to keep using the old skin, open **Settings → Skins**: the disabled skin shows “Not declared for DSH x.y.z; disabled automatically”. Click **Switch** and confirm. This approval covers only the current skin version and DSH version and is checked again when either changes; you can switch back to **Official Default** at any time.
 
@@ -198,7 +185,7 @@ For local development, or to test a specific commit, clone the repository and in
 
 ```sh
 git clone --depth 1 https://github.com/Small-tailqwq/dsh-deep-whale
-node <absolute clone path>/.agents/skills/dsh-skin-install/scripts/stage-mutual-exclusion.mjs --profile web --target maid-atelier
+node <absolute clone path>/scripts/stage-mutual-exclusion.mjs --profile web --target maid-atelier
 dsh plugin --profile web add <absolute clone path>/skin-manager
 dsh plugin --profile web add <absolute clone path>/maid-atelier
 dsh plugin --profile web add <absolute clone path>/orca-link

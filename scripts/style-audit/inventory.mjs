@@ -137,7 +137,7 @@ export function cssInventory(skin) {
   return { rows, issues, exports, sheets, properties }
 }
 
-function bindingOf(node, name) {
+export function bindingOf(node, name) {
   for (let scope = node; scope; scope = scope.parent) {
     const declares = binding => binding && (ts.isIdentifier(binding) ? binding.text === name
       : binding.elements?.some(element => declares(element.name)))
@@ -278,8 +278,7 @@ export function selectorTokens(selector) {
   return tokens
 }
 
-export function sourceEvidence(rows, host, localClasses) {
-  const index = new Map(), local = new Set(Object.values(localClasses).flatMap(map => Object.values(map)))
+export function hostClassInventory(host) {
   const hostClasses = new Map()
   const parseErrors = []
   for (const [path, entry] of host.sources) {
@@ -297,6 +296,12 @@ export function sourceEvidence(rows, host, localClasses) {
       }
     } })
   }
+  return { hostClasses, parseErrors }
+}
+
+export function sourceEvidence(rows, host, localClasses) {
+  const index = new Map(), local = new Set(Object.values(localClasses).flatMap(map => Object.values(map)))
+  const { hostClasses, parseErrors } = hostClassInventory(host)
   const names = new Set(rows.flatMap(row => selectorTokens(row.query)).filter(token => token.kind === 'attribute' && token.name.startsWith('data-')).map(token => token.name))
   for (const name of names) {
     const matches = []

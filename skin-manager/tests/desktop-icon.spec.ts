@@ -133,6 +133,13 @@ describe('desktop icon plan', () => {
     expect(isManagedIcon(`${managed}-evil\\x.ico,0`, managed)).toBe(false)
     expect(isManagedIcon(EXE_ICON, managed)).toBe(false)
   })
+
+  it('resolves a quoted Windows IconLocation without crossing directories or drives', () => {
+    expect(isManagedIcon(`"${managed}/sub/../x.ico",-2`, managed)).toBe(true)
+    expect(isManagedIcon(`${managed}\\..\\x.ico,0`, managed)).toBe(false)
+    expect(isManagedIcon(desired.replace('C:', 'D:'), managed)).toBe(false)
+    expect(isManagedIcon('C:x.ico,0', managed)).toBe(false)
+  })
 })
 
 describe('desktop icon sync', () => {

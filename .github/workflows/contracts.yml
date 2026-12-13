@@ -1,0 +1,87 @@
+name: Skin contracts
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: Official DSH alpha or RC tag to preview (defaults to the declared skin peer)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  host-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: orca-link/package-lock.json
+      - run: npm ci --prefix orca-link --ignore-scripts --no-audit --no-fund
+      - name: Compare fixtures with the official DSH tag
+        env:
+          DSH_TAG: ${{ inputs.host }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          args=()
+          fixture=orca-link/tests/fixtures/dsh-icons.json
+          if [[ -z "$DSH_TAG" ]] && git cat-file -e "HEAD^:$fixture" 2>/dev/null; then
+            base=$(git show "HEAD^:$fixture" | jq -er .hostVersion)
+            if [[ "$base" != "$(jq -er .hostVersion "$fixture")" ]]; then
+              args+=(--base "$base")
+            fi
+          fi
+          node scripts/host-fixtures.mjs --ref "$DSH_TAG" "${args[@]}" --out "$RUNNER_TEMP/dsh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-fixtures
+          path: ${{ runner.temp }}/dsh/host-fixtures.json
+          if-no-files-found: warn
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '*/package-lock.json'
+      - name: Install pinned tools
+        run: |
+          for package in maid-atelier orca-link skin-manager; do
+            npm ci --prefix "$package" --ignore-scripts --no-audit --no-fund
+          done
+      - name: Check declarations, release files and host fixtures
+        run: |
+          test -z "$(git ls-files -- .agents/notes .agents/knowledge .agents/bridge-state .test-env)"
+          node orca-link/node_modules/typescript/bin/tsc -p tsconfig.contracts.json
+          node --test scripts/*.test.mjs scripts/style-audit/*.test.mjs
+      - name: Test all packages
+        run: |
+          for package in maid-atelier orca-link skin-manager; do
+            npm --prefix "$package" test
+          done
+      - name: Rebuild and compare tracked output
+        run: |
+          for package in maid-atelier orca-link skin-manager; do
+            npm --prefix "$package" run build
+          done
+          # The checkout used for verification has a new commit ID.
+          git diff --exit-code -I'^  "sourceCommit": "[0-9a-f]{40}",$' -- '*/skin.build.json'
+          git diff --exit-code -- . ':(exclude)*/skin.build.json'
+          test -z "$(git ls-files --others --exclude-standard -- '*/lib/*' '*/assets/runtime/*' '*/src/*')"

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { installOrcaLinkStatus, type LinkStatus } from '../src/client/link-status.ts'
 import {
   installOrcaStatusCharacter,
   isLinkStatus,
@@ -7,7 +8,6 @@ import {
   statusFrameDuration,
   statusFrameInterval,
 } from '../src/client/status-character.ts'
-import type { LinkStatus } from '../src/client/link-status.ts'
 
 const classes = {
   character: 'character',
@@ -110,5 +110,73 @@ describe('ORCA LINK status character', () => {
 
     dispose()
     expect(document.querySelector('[data-orca-link-character]')).toBeNull()
+  })
+
+  it('tracks DSH 0.3.0-rc.1 sending, preparing, stopped, turn-error, workflow-run, and plan-preview signals', async () => {
+    document.body.innerHTML = `
+      <div data-phase="active">
+        <div data-conversation-scroll>
+          <div data-chat-flow>
+            <div data-chat-flow-kind="assistant-step"><div data-tool="bash" data-state="preparing"></div></div>
+          </div>
+          <div data-composer-seat><div data-composer-input contenteditable="true" data-phase="plain"></div></div>
+        </div>
+      </div>
+      <aside id="right-pane"><section data-plan-preview="plan-1" hidden></section></aside>
+    `
+    const dispose = installOrcaLinkStatus(document.body)
+    const flush = async (): Promise<void> => { await new Promise(resolve => { setTimeout(resolve, 150) }) }
+    const flow = document.querySelector<HTMLElement>('[data-chat-flow]')!
+    const input = document.querySelector<HTMLElement>('[data-composer-input]')!
+    const preview = document.querySelector<HTMLElement>('[data-plan-preview]')!
+
+    // Tool preparing counts as working.
+    expect(document.body.dataset.orcaLinkStatus).toBe('working')
+
+    // Composer sending phase maps to syncing.
+    input.dataset.phase = 'sending'
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('syncing')
+    input.dataset.phase = 'plain'
+
+    // Running workflow run counts as working.
+    flow.innerHTML = '<div data-chat-flow-kind="workflow"><div data-workflow-run data-run-status="running"></div></div>'
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('working')
+
+    // Stopped tool (0.2.x/0.3.0-rc.1 manual abort) maps to fault even with a turn-tail.
+    flow.innerHTML = `
+      <div data-chat-flow-kind="assistant-step"><div data-tool="bash" data-state="stopped"></div></div>
+      <div data-chat-flow-kind="turn-tail"></div>
+    `
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('fault')
+
+    // Terminal turn-error flow kind maps to fault even without a nested StateDot.
+    flow.innerHTML = `
+      <div data-chat-flow-kind="turn-error"></div>
+      <div data-chat-flow-kind="turn-tail"></div>
+    `
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('fault')
+
+    // Settled turn defaults to complete while the right-pane plan preview is hidden,
+    // and enters review as soon as the plan preview becomes visible.
+    flow.innerHTML = `
+      <div data-chat-flow-kind="assistant-step"></div>
+      <div data-chat-flow-kind="turn-tail"></div>
+    `
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('complete')
+
+    preview.removeAttribute('hidden')
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('review')
+
+    preview.setAttribute('hidden', '')
+    await flush()
+    expect(document.body.dataset.orcaLinkStatus).toBe('complete')
+
+    dispose()
   })
 })

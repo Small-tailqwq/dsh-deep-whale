@@ -36,26 +36,166 @@ describe('ORCA relational state projected as attributes (no :has() probes)', () 
 
   it('tags only the settings portal mask, and removes the tag with the dialog and on dispose', async () => {
     const dispose = installOrcaSettingsOverlay(document.body)
-    const mask = document.createElement('div')
-    mask.setAttribute('role', 'presentation')
-    mask.innerHTML = '<div role="dialog" aria-modal="true" data-shortcut-modal="settings"></div>'
-    const unrelated = document.createElement('div')
-    unrelated.setAttribute('role', 'presentation')
-    unrelated.innerHTML = '<div role="dialog" aria-modal="true" data-shortcut-modal="shortcuts"></div>'
-    document.body.append(mask, unrelated)
+    // Each mask mounts in a display: contents `[data-document-portal]` layer
+    // that joins <body> already filled.
+    const portalLayer = (inner: string): HTMLElement => {
+      const layer = document.createElement('div')
+      layer.setAttribute('data-document-portal', '')
+      layer.style.display = 'contents'
+      layer.innerHTML = `<div role="presentation">${inner}</div>`
+      return layer
+    }
+    const layer = portalLayer('<div role="dialog" aria-modal="true" data-shortcut-modal="settings"></div>')
+    const mask = layer.firstElementChild!
+    const unrelated = portalLayer('<div role="dialog" aria-modal="true" data-shortcut-modal="shortcuts"></div>')
+    document.body.append(layer, unrelated)
     await flush()
     expect(mask.hasAttribute('data-orca-settings-overlay')).toBe(true)
-    expect(unrelated.hasAttribute('data-orca-settings-overlay')).toBe(false)
+    expect(unrelated.firstElementChild!.hasAttribute('data-orca-settings-overlay')).toBe(false)
 
-    mask.remove()
+    layer.remove()
     await flush()
     expect(document.querySelector('[data-orca-settings-overlay]')).toBeNull()
 
-    document.body.append(mask)
+    document.body.append(layer)
     await flush()
     expect(mask.hasAttribute('data-orca-settings-overlay')).toBe(true)
     dispose()
     expect(mask.hasAttribute('data-orca-settings-overlay')).toBe(false)
+  })
+
+  function portal() {
+    const layer = document.createElement('div')
+    layer.setAttribute('data-document-portal', '')
+    layer.innerHTML = '<div role="presentation"><div aria-hidden="true"></div><div role="dialog" data-shortcut-modal="settings"><nav><div></div><div></div></nav></div></div>'
+    const nav = layer.querySelector('nav')!
+    const list = nav.lastElementChild!
+    Object.defineProperties(list, { scrollHeight: { value: 480 }, clientHeight: { value: 160 } })
+    return { layer, mask: layer.firstElementChild!, nav, list }
+  }
+
+  it('rebinds navigation when the host swaps portals without an intervening close', async () => {
+    const old = portal()
+    const next = portal()
+    document.body.append(old.layer)
+    const dispose = installOrcaSettingsOverlay(document.body)
+    try {
+      expect(old.nav.hasAttribute('data-orca-settings-more')).toBe(true)
+      old.layer.replaceWith(next.layer)
+      await flush()
+      expect(old.mask.hasAttribute('data-orca-settings-overlay')).toBe(false)
+      expect(old.nav.hasAttribute('data-orca-settings-more')).toBe(false)
+      expect(next.nav.hasAttribute('data-orca-settings-more')).toBe(true)
+      next.list.scrollTop = 320
+      next.list.dispatchEvent(new Event('scroll'))
+      expect(next.nav.hasAttribute('data-orca-settings-more')).toBe(false)
+      next.list.scrollTop = 0
+      next.list.dispatchEvent(new Event('scroll'))
+      expect(next.nav.hasAttribute('data-orca-settings-more')).toBe(true)
+    } finally { dispose() }
+    expect(next.nav.hasAttribute('data-orca-settings-more')).toBe(false)
+  })
+
+  it.each([true, false])('keeps one live overlay until the final release (oldest first: %s)', oldestFirst => {
+    const { mask, layer, nav } = portal()
+    mask.setAttribute('data-orca-settings-overlay', 'original')
+    document.body.append(layer)
+    const first = installOrcaSettingsOverlay(document.body)
+    const second = installOrcaSettingsOverlay(document.body)
+    const leave = oldestFirst ? first : second
+    try {
+      leave()
+      leave()
+      expect(document.body.hasAttribute('data-orca-settings-open')).toBe(true)
+      expect(mask.hasAttribute('data-orca-settings-overlay')).toBe(true)
+      expect(nav.hasAttribute('data-orca-settings-more')).toBe(true)
+    } finally {
+      first()
+      second()
+    }
+    expect(mask.getAttribute('data-orca-settings-overlay')).toBe('original')
+    expect(document.body.hasAttribute('data-orca-settings-open')).toBe(false)
+    const dispose = installOrcaSettingsOverlay(document.body)
+    mask.setAttribute('data-orca-settings-overlay', 'host')
+    dispose()
+    expect(mask.getAttribute('data-orca-settings-overlay')).toBe('host')
+  })
+
+  it('preserves a later body writer on disposal', () => {
+    document.body.append(portal().layer)
+    const dispose = installOrcaSettingsOverlay(document.body)
+    document.body.setAttribute('data-orca-settings-open', 'host')
+    dispose()
+    expect(document.body.getAttribute('data-orca-settings-open')).toBe('host')
+  })
+
+  it('preserves later writers through scroll and close while the skin remains active', async () => {
+    const { layer, nav, list } = portal()
+    document.body.append(layer)
+    const dispose = installOrcaSettingsOverlay(document.body)
+    try {
+      document.body.setAttribute('data-orca-settings-open', 'host')
+      nav.setAttribute('data-orca-settings-more', 'host')
+      list.scrollTop = 320
+      list.dispatchEvent(new Event('scroll'))
+      layer.remove()
+      await flush()
+      expect.soft(nav.getAttribute('data-orca-settings-more')).toBe('host')
+      expect(document.body.getAttribute('data-orca-settings-open')).toBe('host')
+    } finally { dispose() }
+  })
+
+  it('ignores unrelated dialogs ahead of the real settings portal', () => {
+    const other = portal()
+    other.layer.removeAttribute('data-document-portal')
+    const settings = portal()
+    document.body.append(other.layer, settings.layer)
+    const dispose = installOrcaSettingsOverlay(document.body)
+    try {
+      expect(other.mask.hasAttribute('data-orca-settings-overlay')).toBe(false)
+      expect(other.nav.hasAttribute('data-orca-settings-more')).toBe(false)
+      expect(settings.mask.hasAttribute('data-orca-settings-overlay')).toBe(true)
+    } finally { dispose() }
+  })
+
+  it('rolls back a failed navigation observer and permits a fresh installation', () => {
+    const { layer, list, nav } = portal()
+    nav.setAttribute('data-orca-settings-more', 'original')
+    document.body.append(layer)
+    const disconnect = vi.fn()
+    vi.stubGlobal('ResizeObserver', class {
+      observe() { throw new Error('observation failed') }
+      disconnect = disconnect
+    })
+    try {
+      expect(() => installOrcaSettingsOverlay(document.body)).toThrow('observation failed')
+      expect(disconnect).toHaveBeenCalledOnce()
+      expect(document.body.hasAttribute('data-orca-settings-open')).toBe(false)
+      list.dispatchEvent(new Event('scroll'))
+      expect(nav.getAttribute('data-orca-settings-more')).toBe('original')
+    } finally { vi.unstubAllGlobals() }
+    const dispose = installOrcaSettingsOverlay(document.body)
+    expect(nav.getAttribute('data-orca-settings-more')).toBe('')
+    dispose()
+    expect(nav.getAttribute('data-orca-settings-more')).toBe('original')
+  })
+
+  it('releases detached sidebar marks without removing foreign marks', async () => {
+    document.body.innerHTML = `
+      <div data-slot="sidebar"><div><div><span role="tooltip"></span></div></div></div>
+      <div data-orca-dialog-root="unrelated"></div>`
+    const pane = document.querySelector('[data-slot]')!.firstElementChild!
+    const row = pane.firstElementChild!
+    const dispose = installOrcaSettingsOverlay(document.body)
+    try {
+      expect(pane.hasAttribute('data-orca-tooltip-root')).toBe(true)
+      row.setAttribute('data-orca-tooltip-carrier', 'other-owner')
+      pane.remove()
+      await flush()
+      expect(pane.hasAttribute('data-orca-tooltip-root')).toBe(false)
+    } finally { dispose() }
+    expect(row.getAttribute('data-orca-tooltip-carrier')).toBe('other-owner')
+    expect(document.body.lastElementChild!.getAttribute('data-orca-dialog-root')).toBe('unrelated')
   })
 
   it('tags the sidebar root and its children that hold a tooltip, dialog or cordis panel', async () => {

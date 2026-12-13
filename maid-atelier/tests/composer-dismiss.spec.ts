@@ -15,9 +15,7 @@ interface Fixture {
   dispose: () => void
 }
 
-// DSH 0.2.0 renders one [data-composer-stats] row; 0.2.1 renders one
-// [data-composer-stat] dock entry per pill.
-function mount(layout: 'row' | 'entry' = 'row'): Fixture {
+function mount(stat: 'activity' | 'usage' = 'activity'): Fixture {
   const root = document.createElement('div')
   root.dataset.phase = 'active'
   const scrollport = document.createElement('div')
@@ -34,22 +32,17 @@ function mount(layout: 'row' | 'entry' = 'row'): Fixture {
   card.append(input)
   const dock = document.createElement('div')
   dock.className = 'fixture_dock'
-  const slot = document.createElement('span')
-  slot.dataset.slot = 'conversation.composer.dock'
-  const stats = document.createElement(layout === 'row' ? 'div' : 'span')
-  if (layout === 'row') stats.dataset.composerStats = ''
-  else stats.dataset.composerStat = 'activity'
-  const pill = document.createElement('button')
-  pill.type = 'button'
-  pill.setAttribute('aria-haspopup', 'dialog')
-  pill.setAttribute('aria-expanded', 'false')
+  dock.dataset.composerDock = ''
+  dock.innerHTML = `<div data-slot="conversation.composer.dock" style="display: contents">
+    <div data-slot-item style="display: contents"><span data-composer-stat="${stat}">
+      <button class="fixture_pill" type="button" aria-haspopup="dialog" aria-expanded="false"></button>
+    </span></div>
+  </div>`
+  const pill = dock.querySelector('button')!
   // The host's StatsPills owns this toggle; the skin only activates its button.
   pill.addEventListener('click', () => {
     pill.setAttribute('aria-expanded', String(pill.getAttribute('aria-expanded') !== 'true'))
   })
-  stats.append(pill)
-  slot.append(stats)
-  dock.append(slot)
   seat.append(card, dock)
   scrollport.append(flow, seat)
   phaseBody.append(scrollport)
@@ -129,8 +122,8 @@ describe('maid composer hide/collapse dialog hand-off', () => {
     disposeCurrent()
   })
 
-  it('dismisses an open pill rendered as a per-stat dock entry', async () => {
-    const { seat, pill, dispose } = mount('entry')
+  it('dismisses the usage pill in its own dock entry', async () => {
+    const { seat, pill, dispose } = mount('usage')
     pill.setAttribute('aria-expanded', 'true')
     const spy = pillClicks()
 
@@ -142,7 +135,7 @@ describe('maid composer hide/collapse dialog hand-off', () => {
   })
 
   it.each([HIDDEN, CAPSULE])('dismisses the context panel outside the stats slot on %s', async (attribute) => {
-    const { seat, dock, dispose } = mount('entry')
+    const { seat, dock, dispose } = mount()
     const context = document.createElement('button')
     context.setAttribute('aria-haspopup', 'dialog')
     context.setAttribute('aria-expanded', 'true')

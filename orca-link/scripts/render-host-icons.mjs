@@ -6,24 +6,35 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 
 const require = createRequire(import.meta.url)
-const primitivePath = 'packages/client/ui-primitives/src/icons/index.tsx'
-const permissionPath = 'packages/client/ui-primitives/src/PermissionIcon.tsx'
+const primitivePath = 'packages/client/ui-primitives/src/client/icons/index.tsx'
+const permissionPath = 'packages/client/ui-primitives/src/client/PermissionIcon.tsx'
 const composerPath = 'packages/client/ui-conversation/src/client/skeleton/InputBar.tsx'
-const dockPath = 'packages/client/ui-dockkit/src/components/TabPanel.tsx'
+const dockPath = 'packages/client/ui-dockkit/src/client/components/TabPanel.tsx'
 const browserPath = 'packages/client/ui-sidebar-browser/src/client/view/BrowserBody.tsx'
-const stateDotPath = 'packages/client/ui-primitives/src/StateDot.tsx'
-const artworkPath = 'packages/client/ui-primitives/src/icons/artwork.ts'
+const artworkPath = 'packages/client/ui-primitives/src/client/icons/artwork.ts'
+export const loaderSources = Object.fromEntries(Object.entries({
+  FileUpload: 'packages/client/ui-attachment/src/FileCard',
+  PlatformAuthorization: 'packages/client/ui-settings-account/src/client/PlatformOverlay',
+  StateDotOngoing: 'packages/client/ui-primitives/src/client/StateDot',
+}).map(([name, stem]) => [name, [stem + '.tsx', stem + '.module.css']]))
 
 /** Read immutable Git objects; the host checkout and its dependencies are unused. */
-export function renderHostIcons(source, ref) {
+export function renderHostIcons(source, ref, inventory) {
   const git = (...args) => execFileSync('git', ['-C', source, ...args], {
     encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
   }).trimEnd()
-  const hostCommit = git('rev-parse', '--verify', `${ref}^{commit}`)
-  const files = new Set(git('ls-tree', '-r', '--name-only', hostCommit).split('\n'))
+  const hostCommit = git('rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`)
+  if (inventory && inventory.commit !== hostCommit) throw new Error('Host source inventory is for another commit')
+  const files = inventory?.blobs ?? new Set(git('ls-tree', '-r', '--name-only', hostCommit).split('\n'))
   const sources = new Map()
   const modules = new Map()
   const read = path => {
+    if (!files.has(path)) throw new Error('Missing host icon source: ' + path)
+    const entry = inventory?.sources.get(path)
+    if (entry) {
+      sources.set(path, entry.blob)
+      return entry.text.trimEnd()
+    }
     sources.set(path, git('rev-parse', `${hostCommit}:${path}`))
     return git('show', `${hostCommit}:${path}`)
   }
@@ -110,18 +121,6 @@ export function renderHostIcons(source, ref) {
     }
   }
 
-  const stateDot = parse(stateDotPath)
-  read('packages/client/ui-primitives/src/StateDot.module.css')
-  // Class names and refs have no drawing effect during static rendering.
-  const stateIcons = evaluate(stateDotPath, `
-    const clsx = (...names) => names.filter(Boolean).join(' ')
-    const css = { spinner: 'spinner', spinnerMotion: 'spinnerMotion', spinnerTrack: 'spinnerTrack', spinnerArc: 'spinnerArc' }
-    const syncSpinner = undefined
-    ${declarations(stateDot, ['StateDot'])}
-  `)
-  render('StateDotOngoing', stateIcons.StateDot, { state: 'ongoing' })
-  render('StateDotOngoingLarge', stateIcons.StateDot, { state: 'ongoing', size: 28 })
-
   const composer = parse(composerPath)
   const inline = []
   const visit = node => {
@@ -150,17 +149,17 @@ export function renderHostIcons(source, ref) {
   render('SandboxDisabled', sandbox.SandboxPolicyIcon, { sandboxed: false }, `${browserPath}#SandboxPolicyIcon:svg1`)
 
   const inlineControls = [
-    ['JsonCollapse', 'ui-primitives/src/JsonTree.tsx', 'JsonString'],
-    ['LinkImage', 'ui-primitives/src/LinkIcon.tsx', 'PhotoGlyph'],
-    ['LinkDocument', 'ui-primitives/src/LinkIcon.tsx', 'PaperDocGlyph'],
-    ['LinkFile', 'ui-primitives/src/LinkIcon.tsx', 'PaperGlyph'],
+    ['JsonCollapse', 'ui-primitives/src/client/JsonTree.tsx', 'JsonString'],
+    ['LinkImage', 'ui-primitives/src/client/LinkIcon.tsx', 'PhotoGlyph'],
+    ['LinkDocument', 'ui-primitives/src/client/LinkIcon.tsx', 'PaperDocGlyph'],
+    ['LinkFile', 'ui-primitives/src/client/LinkIcon.tsx', 'PaperGlyph'],
     ['Calendar', 'ui-schedule/src/client/CalendarIcon.tsx', 'IconCalendarOutlineRegular'],
     ['AccountNoticeBell', 'ui-settings-account/src/client/AccountNotice.tsx', 'NoticeCard'],
     ['Logout', 'ui-settings-account/src/client/LogoutIcon.tsx', 'LogoutIcon'],
     ['ShortcutSearch', 'ui-shortcuts/src/client/Reference.tsx', 'ShortcutReference'],
     ['ZoomOut', 'ui-sidebar-documentpreview/src/client/zoom/ZoomControls.tsx', 'ZoomControls'],
-    ['ZoomOut', 'ui-primitives/src/ZoomControls.tsx', 'ZoomControls'],
-    ['QuoteMark', 'ui-primitives/src/QuotePreview.tsx', 'QuoteMarkIcon'],
+    ['ZoomOut', 'ui-primitives/src/client/ZoomControls.tsx', 'ZoomControls'],
+    ['QuoteMark', 'ui-primitives/src/client/QuotePreview.tsx', 'QuoteMarkIcon'],
     ['GuideMore', 'ui-sidebar-right/src/client/tabs/guide/GuideMoreIcon.tsx', 'GuideMoreIcon'],
     ['Fullscreen', 'ui-sidebar-right/src/client/shell/SidebarRight.tsx', 'FullscreenGlyph'],
     ['FullscreenExit', 'ui-sidebar-right/src/client/shell/SidebarRight.tsx', 'ExitFullscreenGlyph'],
@@ -177,6 +176,7 @@ export function renderHostIcons(source, ref) {
     ['TrajectoryDuration', 'ui-trajectory/src/client/TrajectoryToolbar.tsx', 'TrajectoryToolbar'],
     ['InspectorFilter', '../experimental/session-inspector/src/client/views/TypeFilter.tsx', 'TypeFilter'],
     ['InspectorPick', '../experimental/session-inspector/src/client/views/View.tsx', 'SessionInspectorView'],
+    ['TimelineIcon', '../experimental/timeline/src/client/TimelineIcon.tsx', 'TimelineIcon'],
   ]
   for (const [component, relative, owner] of inlineControls) {
     const path = posix.normalize(`packages/client/${relative}`)
@@ -199,11 +199,17 @@ export function renderHostIcons(source, ref) {
 
   const forgePath = 'packages/experimental/client-ui-forge/src/client/glyphs.tsx'
   if (files.has(forgePath)) {
+    const file = parse(forgePath)
+    // The comparison baseline can predate Forge's separate list toggle.
+    if (file.statements.some(node => ts.isFunctionDeclaration(node) && node.name?.text === 'ListPanelGlyph')) {
+      const list = evaluate(forgePath, `${declarations(file, ['ListPanelGlyph'])}\nexport { ListPanelGlyph }`)
+      render('ForgeListPanel', list.ListPanelGlyph, {}, `${forgePath}#ListPanelGlyph:svg1`)
+    }
     const forge = evaluate(forgePath, `
       import { IconCheckCircleFillRegular, IconCloseCircleFillRegular } from '${posix.relative(posix.dirname(forgePath), primitivePath)}';
       const clsx = (...names) => names.filter(Boolean).join(' ')
       const css = {}
-      ${declarations(parse(forgePath), ['BRANCH_ENDS', 'TOWARD_BASE', 'OPEN', 'SHAPES', 'ChangeRequestGlyph', 'CHECK_TONE', 'CheckGlyph'])}
+      ${declarations(file, ['BRANCH_ENDS', 'TOWARD_BASE', 'OPEN', 'SHAPES', 'ChangeRequestGlyph', 'CHECK_TONE', 'CheckGlyph'])}
       export { ChangeRequestGlyph, CheckGlyph }
     `)
     for (const tone of ['open', 'unknown', 'blocked', 'draft', 'merged', 'closed']) {
@@ -231,12 +237,9 @@ export function renderHostIcons(source, ref) {
   const usage = evaluate(contextPath, `${declarations(context, ['RADIUS', 'CIRCUMFERENCE'])}\nexport const Glyph = ({ percent }) => (${inlineSvg(context, 'ContextMeter')})`)
   for (const percent of [0, 25, 100]) render(`ContextUsage${percent}`, usage.Glyph, { percent }, `${contextPath}#ContextMeter:svg1`)
 
-  for (const path of [
-    'packages/client/ui-attachment/src/FileCard.tsx',
-    'packages/client/ui-attachment/src/FileCard.module.css',
-    'packages/client/ui-settings-account/src/client/PlatformOverlay.tsx',
-    'packages/client/ui-settings-account/src/client/PlatformOverlay.module.css',
-  ]) if (files.has(path)) read(path)
+  // StateDot's ongoing loader is HTML (track and arc spans), pinned with the
+  // other HTML loaders rather than rendered as an SVG variant.
+  for (const path of Object.values(loaderSources).flat()) if (files.has(path)) read(path)
 
   return {
     hostVersion: JSON.parse(read('package.json')).version,

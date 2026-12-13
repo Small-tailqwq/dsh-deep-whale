@@ -53,15 +53,16 @@ describe('ORCA LINK sidebar motion', () => {
   })
 
   it('takes over only the native New Session seat, independent of plugin markers', () => {
-    // 0.2.2-rc.3: logo row + newSessionRow > sidebar.session.action anchor > button.
     const selector = css.match(/@media \(min-width: 901px\) \{\s*([^{]+)\{/)?.[1]?.trim() ?? ''
     const dom = new JSDOM(`<body data-dsh-orca-link><aside data-slot="sidebar" data-orca-sidebar-wide>
       <div class="host_root"><div class="host_logoRow"></div>
-        <div class="host_newSessionRow"><div data-slot="sidebar.session.action" style="display: contents">
+        <div class="host_newSessionRow"><div data-slot="sidebar.session.action" data-plugin="sidebar" style="display: contents">
           <button id="native" class="host_newSession"></button><button id="occupant"></button>
         </div></div>
-        <button id="plain"></button><button class="host_newSession" data-plugin-entry="example"></button>
-        <div data-plugin-entry="wrapper"><button class="host_newSession"></button></div>
+        <button id="plain"></button><button class="host_newSession" id="outside"></button>
+        <div data-slot="sidebar.footer.action" style="display: contents">
+          <div data-slot-item data-plugin="example" style="display: contents"><button class="host_newSession"></button></div>
+        </div>
         <nav class="host_panelList"><button></button></nav>
       </div></aside></body>`)
     const doc = dom.window.document
@@ -74,7 +75,7 @@ describe('ORCA LINK sidebar motion', () => {
     dom.window.close()
   })
 
-  it('keeps the 0.2.2-rc.3 New Session row out of the hit plane coordinates', () => {
+  it('keeps the New Session row out of the hit plane coordinates', () => {
     const row = "html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] > :first-child:not([class*='collapsed']) > [class*='logoRow'] + [class*='newSessionRow']"
     const esc = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     const rowRule = css.match(new RegExp(`${esc(row)}\\s*\\{([^}]*)\\}`))?.[1] ?? ''

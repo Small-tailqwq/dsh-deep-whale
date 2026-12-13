@@ -1716,6 +1716,7 @@ body[data-dsh-maid-atelier][data-maid-cordis-panel-open]
 
 body[data-dsh-maid-atelier]
     [data-slot='sidebar.footer.action']
+    > [data-slot-item]
     > [data-maid-badge-carrier] {
   width: 100%;
   margin-top: 0;
@@ -1895,15 +1896,16 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-sidebar-right-panel='fulls
   background: #182850;
 }
 
-/* Push panels slide in beside the transcript. The host leaves this state
-   unpainted, so the stock light theme bleeds through the right column.
-   Fullscreen already has its own opaque floor above; docked reading
-   surfaces are painted on the dock children below. Paint only while
-   open — the closed panel itself must remain transparent. */
+/* The open flag clears before the dock finishes sliding. Paint the shrinking
+   grid track so gaps cannot expose the Windows frame's navy sidebar fill.
+   The track reaches zero width, while the resident panel stays full width
+   over the transcript and must lose its own fill immediately on close. */
+body[data-dsh-maid-atelier] [data-rightbar-col],
 body[data-dsh-maid-atelier] [data-sidebar-right-panel]:not([data-sidebar-right-panel='fullscreen'])[data-sidebar-right-open] {
   background: #ebf0fa;
 }
 
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-rightbar-col],
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-sidebar-right-panel]:not([data-sidebar-right-panel='fullscreen'])[data-sidebar-right-open] {
   background: #182850;
 }
@@ -2799,12 +2801,12 @@ body[data-dsh-maid-atelier] [data-maid-session-row] > [class*='slot'] {
   z-index: 2;
 }
 
-/* StateDot owns the rotating circle pair; the skin adds a sapphire core and
-   gold orbit without replacing the host's ongoing-session semantics. */
-body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] {
-  width: 12px;
-  height: 12px;
-  overflow: visible;
+/* StateDot turns a track and two clipped arc spans; the skin adds a sapphire
+   core and gold orbit without replacing the host's ongoing-session semantics.
+   The host sizes the loader inline, and the ring scales with its box. */
+body[data-dsh-maid-atelier] [data-maid-session-row] span[data-state='ongoing'] {
+  width: 12px !important;
+  height: 12px !important;
   color: #e2bd6e;
   border-radius: 50%;
   corner-shape: round;
@@ -2812,17 +2814,15 @@ body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] {
     radial-gradient(circle at 44% 40%, rgba(255, 255, 255, 0.96) 0 0.55px, transparent 0.7px),
     radial-gradient(circle, #a9bce8 0 1.15px, #5e79b9 1.3px 2px, #1a356f 2.15px 3px, transparent 3.15px);
   filter: drop-shadow(0 0 2px rgba(231, 199, 128, 0.62));
-  shape-rendering: geometricPrecision;
 }
 
-/* Pulse the whole glyph on phones instead of animating the SVG arc geometry. */
+/* Pulse the whole glyph on phones instead of turning and breathing the arc. */
 @media (max-width: 700px) {
-  body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] > g,
-  body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] > g > circle {
+  body[data-dsh-maid-atelier] [data-maid-session-row] span[data-state='ongoing'] span {
     animation: none;
   }
 
-  body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] {
+  body[data-dsh-maid-atelier] [data-maid-session-row] span[data-state='ongoing'] {
     animation: maidAtelierSessionJewelPulse 1.6s ease-in-out infinite;
     will-change: opacity;
   }
@@ -3150,7 +3150,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] [class*='fis
    palace artwork directly behind the row. Give the seat a quiet plate of its
    own instead of naming the plugin: identifying one plugin's DOM would put
    its markup inside the skin, and the next injection would go unread again. */
-body[data-dsh-maid-atelier] [data-phase='hero'] [class*='heroOptions'] {
+body[data-dsh-maid-atelier] [data-phase='hero'] [class*='heroOptions']:has(> [data-slot='conversation.hero.options'] > [data-slot-item]:not(:empty)) {
   /* Vertical offsets only. The host pushes the seat to the trailing edge with
      margin-left: auto, so the plate must not reset that. */
   margin-top: -3px;
@@ -3165,7 +3165,7 @@ body[data-dsh-maid-atelier] [data-phase='hero'] [class*='heroOptions'] {
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-phase='hero'] [class*='heroOptions'] {
+  [data-phase='hero'] [class*='heroOptions']:has(> [data-slot='conversation.hero.options'] > [data-slot-item]:not(:empty)) {
   border-color: rgba(214, 184, 126, 0.42);
   background: rgba(13, 25, 59, 0.74);
   box-shadow: 0 4px 14px rgba(2, 8, 24, 0.34);
@@ -3273,53 +3273,8 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   --maid-composer-backdrop-filter: blur(3px) saturate(0.88);
 }
 
-/* The official model picker keeps its trigger and menu as adjacent children
-   of one CSS-module root. Drop only the hero backing plate's blur while
-   that exact menu is mounted: provider switches can replace extension-slot
-   content without repainting it through the filtered composer layer. The
-   rules stay anchored to the native `conversation.input.model` seat so
-   extension menus in other input slots never pick up the skin's surface. */
-body[data-dsh-maid-atelier] [data-phase='hero'] [data-composer-card]:has(
-    [data-slot='conversation.input.model']
-      [class$='_root']
-      > button[class$='_trigger'][aria-haspopup='menu'][aria-expanded='true']
-      + [role='menu'][class$='_menu']
-  ) {
-  --maid-composer-backdrop-filter: none;
-}
-
-body[data-dsh-maid-atelier] [data-composer-card]
-  [data-slot='conversation.input.model']
-  [class$='_root']:has(> button[class$='_trigger'][aria-haspopup='menu'])
-  > [role='menu'][class$='_menu'] {
-  background: rgba(232, 238, 249, 0.98);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card]
-  [data-slot='conversation.input.model']
-  [class$='_root']:has(> button[class$='_trigger'][aria-haspopup='menu'])
-  > [role='menu'][class$='_menu'] {
-  background: rgba(24, 40, 80, 0.98);
-}
-
-/* Provider titles in the model menu are sticky and paint an opaque
-   `--dsw-specific-menu`. Since 0.1.7-rc.2 the menu is portaled to body on a
-   translucent MenuSurface material, so any solid title fill reads as a hard
-   band. Let titles scroll with their options on the menu's own material and
-   separate providers with a soft gold rule instead of a colour change. The
-   selector is placement-independent so it covers both the inline menu and
-   the portaled surface. */
-body[data-dsh-maid-atelier] [role='menu'][class$='_menu']
-  [class*='_groups'] > [role='group'] > [class$='_groupTitle'] {
-  position: static;
-  padding: 6px 8px 3px;
-  color: #8a6a36;
-  background: transparent;
-  letter-spacing: 0.04em;
-}
-
+/* ModelSelect portals its MenuSurface outside the composer. Keep the hero
+   plate intact and let the host filter only the menu's material layer. */
 /* 0.2.0-rc.2 moved provider titles to the shared MenuGroup primitive. Its
    heading is transparent until stuck, so only the gold ink carries over;
    the host keeps its sticky fill for scrolled lists. */
@@ -3329,15 +3284,11 @@ body[data-dsh-maid-atelier] [data-menu-material]
   letter-spacing: 0.04em;
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [role='menu'][class$='_menu']
-  [class*='_groups'] > [role='group'] > [class$='_groupTitle'],
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-menu-material]
   [data-menu-group] > [data-menu-group-heading] {
   color: #d1b47e;
 }
 
-body[data-dsh-maid-atelier] [role='menu'][class$='_menu']
-  [class*='_groups'] > [role='group'] + [role='group'],
 body[data-dsh-maid-atelier] [data-menu-material]
   [data-menu-group] + [data-menu-group] {
   --maid-model-group-rule: rgba(197, 164, 104, 0.36);
@@ -3348,8 +3299,6 @@ body[data-dsh-maid-atelier] [data-menu-material]
     top / 100% 1px no-repeat;
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [role='menu'][class$='_menu']
-  [class*='_groups'] > [role='group'] + [role='group'],
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-menu-material]
   [data-menu-group] + [data-menu-group] {
   --maid-model-group-rule: rgba(214, 184, 126, 0.28);
@@ -3781,7 +3730,7 @@ body[data-dsh-maid-atelier] [data-composer-card] + div[class*='dock']::before {
 }
 
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
-  [data-slot='conversation.composer.dock'] > * [class*='sep'] {
+  [data-slot='conversation.composer.dock'] > [data-slot-item] > * [class*='sep'] {
   color: rgba(74, 93, 130, 0.55);
 }
 
@@ -3791,15 +3740,26 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   color: #aebdde;
 }
 
+/* Rich embedded surfaces can use `container-type: inline-size`; size
+   containment contributes no intrinsic width, so a fit-content bubble would
+   collapse to its padding and squeeze forms/charts into a sliver. The client
+   marks Markdown with non-prose descendants; those bubbles keep the column
+   measure while plain prose keeps the compact plate. */
+body[data-dsh-maid-atelier]
+  [data-chat-flow-kind='assistant-step'] > * > * > * > div[class*='markdown'][data-maid-markdown-full-width] {
+  align-self: stretch;
+  width: auto;
+}
+
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-slot='conversation.composer.dock'] > * [class*='sep'] {
+  [data-slot='conversation.composer.dock'] > [data-slot-item] > * [class*='sep'] {
   color: rgba(174, 189, 222, 0.5);
 }
 
 /* Statistics and ContextMeter share one dock backdrop. Inline slot dialogs
    own a separate reading surface, even when showModal() puts them in the top layer. */
 body[data-dsh-maid-atelier]
-  [data-composer-card] + div[class*='dock'] [data-slot='conversation.composer.dock'] > *:not(dialog):not([role='dialog']) {
+  [data-composer-card] + div[class*='dock'] [data-slot='conversation.composer.dock'] > [data-slot-item] > *:not(dialog):not([role='dialog']) {
   background: transparent;
   backdrop-filter: none;
 }
@@ -4364,31 +4324,13 @@ body[data-dsh-maid-atelier]
   box-sizing: border-box;
   align-self: flex-start;
   width: fit-content;
-  /* DSH 0.1.1 sizes wide markdown tables (the renderer's `md-table-wide`
-     hook, ≥4 columns) against the official message column and breaks them
-     out to the transcript edges. The former fixed 680px cap left that
-     breakout computed from a column 68px narrower than the official one, so
-     wide tables stopped short of the transcript edges and their hover
-     scrollbar hugged the card. Follow the shared width hook instead: when
-     the host defines --dsh-chat-content-width the card matches the official
-     column; older hosts fall back to the previous 680px look. */
+  /* Keep the bubble inside the resizable message column. */
   max-width: min(100%, calc(var(--dsh-chat-content-width, 680px) - 32px));
   padding: 14px 18px;
   border: 1px solid rgba(197, 164, 104, 0.42);
   border-radius: 18px 18px 18px 7px;
   background: rgba(248, 250, 255, 0.94);
   box-shadow: 0 4px 14px rgba(19, 38, 87, 0.08);
-}
-
-/* Rich embedded surfaces can use `container-type: inline-size`; size
-   containment contributes no intrinsic width, so a fit-content bubble would
-   collapse to its padding and squeeze forms/charts into a sliver. The client
-   marks Markdown with non-prose descendants; those bubbles keep the column
-   measure while plain prose keeps the compact plate. */
-body[data-dsh-maid-atelier]
-  [data-chat-flow-kind='assistant-step'] > * > * > * > div[class*='markdown'][data-maid-markdown-full-width] {
-  align-self: stretch;
-  width: auto;
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
@@ -4451,8 +4393,6 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
    width exceeds the assistant bubble's current content box. */
 body[data-dsh-maid-atelier]
   [data-chat-flow-kind='assistant-step'] :global(.md-table-wide):not([data-maid-table-frame]) {
-  /* The host's breakout includes asymmetric leading padding. Centering the
-     table inside it shifts even fitting tables beyond the bubble's edge. */
   width: 100%;
   max-width: 100%;
   margin-inline: 0;
@@ -4801,6 +4741,11 @@ body[data-dsh-maid-atelier] :global(.timeline-task-card) {
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header],
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
+  :is(
+    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-tool]:not([data-variant], [data-tool='present'])
+  ) > * > [data-disclosure-header],
+body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   :is([data-variant], [data-chat-flow-kind='context'], [data-tool='present']) {
   --dsw-alias-label-secondary: #2f4778;
   --dsw-alias-label-tertiary: #405273;
@@ -4809,9 +4754,27 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
 body[data-dsh-maid-atelier][data-ds-dark-theme]
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header],
 body[data-dsh-maid-atelier][data-ds-dark-theme]
+  :is(
+    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-tool]:not([data-variant], [data-tool='present'])
+  ) > * > [data-disclosure-header],
+body[data-dsh-maid-atelier][data-ds-dark-theme]
   :is([data-variant], [data-chat-flow-kind='context'], [data-tool='present']) {
   --dsw-alias-label-secondary: #d3ddf2;
   --dsw-alias-label-tertiary: #b8c5e1;
+}
+
+/* Structured manual and automatic checkpoints bypass CommandStatusRow. */
+body[data-dsh-maid-atelier] button[data-compaction-seq] {
+  box-sizing: border-box;
+  padding-inline: 6px;
+  color: var(--dsw-alias-label-secondary);
+  background: var(--dsw-alias-bg-layer-2);
+}
+
+body[data-dsh-maid-atelier] button[data-compaction-seq]:enabled:is(:hover, :focus-visible) {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-overlay);
 }
 
 body[data-dsh-maid-atelier] [data-step-process] > div > button[data-process-activity] {
@@ -4956,9 +4919,18 @@ body[data-dsh-maid-atelier]
 
 /* Direct toolviews share the native disclosure header without a data-variant
    wrapper. Keep their reading strip on the row so accessories and portaled
-   actions retain their own positioning. Standalone shell rows have no row. */
+   actions retain their own positioning. Standalone shell rows have no row.
+   Skill, CUA and retry rows may start with a hidden status span. Follow
+   the disclosure header so the strip never lands on that span or the body.
+   A program call (PTC run_code) heads its nested rows with the same bare
+   DisclosureRow, open or closed; only that header row takes the strip, so the
+   nested rows keep their own blur without a second backdrop layer. */
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) :is(
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header] > [data-disclosure-row],
+  :is(
+    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-tool]:not([data-variant], [data-tool='present'])
+  ) > * > [data-disclosure-header] > [data-disclosure-row],
   [data-variant='bash']:not(:has([data-disclosure-row])),
   [data-chat-flow-kind='system-prompt'] [data-disclosure-row],
   [data-tool='present'] > :not([data-open='true']) > [data-disclosure-row],
@@ -4980,45 +4952,16 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) :is(
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] :is(
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header] > [data-disclosure-row],
+  :is(
+    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-tool]:not([data-variant], [data-tool='present'])
+  ) > * > [data-disclosure-header] > [data-disclosure-row],
   [data-variant='bash']:not(:has([data-disclosure-row])),
   [data-chat-flow-kind='system-prompt'] [data-disclosure-row],
   [data-tool='present'] > :not([data-open='true']) > [data-disclosure-row],
   [data-tool='present'] > :not([data-open='true']) > [data-disclosure-header] > [data-disclosure-row]
 ) {
   flex: 0 1 auto;
-  width: max-content;
-  max-width: 100%;
-  align-self: flex-start;
-  border-radius: 8px;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 20, 48, 0.58),
-    rgba(13, 25, 59, 0.4) 72%,
-    rgba(13, 25, 59, 0.16)
-  );
-  backdrop-filter: blur(8px) saturate(0.92);
-}
-
-/* The dedicated skill toolview also sits outside the shared DisclosureRow
-   contract. Blur only its summary row so the native instructions card and
-   inspect control keep their own surfaces and layout. */
-body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
-  [data-tool='skill'] > :first-child {
-  width: max-content;
-  max-width: 100%;
-  align-self: flex-start;
-  border-radius: 8px;
-  background: linear-gradient(
-    90deg,
-    rgba(248, 250, 255, 0.32),
-    rgba(248, 250, 255, 0.2) 72%,
-    rgba(248, 250, 255, 0.08)
-  );
-  backdrop-filter: blur(8px) saturate(0.92);
-}
-
-body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-tool='skill'] > :first-child {
   width: max-content;
   max-width: 100%;
   align-self: flex-start;
@@ -5154,8 +5097,10 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
    size containment contributes no intrinsic width, so a content-sized anchor
    collapses to its own padding and squashes the file cards into a sliver. Keep
    the column gap the host would have supplied. An opaque base keeps text
-   readable without trapping plugin overlays in a blur. */
-body[data-dsh-maid-atelier] [data-slot='conversation.chat.turnTail']:not(:empty) {
+   readable without trapping plugin overlays in a blur. Every registered row
+   keeps a display: contents item root even when it renders nothing, so the
+   anchor counts as filled only when one of those roots has content. */
+body[data-dsh-maid-atelier] [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)) {
   display: flex !important;
   flex-direction: column;
   gap: 16px;
@@ -5171,7 +5116,7 @@ body[data-dsh-maid-atelier] [data-slot='conversation.chat.turnTail']:not(:empty)
    and read as a stray white border. Keep the pane for plugin rows that arrive
    without a surface of their own, such as the cost meter. */
 body[data-dsh-maid-atelier]
-  [data-slot='conversation.chat.turnTail']:not(:empty):not(:has([data-changed-files], [data-presented-files-row])) {
+  [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)):not(:has([data-changed-files], [data-presented-files-row])) {
   margin-top: 4px;
   padding: 0.25em 0.5em;
   border-radius: 10px;
@@ -5188,7 +5133,7 @@ body[data-dsh-maid-atelier]
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-slot='conversation.chat.turnTail']:not(:empty):not(:has([data-changed-files], [data-presented-files-row])) {
+  [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)):not(:has([data-changed-files], [data-presented-files-row])) {
   color: #c7d2e9;
   background: linear-gradient(
     135deg,
@@ -5465,9 +5410,9 @@ body[data-dsh-maid-atelier] [data-terminal] [class*='runState'][data-state='ongo
   filter: drop-shadow(0 0 6px rgba(197, 164, 104, 0.7));
 }
 
-/* Question takeover: this component is seated directly in the composer and
-   is not a portaled dialog. Pair each card surface with its own readable
+/* Questions and plan reviews share the composer takeover surface. Pair each card surface with its own readable
    copy instead of inheriting unrelated composer descendants' colors. */
+body[data-dsh-maid-atelier] [data-plan-review-key],
 body[data-dsh-maid-atelier] [data-question-key] {
   --dsw-alias-label-primary: #142044;
   --dsw-alias-label-primary-bluish: #233663;
@@ -5491,6 +5436,7 @@ body[data-dsh-maid-atelier] [data-question-key] {
   text-shadow: none;
 }
 
+body[data-dsh-maid-atelier] [data-plan-review-key] > section,
 body[data-dsh-maid-atelier] [data-question-key] > section {
   border-color: rgba(190, 153, 82, 0.66);
   background:
@@ -5552,6 +5498,7 @@ body[data-dsh-maid-atelier] [data-question-key] footer > :last-child button:firs
   color: #243966;
 }
 
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plan-review-key],
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] {
   --dsw-alias-label-primary: #edf1fa;
   --dsw-alias-label-primary-bluish: #dbe4f7;
@@ -5573,6 +5520,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] {
   color: #edf1fa;
 }
 
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plan-review-key] > section,
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] > section {
   border-color: rgba(211, 180, 119, 0.7);
   background:
@@ -5777,7 +5725,7 @@ body[data-dsh-maid-atelier] [role='tooltip'][data-side] {
    that bubble's containing block, so paint the glass on an isolated backing
    layer instead. */
 body[data-dsh-maid-atelier]
-  :is([data-slot='sidebar.settings'] [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay])
+  :is([data-slot='sidebar.settings'] [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay])
   > [role='dialog'][aria-modal='true'] {
   --dsw-alias-bg-layer-2: rgba(235, 240, 250, 0.68);
   isolation: isolate;
@@ -5785,7 +5733,7 @@ body[data-dsh-maid-atelier]
 }
 
 body[data-dsh-maid-atelier]
-  :is([data-slot='sidebar.settings'] [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay])
+  :is([data-slot='sidebar.settings'] [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay])
   > [role='dialog'][aria-modal='true']::before {
   content: '';
   position: absolute;
@@ -5797,7 +5745,7 @@ body[data-dsh-maid-atelier]
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  :is([data-slot='sidebar.settings'] [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay])
+  :is([data-slot='sidebar.settings'] [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay])
   > [role='dialog'][aria-modal='true'] {
   --dsw-alias-bg-layer-2: rgba(24, 40, 80, 0.82);
 }
@@ -5822,7 +5770,7 @@ html[data-platform='darwin'] body[data-dsh-maid-atelier] {
    the area below the titlebar instead. */
 @media (min-width: 1100px) and (min-height: 681px) {
   html[data-windows-titlebar] body[data-dsh-maid-atelier][data-maid-settings-open]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] {
     height: min(800px, calc(100vh - 48px - var(--maid-window-strip, 0px)));
     margin-top: var(--maid-window-strip, 0px);
   }
@@ -5831,18 +5779,18 @@ html[data-platform='darwin'] body[data-dsh-maid-atelier] {
 @media (min-width: 768px) {
   /* Only the category list scrolls; its title and the reserved hint footer stay
      outside the scrollport. The glass hint never covers a navigation button. */
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav {
     position: relative;
     min-height: 0;
     padding-bottom: 28px;
     overflow: hidden;
   }
 
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :first-child {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :first-child {
     flex-shrink: 0;
   }
 
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :last-child {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :last-child {
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
@@ -5850,15 +5798,15 @@ html[data-platform='darwin'] body[data-dsh-maid-atelier] {
     scrollbar-width: none;
   }
 
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :last-child::-webkit-scrollbar {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :last-child::-webkit-scrollbar {
     display: none;
   }
 
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :last-child > button {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav > :last-child > button {
     flex-shrink: 0;
   }
 
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::before {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::before {
     content: '';
     position: absolute;
     bottom: 4px;
@@ -5870,12 +5818,12 @@ html[data-platform='darwin'] body[data-dsh-maid-atelier] {
     border-radius: 10px;
     background: rgba(247, 249, 255, 0.58);
     box-shadow: 0 2px 6px rgba(15, 30, 72, 0.12), inset 0 1px rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     pointer-events: none;
   }
 
-  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::after {
+  body[data-dsh-maid-atelier] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::after {
     content: '';
     position: absolute;
     bottom: 12px;
@@ -5889,13 +5837,13 @@ html[data-platform='darwin'] body[data-dsh-maid-atelier] {
     pointer-events: none;
   }
 
-  body[data-dsh-maid-atelier][data-ds-dark-theme] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::before {
+  body[data-dsh-maid-atelier][data-ds-dark-theme] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::before {
     border-color: rgba(211, 180, 119, 0.48);
     background: rgba(24, 40, 80, 0.65);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.08);
   }
 
-  body[data-dsh-maid-atelier][data-ds-dark-theme] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::after {
+  body[data-dsh-maid-atelier][data-ds-dark-theme] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-maid-settings-overlay]) > [role='dialog'] > nav[data-maid-settings-more]::after {
     border-color: #d3b477;
   }
 }
@@ -6234,13 +6182,12 @@ body[data-dsh-maid-atelier] [class*='titlebar'] [class*='button']:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] {
+  body[data-dsh-maid-atelier] [data-maid-session-row] span[data-state='ongoing'] {
     animation: none;
     will-change: auto;
   }
 
-  body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] > g,
-  body[data-dsh-maid-atelier] [data-maid-session-row] svg[data-state='ongoing'] > g > circle {
+  body[data-dsh-maid-atelier] [data-maid-session-row] span[data-state='ongoing'] span {
     animation: none;
   }
 
@@ -6391,10 +6338,12 @@ body[data-dsh-maid-atelier]
 body[data-dsh-maid-atelier]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle='left'][data-side='left']::after,
 body[data-dsh-maid-atelier]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle='right'][data-side='right']::after {
   width: 3px;
   background: linear-gradient(
@@ -6417,10 +6366,12 @@ body[data-dsh-maid-atelier]
 body[data-dsh-maid-atelier][data-ds-dark-theme]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle='left'][data-side='left']::after,
 body[data-dsh-maid-atelier][data-ds-dark-theme]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle='right'][data-side='right']::after {
   background: linear-gradient(
     to bottom,
@@ -6440,10 +6391,12 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
 body[data-dsh-maid-atelier]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle='left'][data-side='left']:is(:hover, [data-dragging])::after,
 body[data-dsh-maid-atelier]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle='right'][data-side='right']:is(:hover, [data-dragging])::after {
   transform-origin: center;
   animation: maidAtelierWidthHandlePulse 1.15s ease-in-out infinite;
@@ -6584,10 +6537,12 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * >
   body[data-dsh-maid-atelier]
     [data-phase='active']
     [data-conversation-content]
+    > [data-slot-factory-children='conversation.content:widthControls']
     > [data-width-handle='left'][data-side='left']::after,
   body[data-dsh-maid-atelier]
     [data-phase='active']
     [data-conversation-content]
+    > [data-slot-factory-children='conversation.content:widthControls']
     > [data-width-handle='right'][data-side='right']::after {
     animation: none;
   }
@@ -6615,4 +6570,32 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * >
     opacity: 1;
     transform: none;
   }
+}
+
+/* Session activities, selection tools and floating review details sit over
+   the transcript. Keep native sizing, drag handles and status colours. */
+body[data-dsh-maid-atelier] :is([data-session-panel], [data-selection-action-bar], [data-forge-review-status-float]) {
+  background: var(--dsw-alias-bg-overlay);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l3), var(--maid-shadow);
+}
+
+body[data-dsh-maid-atelier] [data-selection-action-bar] {
+  --dsw-alias-button-floating-hover: var(--dsw-alias-interactive-bg-hover);
+}
+
+body[data-dsh-maid-atelier] [data-session-panel] [data-activity-row][data-expanded='true'] {
+  background: var(--dsw-alias-interactive-bg-hover);
+  box-shadow: inset 2px 0 var(--dsw-alias-border-l3);
+}
+
+body[data-dsh-maid-atelier] [data-activity-content] [data-job-output-panel] [data-terminal] {
+  border-color: var(--dsw-alias-border-l2);
+  border-radius: 14px;
+}
+
+/* DropZone mixes its base with transparency even while a drag is active. */
+body[data-dsh-maid-atelier] [data-drop-zone] {
+  --dsw-alias-bg-base: var(--dsw-alias-bg-overlay);
+  --dsw-alias-brand-primary-new-colorprimary-new-color: var(--dsw-alias-brand-primary);
 }

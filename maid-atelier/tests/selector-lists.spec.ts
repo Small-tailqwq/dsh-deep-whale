@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { transform } from 'lightningcss'
 import { describe, expect, it } from 'vitest'
 import { createSelectorExpansion, specificity } from '../build/selector-lists.ts'
@@ -16,6 +17,22 @@ function specificityOf(selector: string): [number, number, number] {
   transform({ filename: 'x.css', code: Buffer.from(`${selector}{color:red}`), visitor: { Rule: { style(rule) { result = specificity(rule.value.selectors[0]) } } } })
   return result
 }
+
+describe('glass material output', () => {
+  it('retains a standard backdrop-filter on every minified glass surface', () => {
+    const filename = 'src/client/maid-atelier.module.css'
+    const code = readFileSync(filename)
+    const expansion = createSelectorExpansion()
+    transform({ filename, code, visitor: expansion.collect })
+    const css = transform({ filename, code, minify: true, visitor: expansion.expand }).code.toString()
+    const glass = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, , declarations]) => /(?:^|;)(?:-webkit-)?backdrop-filter:/.test(declarations))
+    expect(glass.some(([, selector]) => selector.includes('data-maid-settings-more'))).toBe(true)
+    for (const [, selector, declarations] of glass) {
+      expect(declarations, selector).toMatch(/(?:^|;)backdrop-filter:/)
+    }
+  })
+})
 
 describe('selector list expansion', () => {
   it('splits a rightmost :is() list into bucketable selectors', () => {

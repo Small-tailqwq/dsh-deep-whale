@@ -25,6 +25,11 @@ export const PRESET_PLUGIN_ICONS = [
   { package: '@deepseek-ai/dsh-cua-bundle', art: 'computer-use' },
   { package: '@deepseek-ai/dsh-deepseek-chat-import', art: 'chat-import' },
   { package: '@deepseek-ai/dsh-timeline', art: 'timeline' },
+  { package: '@deepseek-ai/dsh-read-aloud-bundle', art: 'read-aloud' },
+  { package: '@deepseek-ai/dsh-client-ui-connectors', art: 'connectors' },
+  { package: '@deepseek-ai/dsh-office-frame-forwarding-bundle', art: 'office-preview' },
+  { package: '@deepseek-ai/dsh-session-auto-resume', art: 'auto-resume' },
+  { package: '@deepseek-ai/dsh-experimental-liveshare', art: 'liveshare' },
 ]
 
 function targets(entry, bodyAttr) {

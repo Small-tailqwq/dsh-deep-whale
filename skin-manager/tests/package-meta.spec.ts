@@ -9,6 +9,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { satisfies } from 'semver'
 import { describe, expect, it } from 'vitest'
+import { hostRelease } from '../../scripts/host-release.mts'
 
 const repo = resolve(__dirname, '../..')
 const packages = ['skin-manager', 'maid-atelier', 'orca-link'] as const
@@ -37,33 +38,20 @@ describe.each(packages)('%s plugin metadata', (dir) => {
   })
 
   it('declares the DSH range the host admits it on, without asking pnpm to install DSH', () => {
-    // Skins stop at the next patch so an unadapted skin falls back to the
-    // official UI; the manager stays usable so it can offer the manual override.
-    // 0.2.3-alpha.2 installs bundle stylesheets from module metadata and no
-    // longer sweeps self-injected style tags; the manager's routes need its
-    // authenticated peers. Earlier hosts lack both.
-    const ranges = {
-      'skin-manager': '>=0.2.3-alpha.2',
-      'maid-atelier': '>=0.2.3-alpha.2 <0.2.4-0',
-      'orca-link': '>=0.2.3-alpha.2 <0.2.4-0',
-    } as const
-    const admitted = {
-      'skin-manager': ['0.2.3-alpha.2', '0.2.3', '0.3.0'],
-      'maid-atelier': ['0.2.3-alpha.2', '0.2.3-rc.1', '0.2.3'],
-      'orca-link': ['0.2.3-alpha.2', '0.2.3-rc.1', '0.2.3'],
-    } as const
-    const refused = {
-      'skin-manager': ['0.2.2-rc.5', '0.2.2', '0.2.3-alpha.1'],
-      'maid-atelier': ['0.2.2-rc.5', '0.2.2', '0.2.3-alpha.1', '0.2.4-alpha.1', '0.3.0'],
-      'orca-link': ['0.2.2-rc.5', '0.2.2', '0.2.3-alpha.1', '0.2.4-alpha.1', '0.3.0'],
-    } as const
-    const range = ranges[dir]
+    const target = hostRelease(read(join(repo, '.agents/dsh-scaffold.json')).consumers[0].host.version)
+    // The manager's authenticated route floor stays independent of the skin builds.
+    const { range, admitted, refused } = dir === 'skin-manager' ? {
+      range: '>=0.2.3-alpha.2',
+      admitted: ['0.2.3-alpha.2', '0.2.3', ...target.admitted],
+      refused: ['0.2.2-rc.5', '0.2.2', '0.2.3-alpha.1'],
+    } : target
+    expect(read(join(root, 'package-lock.json')).packages[''].peerDependencies['@deepseek-ai/dsh']).toBe(range)
     expect(manifest.peerDependencies['@deepseek-ai/dsh']).toBe(range)
     expect(manifest.peerDependenciesMeta['@deepseek-ai/dsh']).toEqual({ optional: true })
-    for (const version of admitted[dir]) {
+    for (const version of admitted) {
       expect(satisfies(version, range, { includePrerelease: true })).toBe(true)
     }
-    for (const version of refused[dir]) {
+    for (const version of refused) {
       expect(satisfies(version, range, { includePrerelease: true })).toBe(false)
     }
   })

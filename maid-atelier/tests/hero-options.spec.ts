@@ -28,9 +28,11 @@ const ROW = [
   '  <div class="kiGsTW_heroWorkspaceRow">',
   '    <button class="kiGsTW_workspace" aria-expanded="false">go-ott</button>',
   '    <div class="kiGsTW_heroOptions" id="seat">',
+  '      <div data-slot="conversation.hero.options"><div data-slot-item>',
   '      <span data-forge-worktree="">',
   '        <label class="ZTF-0q_toggle"><input class="ZTF-0q_checkbox" type="checkbox"><span>worktree</span></label>',
   '      </span>',
+  '      </div></div>',
   '    </div>',
   '  </div>',
   '</div>',
@@ -88,6 +90,13 @@ function contrast(foreground: [number, number, number], background: [number, num
 }
 
 describe('maid hero options seat', () => {
+  it('leaves a null list entry unpainted', () => {
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    document.body.innerHTML = ROW
+    document.querySelector('[data-slot-item]')!.replaceChildren()
+    expect(declarations(document.querySelector('#seat')!, false)).not.toContain('backdrop-filter:')
+  })
+
   it('plates the seat the host renders for plugin controls', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = ROW

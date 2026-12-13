@@ -5,7 +5,10 @@ import { createOrcaWorkLight } from './work-light.ts'
 
 const CHARACTER_SELECTOR = '[data-orca-link-character]'
 const SIDEBAR_PANE_SELECTOR = "[data-slot='sidebar'] > :first-child"
-const STAGE_ACTION = "[data-slot='sidebar.session.action'] > :is(button[class*='newSession'], button:has(> svg[data-icon^='dsw-icon-upload-outline-']))"
+// A layer on this hoc slot (the chat import plugin) moves the New-session button
+// into the slot's children outlet and appends its own upload button beside it.
+const STAGE_ACTION = "[data-slot='sidebar.session.action'] > :is(button[class*='newSession'], button:has(> svg[data-icon^='dsw-icon-upload-outline-'])), "
+  + "[data-slot='sidebar.session.action'] > [data-slot-children='sidebar.session.action'] > button[class*='newSession']"
 const FRAME_OFFSET = '--orca-frame-offset'
 /** Projected by customization.ts from the character switch and the SFW schedule. */
 const CHARACTER_VISIBILITY_ATTRIBUTE = 'data-dsh-whale-orca-character'

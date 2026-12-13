@@ -83,7 +83,11 @@ describe('ORCA LINK composer switches', () => {
     const { scrollport, seat } = mountConversation()
     const dock = document.createElement('div')
     dock.dataset.composerDock = ''
-    dock.innerHTML = `<span data-slot="conversation.composer.dock"><span data-composer-stat="usage"><button aria-expanded="true" aria-haspopup="dialog"></button></span></span><span><button aria-expanded="true" aria-haspopup="dialog"></button></span>`
+    dock.innerHTML = `<div data-slot="conversation.composer.dock" style="display: contents">
+      <div data-slot-item style="display: contents"><span data-composer-stat="usage">
+        <button class="fixture_pill" type="button" aria-expanded="true" aria-haspopup="dialog"></button>
+      </span></div>
+    </div><span><button aria-expanded="true" aria-haspopup="dialog"></button></span>`
     seat.append(dock)
     const toggles = [...dock.querySelectorAll('button')].map(button => {
       const toggle = vi.fn(() => button.setAttribute('aria-expanded', 'false'))

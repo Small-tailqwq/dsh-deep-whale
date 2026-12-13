@@ -4,7 +4,6 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const CSS = readFileSync(resolve(process.cwd(), 'src/client/orca-link.module.css'), 'utf8').replaceAll('\r\n', '\n')
-const ICONS = readFileSync(resolve(process.cwd(), 'src/client/icons.ts'), 'utf8')
 
 describe('ORCA LINK shape contract at the token level', () => {
   it('zeroes the host radius scale so token-drawn divs square up too', () => {
@@ -19,7 +18,7 @@ describe('ORCA LINK shape contract at the token level', () => {
   })
 })
 
-describe('ORCA LINK todo glyphs (DSH 0.1.7 StateDot markup)', () => {
+describe('ORCA LINK todo glyphs', () => {
   const glyph = "[data-testid='todo-panel'] li[data-status"
   it('hides the host StateDot and paints one glyph per status', () => {
     expect(CSS).toContain(`${glyph}] > [class*='_glyph'] > * {\n  display: none;`)
@@ -33,7 +32,7 @@ describe('ORCA LINK todo glyphs (DSH 0.1.7 StateDot markup)', () => {
   })
 })
 
-describe('ORCA LINK forge refresh glyph (DSH 0.2.3-alpha.2 RefreshGlyph)', () => {
+describe('ORCA LINK forge refresh glyph', () => {
   it('ticks the host turn in quarter steps without replacing its animation', () => {
     expect(CSS).toContain("[data-turning]:has(> svg[data-orca-link-icon='refresh']) {"+String.fromCharCode(10)+"  animation-timing-function: steps(4, end);")
   })
@@ -44,14 +43,5 @@ describe('ORCA LINK timeline progress (official optional plugin)', () => {
     expect(CSS).toMatch(/:global\(\.timeline-progress\) \{[^}]*border-radius: 0;/)
     expect(CSS).toMatch(/:global\(\.timeline-progress\)::after \{[^}]*repeating-linear-gradient\(90deg, transparent 0 3px, var\(--dsw-alias-bg-layer-1\) 3px 4px\)/)
     expect(CSS).toMatch(/\[data-flow='true'\]\)\)::after \{[^}]*animation-timing-function: steps\(12, end\);/)
-  })
-})
-
-describe('ORCA LINK icon matchers for DSH 0.1.7 artwork', () => {
-  it('keeps the redraws for the clock, user and users icons', () => {
-    expect(ICONS).toContain(`["d=\\"M8 4.31V8.46L11 10.08", 'clock']`)
-    expect(ICONS).toContain(`["d=\\"M8 8.25C9.51878 8.25 10.75 7.01878 10.75", 'user']`)
-    expect(ICONS).toContain(`["d=\\"M6 8.25C7.51878 8.25 8.75 7.01878 8.75", 'users']`)
-    expect(ICONS).toMatch(/\n  users: \[/)
   })
 })

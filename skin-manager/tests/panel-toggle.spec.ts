@@ -9,7 +9,9 @@ import { installPanelToggle } from '../src/client/panel-toggle.ts'
 
 function mountEntry(active: boolean): HTMLButtonElement {
   document.body.innerHTML = `<nav><button type="button" aria-label="插件"${active ? ' aria-current="page"' : ''}>
-    <span aria-hidden="true"><div data-slot="sidebar.panellist" style="display: contents"><svg></svg></div></span>
+    <span aria-hidden="true"><div data-slot="sidebar.panellist" style="display: contents">
+      <div data-slot-item style="display: contents"><svg></svg></div>
+    </div></span>
   </button><button type="button" id="other">x</button></nav>`
   const entry = document.querySelector<HTMLButtonElement>('button[aria-label]')!
   // The host's own onClick: select this panel, which marks the entry current.

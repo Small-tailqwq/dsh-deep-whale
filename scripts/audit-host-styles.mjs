@@ -7,6 +7,7 @@ import { repository, skins, files, inputDigest, digest, portable, cssInventory, 
 import { matchFixtureDocuments } from './style-audit/browser.mjs'
 import { compareReports, auditExitCode } from './style-audit/comparison.mjs'
 import { readCurrentRecords, isQueryAtSite } from './style-audit/fixture-recorder.mjs'
+import { surfaceInventory, skinSurface, surfaceDelta, surfaceReviewCount, surfaceMarkdown } from './style-audit/surface.mjs'
 
 const { values } = parseArgs({ options: {
   source: { type: 'string' }, ref: { type: 'string' }, base: { type: 'string' },
@@ -76,10 +77,12 @@ if (runtime) {
   }
 }
 
+const surfaces = {}
 for (const skin of skins) {
   const inventory = cssInventory(skin)
   const queries = queryInventory(skin)
   const rows = [...inventory.rows, ...queries]
+  surfaces[skin] = skinSurface(skin, rows)
   const evidence = sourceEvidence(rows, host, inventory.exports)
   report.properties.push(...propertyEvidence(inventory.properties, host).map(property => ({ skin, ...property })))
   report.sourceIssues.push(...inventory.issues, ...evidence.parseErrors)
@@ -129,6 +132,8 @@ for (const skin of skins) {
       status: variants.some(variant => !variant.changed.length) ? 'source-unchanged' : 'needs-revalidation' })
   }
 }
+// New, reshaped and retired host surfaces between the two official commits.
+if (base) report.surfaces = surfaceDelta(surfaceInventory(base), surfaceInventory(host), surfaces)
 if (values.baseline) {
   const previous = JSON.parse(readFileSync(resolve(values.baseline), 'utf8'))
   report.comparison = compareReports(previous, report, runtime)
@@ -141,7 +146,7 @@ report.summary = { rows: report.rows.length, statuses: {}, testsFailed: Object.v
   propertyReview: report.properties.filter(property => property.status === 'needs-source-review').length,
   runtimeScenes: runtime?.scenes.filter(scene => scene.reached).length ?? 0, runtimeErrors: runtime?.errors.length ?? 0,
   missingScenes: report.comparison?.missingScenes.length ?? runtime?.scenes.filter(scene => !scene.reached).length ?? 0,
-  styleChanges: report.comparison?.styleChanges.length ?? 0,
+  styleChanges: report.comparison?.styleChanges.length ?? 0, surfaceReview: report.surfaces ? surfaceReviewCount(report.surfaces) : null,
   inventoryChanges: (report.comparison?.addedRows.length ?? 0) + (report.comparison?.removedRows.length ?? 0), regressions: report.regressions.length }
 for (const row of report.rows) report.summary.statuses[row.status] = (report.summary.statuses[row.status] ?? 0) + 1
 writeFileSync(join(output, 'report.json'), `${JSON.stringify(report, null, 2)}\n`)
@@ -157,6 +162,8 @@ const lines = ['# 样式巡检报告', '', `宿主：DSH ${host.version} @ \`${h
   `来源解析问题：${report.sourceIssues.length}；过期夹具绑定：${report.summary.staleBindings}。`, '',
   values.baseline ? `同场景运行时命中回归：${report.regressions.length}。` : '本轮没有提供运行时基线，未运行跨版本回归比较。', '',
   `真实场景：${report.summary.runtimeScenes}；未到达场景：${report.summary.missingScenes}；计算样式/目标变化待审阅：${report.summary.styleChanges}；宿主 CSS 变量引用或覆盖待核对：${report.summary.propertyReview}。`, '',
+  report.surfaces ? `宿主表面差异待复核：${report.summary.surfaceReview}。` : '本轮没有提供 --base，未比较宿主表面差异。', '',
+  ...(report.surfaces ? surfaceMarkdown(report.surfaces) : []),
   '## 宿主来源中找不到的属性或类片段', '', '| 名称 | 项数 | 示例位置 |', '|---|---:|---|',
   ...[...missing].sort((a, b) => b[1].length - a[1].length).map(([name, rows]) => `| \`${escape(name)}\` | ${rows.length} | ${rows.slice(0, 3).map(row => `${row.file}:${row.line}`).join(', ')} |`), '',
   '## 全量清单', '', '| 皮肤 | 文件:行 | 类型 | 状态 | 选择器 / 表达式 |', '|---|---|---|---|---|',

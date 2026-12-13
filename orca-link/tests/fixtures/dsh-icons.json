@@ -1,42 +1,43 @@
 {
-  "hostVersion": "0.2.3-alpha.2",
-  "hostCommit": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
+  "hostVersion": "0.3.0-rc.1",
+  "hostCommit": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
   "errors": [],
   "sources": {
-    "package.json": "25fc7a6a554ee39851bdf02af02b502c0eaf8d65",
+    "package.json": "c23c9b36dce032f5cb497768f45f5b8ff4300f58",
     "packages/client/ui-attachment/src/FileCard.module.css": "01b434da976b97992357df45b13844fbed9a09af",
-    "packages/client/ui-attachment/src/FileCard.tsx": "a8359cae61e22b7a752c3349c4945f32c7fbcf0b",
-    "packages/client/ui-conversation/src/client/skeleton/ContextMeter.tsx": "5eafe475ffb8f9c4163109bece1b19ecbd9417ad",
-    "packages/client/ui-conversation/src/client/skeleton/InputBar.tsx": "37962cf49f70a153f6754888158287af952dc14c",
-    "packages/client/ui-dockkit/src/components/TabPanel.tsx": "390efe5006cfe630b317dfc707fdb643a2da401a",
-    "packages/client/ui-primitives/src/icons/artwork.ts": "d4ee94f0049165eb0c45e6ec241ea2d8c65947d6",
-    "packages/client/ui-primitives/src/icons/index.tsx": "aedc168e5326dcc8c192f51047f1576128c14185",
-    "packages/client/ui-primitives/src/JsonTree.tsx": "70d3e10ad38b067f7991480bca1707ef750dca6a",
-    "packages/client/ui-primitives/src/LinkIcon.tsx": "312a71b19317f72bee805a762b801bbd6380bb44",
-    "packages/client/ui-primitives/src/PermissionIcon.tsx": "065d1e44abb07f26d5d35eb52883b6d38abd3612",
-    "packages/client/ui-primitives/src/QuotePreview.tsx": "f9a9eb5cd05a2d99d83c46c66516f5e452f54092",
-    "packages/client/ui-primitives/src/StateDot.module.css": "1a692c68924e317e2e044da9db7ac96d5ff49ef2",
-    "packages/client/ui-primitives/src/StateDot.tsx": "ec480c69810919601e992b22a187178b3106833d",
-    "packages/client/ui-primitives/src/ZoomControls.tsx": "5d41689c298bb92e41377e2c4e790ae8403e7b7d",
+    "packages/client/ui-attachment/src/FileCard.tsx": "2981f4b97b5eae85e8256f520cf296dbe8ac6f7f",
+    "packages/client/ui-conversation/src/client/skeleton/ContextMeter.tsx": "37a761a4d650b64623dcf6d0b9fe5bcc9d855925",
+    "packages/client/ui-conversation/src/client/skeleton/InputBar.tsx": "9ccf870eedf4e513f3c0ee99657595c8f05187c1",
+    "packages/client/ui-dockkit/src/client/components/TabPanel.tsx": "5d7257e1a5dc2097d969816785198164d378fbda",
+    "packages/client/ui-primitives/src/client/icons/artwork.ts": "61b3401ab823c1b9a8709f97c84483155ed867df",
+    "packages/client/ui-primitives/src/client/icons/index.tsx": "3edb3e4edbf5b9fb5e7b146d95cac054c77093d2",
+    "packages/client/ui-primitives/src/client/JsonTree.tsx": "a23b358bfbb7dcb7fe0198213b53c8b98ae3451e",
+    "packages/client/ui-primitives/src/client/LinkIcon.tsx": "312a71b19317f72bee805a762b801bbd6380bb44",
+    "packages/client/ui-primitives/src/client/PermissionIcon.tsx": "065d1e44abb07f26d5d35eb52883b6d38abd3612",
+    "packages/client/ui-primitives/src/client/QuotePreview.tsx": "40ab5b13aa780c7ce311192e7971fb492b92e334",
+    "packages/client/ui-primitives/src/client/StateDot.module.css": "bcba459155c029856ea948c9faa04c5c9f7c02f7",
+    "packages/client/ui-primitives/src/client/StateDot.tsx": "b7fdbebc3942463ea0e0661af893fd0051681c3c",
+    "packages/client/ui-primitives/src/client/ZoomControls.tsx": "f6ae6370c18323ca9ea6ffe281d02673f8026f3b",
     "packages/client/ui-schedule/src/client/CalendarIcon.tsx": "4bcfaf88d19fa2154ad2296cf081590ecbcbb171",
-    "packages/client/ui-secret-mask/src/client/SecretText.tsx": "2a238d7bf770aeaf0de9df36697ba4487ebb50f3",
-    "packages/client/ui-settings-account/src/client/LogoutIcon.tsx": "4c1f75adaafbd9fd3d6f2937a9057ee816efe47c",
+    "packages/client/ui-secret-mask/src/client/SecretText.tsx": "96d877ad0e0a9d9e69778e6b7218734bc3327c8a",
+    "packages/client/ui-settings-account/src/client/LogoutIcon.tsx": "b16117a17dfbe0c0c67d288ee5ed3daab61e9395",
     "packages/client/ui-settings-account/src/client/PlatformOverlay.module.css": "3d07ca18211e9b8b8b3d48fa3df0ee122741ed1d",
-    "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "0da3fa466a9953785e9fc984e8e50bc1db67d696",
-    "packages/client/ui-settings-models/src/client/ApiKeyInput.tsx": "64ce7ac4484dbe3cc8366742a99fdd635cf394eb",
-    "packages/client/ui-shortcuts/src/client/Icons.tsx": "5bb1afa9c6faf14176d72b9b0888f733d74c2ba0",
-    "packages/client/ui-shortcuts/src/client/Reference.tsx": "8a63b237d5029fe5a545c50c4039c2039f86fb3b",
-    "packages/client/ui-sidebar-browser/src/client/view/BrowserBody.tsx": "f819dba4365490773e30487cbb50e20b64b5dd3d",
-    "packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx": "deac734d539c595aa66651f2bbe5e505f16cbd04",
+    "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "0358202719d6cb9c4cb740e384690f95ab4fffdb",
+    "packages/client/ui-settings-models/src/client/ApiKeyInput.tsx": "df5752842998a5cdcc568ead611a58fa421269c7",
+    "packages/client/ui-shortcuts/src/client/Icons.tsx": "e86d11558f0c9ef7dc412ac9cf4f72519075c0f1",
+    "packages/client/ui-shortcuts/src/client/Reference.tsx": "f08d5bca3f72d4370eab6e93fb89a67d954357d0",
+    "packages/client/ui-sidebar-browser/src/client/view/BrowserBody.tsx": "5a001763a9e2082a1dfd37e86f1a46f07846b5f9",
+    "packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx": "6e680cab2308f0d09548c4b540a4d9e64dde48e7",
     "packages/client/ui-sidebar-right/src/client/tabs/guide/GuideMoreIcon.tsx": "61f7913aa3dee5dc3c14061f7cca6dae4822a1ea",
-    "packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx": "573c476f2d2dc7be817a80a6ad92dd0a26961875",
-    "packages/client/ui-sidebar-terminal/src/client/terminal.tsx": "5edefb35fdca0c260e81d7d8ec27240d903978d3",
-    "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx": "aff8538a83cf4f04828b4083739590eba9b7d2c6",
-    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx": "b76c1a08d4636fd98bd2f26d4a8cbce79dba2101",
-    "packages/client/ui-trajectory/src/client/TrajectoryToolbar.tsx": "983038054ea6c4a457e029e5fc86d9d8e867ab6d",
-    "packages/experimental/client-ui-forge/src/client/glyphs.tsx": "d86ef4f429970ddd76b7a9db823cd577c549e632",
-    "packages/experimental/session-inspector/src/client/views/TypeFilter.tsx": "ba785f0fa1b2778e021380316fdbc934d47672c2",
-    "packages/experimental/session-inspector/src/client/views/View.tsx": "6a38e1224ec5f9d3f3cfbdb0e8f8cb3f724c1f16"
+    "packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx": "0e8f11348b9dc6e9a6f3fd17f315b1ef6ff689a1",
+    "packages/client/ui-sidebar-terminal/src/client/terminal.tsx": "2ca4d2bed6c2dff92f74705068ed71d1ee4dff2a",
+    "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx": "913415efa36b2d5a78034b43802b7119791b14a1",
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx": "77e7e3390768ea85baacf22111c990bbde43d0c6",
+    "packages/client/ui-trajectory/src/client/TrajectoryToolbar.tsx": "2c6a6a8b78b6421d57ed27a5a1fad40aa64671e0",
+    "packages/experimental/client-ui-forge/src/client/glyphs.tsx": "7e09a5bf75d7faa2d7b05c25491fd95c48da5114",
+    "packages/experimental/session-inspector/src/client/views/TypeFilter.tsx": "cf264054b1469ec639c6690c76fe3cb2d0d4897f",
+    "packages/experimental/session-inspector/src/client/views/View.tsx": "56ca8ffdd0c4890bcf49f8dd235c7c55bf607630",
+    "packages/experimental/timeline/src/client/TimelineIcon.tsx": "209eed3977dc0b9a762e87a2fbe15e363d9ef5fb"
   },
   "symbols": {
     "dsw-icon-mail-unread-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8.5 3.5H3C2.44772 3.5 2 3.94772 2 4.5V11.5C2 12.0523 2.44772 12.5 3 12.5H13C13.5523 12.5 14 12.0523 14 11.5V7\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 4.5L8 8.5L10.5 6.7\" stroke=\"currentColor\"></path><circle cx=\"12.5\" cy=\"3.5\" r=\"1.5\" fill=\"currentColor\"></circle></svg>",
@@ -109,6 +110,8 @@
     "dsw-icon-think-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\".75 .75 14.5 14.5\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M10.2854 5.71481C12.9673 8.39663 14.1182 11.5938 12.8562 12.8559C11.5942 14.1179 8.39706 12.9669 5.71518 10.2851C3.03333 7.60323 1.88236 4.40608 3.14441 3.14403C4.40644 1.882 7.6036 3.03297 10.2854 5.71481Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.2854 10.2851C7.6036 12.9669 4.40644 14.1179 3.14441 12.8559C1.88236 11.5938 3.03333 8.39663 5.71518 5.71481C8.39706 3.03297 11.5942 1.882 12.8562 3.14403C14.1182 4.40608 12.9673 7.60323 10.2854 10.2851Z\" stroke=\"currentColor\"></path><path d=\"M8.86291 8.0002C8.86291 8.47549 8.47762 8.86087 8.00224 8.86087C7.52694 8.86087 7.1416 8.47549 7.1416 8.0002C7.1416 7.52485 7.52694 7.13953 8.00224 7.13953C8.47762 7.13953 8.86291 7.52485 8.86291 8.0002Z\" fill=\"currentColor\"></path></svg>",
     "dsw-icon-agent-preset-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path d=\"M6.51867 12.3282C7.29816 12.6011 8.16475 12.6514 9.02269 12.4216C9.57879 12.2726 10.0784 12.0185 10.5087 11.6888C10.7819 12.0555 11.1606 12.3304 11.5913 12.4805C10.9688 13.029 10.2149 13.4478 9.35911 13.6771C8.13946 14.0038 6.90632 13.8971 5.82126 13.4533C6.15821 13.1562 6.4021 12.7652 6.51867 12.3282ZM9.17629 2.89409C11.1101 3.34433 12.739 4.81872 13.2889 6.87043C13.4219 7.3665 13.4811 7.8649 13.4774 8.35466C13.0924 8.13213 12.6422 8.01837 12.1741 8.05276L12.1711 8.05257C12.1539 7.77199 12.109 7.48889 12.0334 7.20684C11.6363 5.72533 10.5048 4.6372 9.13549 4.22844C9.25559 3.87667 9.29214 3.49087 9.22309 3.09892C9.2108 3.02922 9.19451 2.96108 9.17629 2.89409ZM4.7311 3.89107L4.78302 4.11879C4.87648 4.4488 5.04146 4.74263 5.25579 4.98896C3.98078 6.01355 3.35848 7.72904 3.8089 9.41059C3.81828 9.44559 3.82866 9.48025 3.83885 9.51479C3.38217 9.61268 2.98548 9.84137 2.68107 10.1556C2.63414 10.022 2.5897 9.88632 2.55244 9.74726C1.93301 7.43489 2.86717 5.07173 4.71504 3.76697L4.7311 3.89107Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M7.99136 5.28105C8.87501 5.28105 9.59136 4.56471 9.59136 3.68105C9.59136 2.7974 8.87501 2.08105 7.99136 2.08105C7.1077 2.08105 6.39136 2.7974 6.39136 3.68105C6.39136 4.56471 7.1077 5.28105 7.99136 5.28105Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.94009 12.9417C4.82374 12.9417 5.54009 12.2254 5.54009 11.3417C5.54009 10.458 4.82374 9.7417 3.94009 9.7417C3.05643 9.7417 2.34009 10.458 2.34009 11.3417C2.34009 12.2254 3.05643 12.9417 3.94009 12.9417Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M12.0851 12.9417C12.9688 12.9417 13.6851 12.2254 13.6851 11.3417C13.6851 10.458 12.9688 9.7417 12.0851 9.7417C11.2015 9.7417 10.4851 10.458 10.4851 11.3417C10.4851 12.2254 11.2015 12.9417 12.0851 12.9417Z\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-agent-preset-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path d=\"M6.51867 12.3282C7.29816 12.6011 8.16475 12.6514 9.02269 12.4216C9.57879 12.2726 10.0784 12.0185 10.5087 11.6888C10.7819 12.0555 11.1606 12.3304 11.5913 12.4805C10.9688 13.029 10.2149 13.4478 9.35911 13.6771C8.13946 14.0038 6.90632 13.8971 5.82126 13.4533C6.15821 13.1562 6.4021 12.7652 6.51867 12.3282ZM9.17629 2.89409C11.1101 3.34433 12.739 4.81872 13.2889 6.87043C13.4219 7.3665 13.4811 7.8649 13.4774 8.35466C13.0924 8.13213 12.6422 8.01837 12.1741 8.05276L12.1711 8.05257C12.1539 7.77199 12.109 7.48889 12.0334 7.20684C11.6363 5.72533 10.5048 4.6372 9.13549 4.22844C9.25559 3.87667 9.29214 3.49087 9.22309 3.09892C9.2108 3.02922 9.19451 2.96108 9.17629 2.89409ZM4.7311 3.89107L4.78302 4.11879C4.87648 4.4488 5.04146 4.74263 5.25579 4.98896C3.98078 6.01355 3.35848 7.72904 3.8089 9.41059C3.81828 9.44559 3.82866 9.48025 3.83885 9.51479C3.38217 9.61268 2.98548 9.84137 2.68107 10.1556C2.63414 10.022 2.5897 9.88632 2.55244 9.74726C1.93301 7.43489 2.86717 5.07173 4.71504 3.76697L4.7311 3.89107Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M7.99136 5.28105C8.87501 5.28105 9.59136 4.56471 9.59136 3.68105C9.59136 2.7974 8.87501 2.08105 7.99136 2.08105C7.1077 2.08105 6.39136 2.7974 6.39136 3.68105C6.39136 4.56471 7.1077 5.28105 7.99136 5.28105Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.94009 12.9417C4.82374 12.9417 5.54009 12.2254 5.54009 11.3417C5.54009 10.458 4.82374 9.7417 3.94009 9.7417C3.05643 9.7417 2.34009 10.458 2.34009 11.3417C2.34009 12.2254 3.05643 12.9417 3.94009 12.9417Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M12.0851 12.9417C12.9688 12.9417 13.6851 12.2254 13.6851 11.3417C13.6851 10.458 12.9688 9.7417 12.0851 9.7417C11.2015 9.7417 10.4851 10.458 10.4851 11.3417C10.4851 12.2254 11.2015 12.9417 12.0851 12.9417Z\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-hub-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\"><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"9.35\" r=\"2\" stroke=\"currentColor\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M8 7.35V5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.73 10.35L11.7 11.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.27 10.35L4.3 11.5\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"3.5\" r=\"1.5\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"13\" cy=\"12.25\" r=\"1.5\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"3\" cy=\"12.25\" r=\"1.5\" stroke=\"currentColor\"></circle></svg>",
+    "dsw-icon-hub-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\"><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"9.35\" r=\"2\" stroke=\"currentColor\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M8 7.35V5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.73 10.35L11.7 11.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.27 10.35L4.3 11.5\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"3.5\" r=\"1.5\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"13\" cy=\"12.25\" r=\"1.5\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"3\" cy=\"12.25\" r=\"1.5\" stroke=\"currentColor\"></circle></svg>",
     "dsw-icon-browse-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M4.9375 5.90295H11.0625\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.9375 9.02991H8.27841\" stroke=\"currentColor\"></path><path d=\"M12.5 1.32617C13.3039 1.32617 14 1.95171 14 2.77637V13.2246C13.9996 14.0489 13.3036 14.6738 12.5 14.6738H3.5C2.69637 14.6738 2.00042 14.0489 2 13.2246V2.77637C2 1.95171 2.69613 1.32617 3.5 1.32617H12.5ZM3.5 2.32617C3.1993 2.32617 3 2.55186 3 2.77637V13.2246C3.00044 13.4489 3.19963 13.6738 3.5 13.6738H12.5C12.8004 13.6738 12.9996 13.4489 13 13.2246V2.77637C13 2.55186 12.8007 2.32617 12.5 2.32617H3.5Z\" fill=\"currentColor\"></path></svg>",
     "dsw-icon-browse-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M4.9375 5.90295H11.0625\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.9375 9.02991H8.27841\" stroke=\"currentColor\"></path><path d=\"M12.5 1.32617C13.3039 1.32617 14 1.95171 14 2.77637V13.2246C13.9996 14.0489 13.3036 14.6738 12.5 14.6738H3.5C2.69637 14.6738 2.00042 14.0489 2 13.2246V2.77637C2 1.95171 2.69613 1.32617 3.5 1.32617H12.5ZM3.5 2.32617C3.1993 2.32617 3 2.55186 3 2.77637V13.2246C3.00044 13.4489 3.19963 13.6738 3.5 13.6738H12.5C12.8004 13.6738 12.9996 13.4489 13 13.2246V2.77637C13 2.55186 12.8007 2.32617 12.5 2.32617H3.5Z\" fill=\"currentColor\"></path></svg>",
     "dsw-icon-context-injection-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M5 2.5H3.5C3.23478 2.5 2.98043 2.60536 2.79289 2.79289C2.60536 2.98043 2.5 3.23478 2.5 3.5V13.5C2.5 13.7652 2.60536 14.0196 2.79289 14.2071C2.98043 14.3946 3.23478 14.5 3.5 14.5H12.5C12.7652 14.5 13.0196 14.3946 13.2071 14.2071C13.3946 14.0196 13.5 13.7652 13.5 13.5V3.5C13.5 3.23478 13.3946 2.98043 13.2071 2.79289C13.0196 2.60536 12.7652 2.5 12.5 2.5H11\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8 0.5V7.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.5 5L8 7.5L10.5 5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.5 11H10.5\" stroke=\"currentColor\"></path></svg>",
@@ -147,6 +150,8 @@
     "dsw-icon-play-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.3329 7.91346C10.3996 7.95195 10.3996 8.04818 10.3329 8.08667L6.78304 10.1362C6.71638 10.1747 6.63304 10.1266 6.63304 10.0496L6.63304 5.95055C6.63304 5.87357 6.71638 5.82546 6.78304 5.86395L10.3329 7.91346Z\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-pause-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.5 5V11\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.5 5V11\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-pause-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.5 5V11\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.5 5V11\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-speaker-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M2 5H4.1L7.47 1.88C7.77 1.6 8.2 1.8 8.2 2.2V13.8C8.2 14.2 7.77 14.4 7.47 14.12L4.1 11H2C1.72 11 1.5 10.78 1.5 10.5V5.5C1.5 5.22 1.72 5 2 5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.46 5.91C11.91 6.93 11.91 9.07 10.46 10.09\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M12.01 3.7C15 5.79 15 10.21 12.01 12.3\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-speaker-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M2 5H4.1L7.47 1.88C7.77 1.6 8.2 1.8 8.2 2.2V13.8C8.2 14.2 7.77 14.4 7.47 14.12L4.1 11H2C1.72 11 1.5 10.78 1.5 10.5V5.5C1.5 5.22 1.72 5 2 5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.46 5.91C11.91 6.93 11.91 9.07 10.46 10.09\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M12.01 3.7C15 5.79 15 10.21 12.01 12.3\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-fullscreen-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path d=\"M2.33154 9.40576V13.1685C2.3318 13.4444 2.55556 13.6685 2.83154 13.6685H6.49463V14.6685H2.83154C2.00328 14.6685 1.3318 13.9967 1.33154 13.1685V9.40576H2.33154ZM13.1685 1.33154C13.9964 1.33199 14.6683 2.00352 14.6685 2.83154V6.40576H13.6685V2.83154C13.6683 2.5558 13.4441 2.33199 13.1685 2.33154H9.49463V1.33154H13.1685Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.4292 6.57077L13.914 2.08594\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.57077 9.4292L2.08594 13.914\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-fullscreen-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path d=\"M2.33154 9.40576V13.1685C2.3318 13.4444 2.55556 13.6685 2.83154 13.6685H6.49463V14.6685H2.83154C2.00328 14.6685 1.3318 13.9967 1.33154 13.1685V9.40576H2.33154ZM13.1685 1.33154C13.9964 1.33199 14.6683 2.00352 14.6685 2.83154V6.40576H13.6685V2.83154C13.6683 2.5558 13.4441 2.33199 13.1685 2.33154H9.49463V1.33154H13.1685Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.4292 6.57077L13.914 2.08594\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.57077 9.4292L2.08594 13.914\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-code-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M6.27612 1.5L4.52612 14.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.4739 1.5L9.72388 14.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.39868 5.5H14.0681\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.93188 10.5H13.6013\" stroke=\"currentColor\"></path></svg>",
@@ -239,6 +244,8 @@
     "dsw-icon-chevrons-up-down-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.3\"><path d=\"m5.1 6 2.9-2.9L10.9 6\"></path><path d=\"m5.1 10 2.9 2.9 2.9-2.9\"></path></svg>",
     "dsw-icon-drag-handle-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1\"><path d=\"M4 5h8M4 8h8M4 11h8\"></path></svg>",
     "dsw-icon-drag-handle-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.3\"><path d=\"M4 5h8M4 8h8M4 11h8\"></path></svg>",
+    "dsw-icon-drag-dots-fill-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 8 14\" fill=\"currentColor\"><circle cx=\"2\" cy=\"3\" r=\"1\"></circle><circle cx=\"6\" cy=\"3\" r=\"1\"></circle><circle cx=\"2\" cy=\"7\" r=\"1\"></circle><circle cx=\"6\" cy=\"7\" r=\"1\"></circle><circle cx=\"2\" cy=\"11\" r=\"1\"></circle><circle cx=\"6\" cy=\"11\" r=\"1\"></circle></svg>",
+    "dsw-icon-drag-dots-fill-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 8 14\" fill=\"currentColor\"><circle cx=\"2\" cy=\"3\" r=\"1\"></circle><circle cx=\"6\" cy=\"3\" r=\"1\"></circle><circle cx=\"2\" cy=\"7\" r=\"1\"></circle><circle cx=\"6\" cy=\"7\" r=\"1\"></circle><circle cx=\"2\" cy=\"11\" r=\"1\"></circle><circle cx=\"6\" cy=\"11\" r=\"1\"></circle></svg>",
     "dsw-icon-archive-off-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1\"><mask id=\"dsw-icon-archive-off-outline-regular-mask\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"16\" height=\"16\"><rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"white\" stroke=\"none\"></rect><path d=\"m2.2 1.3 11.6 12.8\" stroke=\"black\" stroke-width=\"4\"></path></mask><g mask=\"url(#dsw-icon-archive-off-outline-regular-mask)\"><rect x=\"1.9\" y=\"2.1\" width=\"12.2\" height=\"3.4\" rx=\"1.1\"></rect><path d=\"M2.95 5.7v4.8a2.9 2.9 0 0 0 2.9 2.9h4.3a2.9 2.9 0 0 0 2.9-2.9V5.7\"></path></g><path d=\"m2.2 1.3 11.6 12.8\"></path></svg>",
     "dsw-icon-archive-off-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.3\"><mask id=\"dsw-icon-archive-off-outline-medium-mask\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"16\" height=\"16\"><rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"white\" stroke=\"none\"></rect><path d=\"m2.2 1.3 11.6 12.8\" stroke=\"black\" stroke-width=\"4.3\"></path></mask><g mask=\"url(#dsw-icon-archive-off-outline-medium-mask)\"><rect x=\"1.9\" y=\"2.1\" width=\"12.2\" height=\"3.4\" rx=\"1.1\"></rect><path d=\"M2.95 5.7v4.8a2.9 2.9 0 0 0 2.9 2.9h4.3a2.9 2.9 0 0 0 2.9-2.9V5.7\"></path></g><path d=\"m2.2 1.3 11.6 12.8\"></path></svg>",
     "dsw-icon-archive-check-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1\"><rect x=\"1.9\" y=\"2.1\" width=\"12.2\" height=\"3.4\" rx=\"1.1\"></rect><path d=\"M2.95 5.7v4.8a2.9 2.9 0 0 0 2.9 2.9h4.3a2.9 2.9 0 0 0 2.9-2.9V5.7\"></path><path d=\"m6 9.35 1.4 1.4 2.6-2.6\"></path></svg>",
@@ -250,7 +257,25 @@
     "dsw-icon-apps-add-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><rect x=\"2.25\" y=\"2.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"2.25\" y=\"9.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"9.75\" y=\"9.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><path d=\"M11.75 1.75v5M9.25 4.25h5\"></path></svg>",
     "dsw-icon-apps-add-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><rect x=\"2.25\" y=\"2.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"2.25\" y=\"9.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"9.75\" y=\"9.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><path d=\"M11.75 1.75v5M9.25 4.25h5\"></path></svg>",
     "dsw-icon-apps-add-compact-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><rect x=\"2.75\" y=\"2.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"2.75\" y=\"9.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"9.25\" y=\"9.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><path d=\"M11.25 2.25v5M8.75 4.75h5\"></path></svg>",
-    "dsw-icon-apps-add-compact-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><rect x=\"2.75\" y=\"2.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"2.75\" y=\"9.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"9.25\" y=\"9.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><path d=\"M11.25 2.25v5M8.75 4.75h5\"></path></svg>"
+    "dsw-icon-apps-add-compact-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><rect x=\"2.75\" y=\"2.75\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"2.75\" y=\"9.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><rect x=\"9.25\" y=\"9.25\" width=\"4\" height=\"4\" rx=\"1\"></rect><path d=\"M11.25 2.25v5M8.75 4.75h5\"></path></svg>",
+    "dsw-icon-wifi-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1\"><path d=\"M1.636 6.236A9 9 0 0 1 14.364 6.236\"></path><path d=\"M3.757 8.357A6 6 0 0 1 12.243 8.357\"></path><path d=\"M5.879 10.479A3 3 0 0 1 10.121 10.479\"></path><circle cx=\"8\" cy=\"12.6\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+    "dsw-icon-wifi-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.3\"><path d=\"M1.636 6.236A9 9 0 0 1 14.364 6.236\"></path><path d=\"M3.757 8.357A6 6 0 0 1 12.243 8.357\"></path><path d=\"M5.879 10.479A3 3 0 0 1 10.121 10.479\"></path><circle cx=\"8\" cy=\"12.6\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"></circle></svg>",
+    "dsw-icon-wifi-off-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1\"><mask id=\"dsw-icon-wifi-off-outline-regular-mask\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"16\" height=\"16\"><rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"white\" stroke=\"none\"></rect><path d=\"m2.4 2.4 11.2 11.2\" stroke=\"black\" stroke-width=\"4\"></path></mask><g mask=\"url(#dsw-icon-wifi-off-outline-regular-mask)\"><path d=\"M1.636 6.236A9 9 0 0 1 14.364 6.236\"></path><path d=\"M3.757 8.357A6 6 0 0 1 12.243 8.357\"></path><path d=\"M5.879 10.479A3 3 0 0 1 10.121 10.479\"></path><circle cx=\"8\" cy=\"12.6\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"></circle></g><path d=\"m2.4 2.4 11.2 11.2\"></path></svg>",
+    "dsw-icon-wifi-off-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.3\"><mask id=\"dsw-icon-wifi-off-outline-medium-mask\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"16\" height=\"16\"><rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"white\" stroke=\"none\"></rect><path d=\"m2.4 2.4 11.2 11.2\" stroke=\"black\" stroke-width=\"4.3\"></path></mask><g mask=\"url(#dsw-icon-wifi-off-outline-medium-mask)\"><path d=\"M1.636 6.236A9 9 0 0 1 14.364 6.236\"></path><path d=\"M3.757 8.357A6 6 0 0 1 12.243 8.357\"></path><path d=\"M5.879 10.479A3 3 0 0 1 10.121 10.479\"></path><circle cx=\"8\" cy=\"12.6\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"></circle></g><path d=\"m2.4 2.4 11.2 11.2\"></path></svg>",
+    "dsw-icon-cursor-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M3.385 3.66A0.6 0.6 0 0 1 4.16 2.885L13.344 6.417A0.5 0.5 0 0 1 13.333 7.354L9.7 8.657A0.9 0.9 0 0 0 9.157 9.2L7.854 12.833A0.5 0.5 0 0 1 6.917 12.844Z\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-cursor-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M3.385 3.66A0.6 0.6 0 0 1 4.16 2.885L13.344 6.417A0.5 0.5 0 0 1 13.333 7.354L9.7 8.657A0.9 0.9 0 0 0 9.157 9.2L7.854 12.833A0.5 0.5 0 0 1 6.917 12.844Z\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-keyboard-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M3 3.5H13C13.8284 3.5 14.5 4.17157 14.5 5V11C14.5 11.8284 13.8284 12.5 13 12.5H3C2.17157 12.5 1.5 11.8284 1.5 11V5C1.5 4.17157 2.17157 3.5 3 3.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.25 6.5H4.26M6.75 6.5H6.76M9.25 6.5H9.26M11.75 6.5H11.76\" stroke=\"currentColor\" stroke-linecap=\"round\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.5 9.5H10.5\" stroke=\"currentColor\" stroke-linecap=\"round\"></path></svg>",
+    "dsw-icon-keyboard-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M3 3.5H13C13.8284 3.5 14.5 4.17157 14.5 5V11C14.5 11.8284 13.8284 12.5 13 12.5H3C2.17157 12.5 1.5 11.8284 1.5 11V5C1.5 4.17157 2.17157 3.5 3 3.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.25 6.5H4.26M6.75 6.5H6.76M9.25 6.5H9.26M11.75 6.5H11.76\" stroke=\"currentColor\" stroke-linecap=\"round\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.5 9.5H10.5\" stroke=\"currentColor\" stroke-linecap=\"round\"></path></svg>",
+    "dsw-icon-screenshot-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 5V3.5C1.5 2.39543 2.39543 1.5 3.5 1.5H5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11 1.5H12.5C13.6046 1.5 14.5 2.39543 14.5 3.5V5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M14.5 11V12.5C14.5 13.6046 13.6046 14.5 12.5 14.5H11\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5 14.5H3.5C2.39543 14.5 1.5 13.6046 1.5 12.5V11\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"8\" r=\"3\" stroke=\"currentColor\"></circle></svg>",
+    "dsw-icon-screenshot-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 5V3.5C1.5 2.39543 2.39543 1.5 3.5 1.5H5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11 1.5H12.5C13.6046 1.5 14.5 2.39543 14.5 3.5V5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M14.5 11V12.5C14.5 13.6046 13.6046 14.5 12.5 14.5H11\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5 14.5H3.5C2.39543 14.5 1.5 13.6046 1.5 12.5V11\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"8\" r=\"3\" stroke=\"currentColor\"></circle></svg>",
+    "dsw-icon-window-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M3 2.5H13C13.8284 2.5 14.5 3.17157 14.5 4V12C14.5 12.8284 13.8284 13.5 13 13.5H3C2.17157 13.5 1.5 12.8284 1.5 12V4C1.5 3.17157 2.17157 2.5 3 2.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 6.5H14.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.5 4.5H6.5\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-window-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M3 2.5H13C13.8284 2.5 14.5 3.17157 14.5 4V12C14.5 12.8284 13.8284 13.5 13 13.5H3C2.17157 13.5 1.5 12.8284 1.5 12V4C1.5 3.17157 2.17157 2.5 3 2.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 6.5H14.5\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.5 4.5H6.5\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-terminal-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect vector-effect=\"non-scaling-stroke\" x=\"1.5\" y=\"2.5\" width=\"13\" height=\"11\" rx=\"2\" stroke=\"currentColor\"></rect><path vector-effect=\"non-scaling-stroke\" d=\"M4.5 6L6.75 8L4.5 10\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8 10H11.25\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-terminal-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect vector-effect=\"non-scaling-stroke\" x=\"1.5\" y=\"2.5\" width=\"13\" height=\"11\" rx=\"2\" stroke=\"currentColor\"></rect><path vector-effect=\"non-scaling-stroke\" d=\"M4.5 6L6.75 8L4.5 10\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8 10H11.25\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-agents-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect vector-effect=\"non-scaling-stroke\" x=\"2.6\" y=\"3.35\" width=\"7.6\" height=\"5.4\" rx=\"1.8\" stroke=\"currentColor\"></rect><path vector-effect=\"non-scaling-stroke\" d=\"M6.4 3.35V1.85\" stroke=\"currentColor\"></path><circle cx=\"5.05\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><circle cx=\"7.75\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M2.15 13.85C2.15 11.45 4 10.45 6.4 10.45C8.8 10.45 10.65 11.45 10.65 13.85\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.95 4.45H12.15C12.9 4.45 13.4 4.95 13.4 5.7V7.5C13.4 8.25 12.9 8.75 12.15 8.75H11.95\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.9 10.95C13.05 11.3 13.8 12.2 13.85 13.85\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-agents-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect vector-effect=\"non-scaling-stroke\" x=\"2.6\" y=\"3.35\" width=\"7.6\" height=\"5.4\" rx=\"1.8\" stroke=\"currentColor\"></rect><path vector-effect=\"non-scaling-stroke\" d=\"M6.4 3.35V1.85\" stroke=\"currentColor\"></path><circle cx=\"5.05\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><circle cx=\"7.75\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M2.15 13.85C2.15 11.45 4 10.45 6.4 10.45C8.8 10.45 10.65 11.45 10.65 13.85\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.95 4.45H12.15C12.9 4.45 13.4 4.95 13.4 5.7V7.5C13.4 8.25 12.9 8.75 12.15 8.75H11.95\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.9 10.95C13.05 11.3 13.8 12.2 13.85 13.85\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-quote-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 5.4C2.5 4.1 3.05 3.25 3.8 2.8\" stroke=\"currentColor\"></path><path d=\"M2 4.9H3.5C3.94183 4.9 4.3 5.25817 4.3 5.7V6.2C4.3 6.64183 3.94183 7 3.5 7H2.5C2.22386 7 2 6.77614 2 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.9 5.4C5.9 4.1 6.45 3.25 7.2 2.8\" stroke=\"currentColor\"></path><path d=\"M5.4 4.9H6.9C7.34183 4.9 7.7 5.25817 7.7 5.7V6.2C7.7 6.64183 7.34183 7 6.9 7H5.9C5.62386 7 5.4 6.77614 5.4 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 3H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 6.5H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 10H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 13.5H14\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-quote-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 5.4C2.5 4.1 3.05 3.25 3.8 2.8\" stroke=\"currentColor\"></path><path d=\"M2 4.9H3.5C3.94183 4.9 4.3 5.25817 4.3 5.7V6.2C4.3 6.64183 3.94183 7 3.5 7H2.5C2.22386 7 2 6.77614 2 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.9 5.4C5.9 4.1 6.45 3.25 7.2 2.8\" stroke=\"currentColor\"></path><path d=\"M5.4 4.9H6.9C7.34183 4.9 7.7 5.25817 7.7 5.7V6.2C7.7 6.64183 7.34183 7 6.9 7H5.9C5.62386 7 5.4 6.77614 5.4 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 3H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 6.5H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 10H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 13.5H14\" stroke=\"currentColor\"></path></svg>"
   },
   "icons": [
     {
@@ -273,13 +298,13 @@
     },
     {
       "component": "ChangeRequestblocked",
-      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"blocked\" data-forge-glyph=\"blocked\" aria-hidden=\"true\"><path d=\"M2.6 2.1L5.4 4.9M5.4 2.1L2.6 4.9\"></path><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.6V10.9\"></path><path d=\"M12 10.9V6.6C12 5.5 11.1 4.6 10 4.6H8.2\"></path><path d=\"M9.6 3L8 4.6L9.6 6.2\"></path></svg>",
+      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"blocked\" data-forge-glyph=\"blocked\" aria-hidden=\"true\"><path d=\"M2.6 2.1L5.4 4.9M5.4 2.1L2.6 4.9\"></path><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.6V10.9\"></path><path d=\"M12 10.9V5.5C12 4.4 11.1 3.5 10 3.5H8.2\"></path><path d=\"M9.6 1.9L8 3.5L9.6 5.1\"></path></svg>",
       "site": "packages/experimental/client-ui-forge/src/client/glyphs.tsx#ChangeRequestGlyph:svg1",
       "name": "change-blocked"
     },
     {
       "component": "ChangeRequestclosed",
-      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"closed\" data-forge-glyph=\"closed\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"3.5\" r=\"1.6\"></circle><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.1V10.9M12 10.9V8.6M10.4 3.2L13.6 6.4M13.6 3.2L10.4 6.4\"></path></svg>",
+      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"closed\" data-forge-glyph=\"closed\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"3.5\" r=\"1.6\"></circle><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.1V10.9M12 10.9V7.1M10.4 1.9L13.6 5.1M13.6 1.9L10.4 5.1\"></path></svg>",
       "site": "packages/experimental/client-ui-forge/src/client/glyphs.tsx#ChangeRequestGlyph:svg1",
       "name": "change-closed"
     },
@@ -297,13 +322,13 @@
     },
     {
       "component": "ChangeRequestopen",
-      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"open\" data-forge-glyph=\"open\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"3.5\" r=\"1.6\"></circle><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.1V10.9\"></path><path d=\"M12 10.9V6.6C12 5.5 11.1 4.6 10 4.6H8.2\"></path><path d=\"M9.6 3L8 4.6L9.6 6.2\"></path></svg>",
+      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"open\" data-forge-glyph=\"open\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"3.5\" r=\"1.6\"></circle><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.1V10.9\"></path><path d=\"M12 10.9V5.5C12 4.4 11.1 3.5 10 3.5H8.2\"></path><path d=\"M9.6 1.9L8 3.5L9.6 5.1\"></path></svg>",
       "site": "packages/experimental/client-ui-forge/src/client/glyphs.tsx#ChangeRequestGlyph:svg1",
       "name": "change-open"
     },
     {
       "component": "ChangeRequestunknown",
-      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"unknown\" data-forge-glyph=\"unknown\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"3.5\" r=\"1.6\"></circle><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.1V10.9\"></path><path d=\"M12 10.9V6.6C12 5.5 11.1 4.6 10 4.6H8.2\"></path><path d=\"M9.6 3L8 4.6L9.6 6.2\"></path></svg>",
+      "svg": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"\" data-tone=\"unknown\" data-forge-glyph=\"unknown\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"3.5\" r=\"1.6\"></circle><circle cx=\"4\" cy=\"12.5\" r=\"1.6\"></circle><circle cx=\"12\" cy=\"12.5\" r=\"1.6\"></circle><path d=\"M4 5.1V10.9\"></path><path d=\"M12 10.9V5.5C12 4.4 11.1 3.5 10 3.5H8.2\"></path><path d=\"M9.6 1.9L8 3.5L9.6 5.1\"></path></svg>",
       "site": "packages/experimental/client-ui-forge/src/client/glyphs.tsx#ChangeRequestGlyph:svg1",
       "name": "change-open"
     },
@@ -357,31 +382,31 @@
     {
       "component": "DockZonebottom",
       "svg": "<svg width=\"16\" height=\"16\" viewBox=\"-1 -1 18 18\" fill=\"none\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M9.67272 0.522841C10.8339 0.522841 11.76 0.522714 12.4963 0.602493C13.2453 0.683657 13.8789 0.854248 14.4264 1.25197C14.7504 1.48739 15.0355 1.77247 15.2709 2.0965C15.6686 2.64394 15.8392 3.27758 15.9204 4.02655C16.0002 4.7629 16 5.68895 16 6.85014V9.14986C16 10.3111 16.0002 11.2371 15.9204 11.9735C15.8392 12.7224 15.6686 13.3561 15.2709 13.9035C15.0355 14.2275 14.7504 14.5126 14.4264 14.748C13.8789 15.1458 13.2453 15.3163 12.4963 15.3975C11.76 15.4773 10.8339 15.4772 9.67272 15.4772H6.3273C5.16611 15.4772 4.24006 15.4773 3.50371 15.3975C2.75474 15.3163 2.1211 15.1458 1.57366 14.748C1.24963 14.5126 0.964549 14.2275 0.729131 13.9035C0.331407 13.3561 0.160817 12.7224 0.0796529 11.9735C-0.000126137 11.2371 1.25338e-09 10.3111 1.25338e-09 9.14986V6.85014C1.25329e-09 5.68895 -0.000126137 4.7629 0.0796529 4.02655C0.160817 3.27758 0.331407 2.64394 0.729131 2.0965C0.964549 1.77247 1.24963 1.48739 1.57366 1.25197C2.1211 0.854248 2.75474 0.683657 3.50371 0.602493C4.24006 0.522714 5.16611 0.522841 6.3273 0.522841H9.67272ZM4.1828 14.0873L5.54303 14.1118C5.78636 14.1128 6.04709 14.1169 6.3273 14.1169H9.67272C10.8639 14.1169 11.7032 14.1164 12.3493 14.0465C12.9824 13.9779 13.3497 13.8494 13.6268 13.6482C13.8354 13.4966 14.0195 13.3125 14.1711 13.1039C14.3723 12.8268 14.5007 12.4595 14.5693 11.8264C14.6393 11.1803 14.6398 10.341 14.6398 9.14986V6.85014C14.6398 5.65896 14.6393 4.81967 14.5693 4.1736C14.5007 3.54048 14.3723 3.17318 14.1711 2.89609C14.0195 2.68747 13.8354 2.50337 13.6268 2.35179C13.3497 2.1506 12.9824 2.02212 12.3493 1.95353C11.7032 1.88358 10.8639 1.88307 9.67272 1.88307H6.3273C6.04709 1.88307 5.78636 1.8862 5.54303 1.88715L4.1828 1.91166C3.99125 1.9216 3.8148 1.93577 3.65076 1.95353C3.01764 2.02212 2.65034 2.1506 2.37325 2.35179C2.16463 2.50337 1.98052 2.68747 1.82895 2.89609C1.62776 3.17318 1.49928 3.54048 1.43069 4.1736C1.36074 4.81967 1.36023 5.65896 1.36023 6.85014V9.14986C1.36023 10.341 1.36074 11.1803 1.43069 11.8264C1.49928 12.4595 1.62776 12.8268 1.82895 13.1039C1.98052 13.3125 2.16463 13.4966 2.37325 13.6482C2.65034 13.8494 3.01764 13.9779 3.65076 14.0465C3.81478 14.0642 3.99127 14.0774 4.1828 14.0873Z\" fill=\"currentColor\"></path><path d=\"M0 8H16V11.477A4 4 0 0 1 12 15.477H4A4 4 0 0 1 0 11.477Z\" fill=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-dockkit/src/components/TabPanel.tsx#ZoneGlyph:svg1",
+      "site": "packages/client/ui-dockkit/src/client/components/TabPanel.tsx#ZoneGlyph:svg1",
       "name": "dock-bottom"
     },
     {
       "component": "DockZonecenter",
       "svg": "<svg width=\"16\" height=\"16\" viewBox=\"-1 -1 18 18\" fill=\"none\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M9.67272 0.522841C10.8339 0.522841 11.76 0.522714 12.4963 0.602493C13.2453 0.683657 13.8789 0.854248 14.4264 1.25197C14.7504 1.48739 15.0355 1.77247 15.2709 2.0965C15.6686 2.64394 15.8392 3.27758 15.9204 4.02655C16.0002 4.7629 16 5.68895 16 6.85014V9.14986C16 10.3111 16.0002 11.2371 15.9204 11.9735C15.8392 12.7224 15.6686 13.3561 15.2709 13.9035C15.0355 14.2275 14.7504 14.5126 14.4264 14.748C13.8789 15.1458 13.2453 15.3163 12.4963 15.3975C11.76 15.4773 10.8339 15.4772 9.67272 15.4772H6.3273C5.16611 15.4772 4.24006 15.4773 3.50371 15.3975C2.75474 15.3163 2.1211 15.1458 1.57366 14.748C1.24963 14.5126 0.964549 14.2275 0.729131 13.9035C0.331407 13.3561 0.160817 12.7224 0.0796529 11.9735C-0.000126137 11.2371 1.25338e-09 10.3111 1.25338e-09 9.14986V6.85014C1.25329e-09 5.68895 -0.000126137 4.7629 0.0796529 4.02655C0.160817 3.27758 0.331407 2.64394 0.729131 2.0965C0.964549 1.77247 1.24963 1.48739 1.57366 1.25197C2.1211 0.854248 2.75474 0.683657 3.50371 0.602493C4.24006 0.522714 5.16611 0.522841 6.3273 0.522841H9.67272ZM4.1828 14.0873L5.54303 14.1118C5.78636 14.1128 6.04709 14.1169 6.3273 14.1169H9.67272C10.8639 14.1169 11.7032 14.1164 12.3493 14.0465C12.9824 13.9779 13.3497 13.8494 13.6268 13.6482C13.8354 13.4966 14.0195 13.3125 14.1711 13.1039C14.3723 12.8268 14.5007 12.4595 14.5693 11.8264C14.6393 11.1803 14.6398 10.341 14.6398 9.14986V6.85014C14.6398 5.65896 14.6393 4.81967 14.5693 4.1736C14.5007 3.54048 14.3723 3.17318 14.1711 2.89609C14.0195 2.68747 13.8354 2.50337 13.6268 2.35179C13.3497 2.1506 12.9824 2.02212 12.3493 1.95353C11.7032 1.88358 10.8639 1.88307 9.67272 1.88307H6.3273C6.04709 1.88307 5.78636 1.8862 5.54303 1.88715L4.1828 1.91166C3.99125 1.9216 3.8148 1.93577 3.65076 1.95353C3.01764 2.02212 2.65034 2.1506 2.37325 2.35179C2.16463 2.50337 1.98052 2.68747 1.82895 2.89609C1.62776 3.17318 1.49928 3.54048 1.43069 4.1736C1.36074 4.81967 1.36023 5.65896 1.36023 6.85014V9.14986C1.36023 10.341 1.36074 11.1803 1.43069 11.8264C1.49928 12.4595 1.62776 12.8268 1.82895 13.1039C1.98052 13.3125 2.16463 13.4966 2.37325 13.6482C2.65034 13.8494 3.01764 13.9779 3.65076 14.0465C3.81478 14.0642 3.99127 14.0774 4.1828 14.0873Z\" fill=\"currentColor\"></path><path d=\"M4.56 3.48H11.44A1.6 1.6 0 0 1 13.04 5.08V10.92A1.6 1.6 0 0 1 11.44 12.52H4.56A1.6 1.6 0 0 1 2.96 10.92V5.08A1.6 1.6 0 0 1 4.56 3.48Z\" fill=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-dockkit/src/components/TabPanel.tsx#ZoneGlyph:svg1",
+      "site": "packages/client/ui-dockkit/src/client/components/TabPanel.tsx#ZoneGlyph:svg1",
       "name": "dock-center"
     },
     {
       "component": "DockZoneleft",
       "svg": "<svg width=\"16\" height=\"16\" viewBox=\"-1 -1 18 18\" fill=\"none\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M9.67272 0.522841C10.8339 0.522841 11.76 0.522714 12.4963 0.602493C13.2453 0.683657 13.8789 0.854248 14.4264 1.25197C14.7504 1.48739 15.0355 1.77247 15.2709 2.0965C15.6686 2.64394 15.8392 3.27758 15.9204 4.02655C16.0002 4.7629 16 5.68895 16 6.85014V9.14986C16 10.3111 16.0002 11.2371 15.9204 11.9735C15.8392 12.7224 15.6686 13.3561 15.2709 13.9035C15.0355 14.2275 14.7504 14.5126 14.4264 14.748C13.8789 15.1458 13.2453 15.3163 12.4963 15.3975C11.76 15.4773 10.8339 15.4772 9.67272 15.4772H6.3273C5.16611 15.4772 4.24006 15.4773 3.50371 15.3975C2.75474 15.3163 2.1211 15.1458 1.57366 14.748C1.24963 14.5126 0.964549 14.2275 0.729131 13.9035C0.331407 13.3561 0.160817 12.7224 0.0796529 11.9735C-0.000126137 11.2371 1.25338e-09 10.3111 1.25338e-09 9.14986V6.85014C1.25329e-09 5.68895 -0.000126137 4.7629 0.0796529 4.02655C0.160817 3.27758 0.331407 2.64394 0.729131 2.0965C0.964549 1.77247 1.24963 1.48739 1.57366 1.25197C2.1211 0.854248 2.75474 0.683657 3.50371 0.602493C4.24006 0.522714 5.16611 0.522841 6.3273 0.522841H9.67272ZM4.1828 14.0873L5.54303 14.1118C5.78636 14.1128 6.04709 14.1169 6.3273 14.1169H9.67272C10.8639 14.1169 11.7032 14.1164 12.3493 14.0465C12.9824 13.9779 13.3497 13.8494 13.6268 13.6482C13.8354 13.4966 14.0195 13.3125 14.1711 13.1039C14.3723 12.8268 14.5007 12.4595 14.5693 11.8264C14.6393 11.1803 14.6398 10.341 14.6398 9.14986V6.85014C14.6398 5.65896 14.6393 4.81967 14.5693 4.1736C14.5007 3.54048 14.3723 3.17318 14.1711 2.89609C14.0195 2.68747 13.8354 2.50337 13.6268 2.35179C13.3497 2.1506 12.9824 2.02212 12.3493 1.95353C11.7032 1.88358 10.8639 1.88307 9.67272 1.88307H6.3273C6.04709 1.88307 5.78636 1.8862 5.54303 1.88715L4.1828 1.91166C3.99125 1.9216 3.8148 1.93577 3.65076 1.95353C3.01764 2.02212 2.65034 2.1506 2.37325 2.35179C2.16463 2.50337 1.98052 2.68747 1.82895 2.89609C1.62776 3.17318 1.49928 3.54048 1.43069 4.1736C1.36074 4.81967 1.36023 5.65896 1.36023 6.85014V9.14986C1.36023 10.341 1.36074 11.1803 1.43069 11.8264C1.49928 12.4595 1.62776 12.8268 1.82895 13.1039C1.98052 13.3125 2.16463 13.4966 2.37325 13.6482C2.65034 13.8494 3.01764 13.9779 3.65076 14.0465C3.81478 14.0642 3.99127 14.0774 4.1828 14.0873Z\" fill=\"currentColor\"></path><path d=\"M4 0.523H8V15.477H4A4 4 0 0 1 0 11.477V4.523A4 4 0 0 1 4 0.523Z\" fill=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-dockkit/src/components/TabPanel.tsx#ZoneGlyph:svg1",
+      "site": "packages/client/ui-dockkit/src/client/components/TabPanel.tsx#ZoneGlyph:svg1",
       "name": "dock-left"
     },
     {
       "component": "DockZoneright",
       "svg": "<svg width=\"16\" height=\"16\" viewBox=\"-1 -1 18 18\" fill=\"none\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M9.67272 0.522841C10.8339 0.522841 11.76 0.522714 12.4963 0.602493C13.2453 0.683657 13.8789 0.854248 14.4264 1.25197C14.7504 1.48739 15.0355 1.77247 15.2709 2.0965C15.6686 2.64394 15.8392 3.27758 15.9204 4.02655C16.0002 4.7629 16 5.68895 16 6.85014V9.14986C16 10.3111 16.0002 11.2371 15.9204 11.9735C15.8392 12.7224 15.6686 13.3561 15.2709 13.9035C15.0355 14.2275 14.7504 14.5126 14.4264 14.748C13.8789 15.1458 13.2453 15.3163 12.4963 15.3975C11.76 15.4773 10.8339 15.4772 9.67272 15.4772H6.3273C5.16611 15.4772 4.24006 15.4773 3.50371 15.3975C2.75474 15.3163 2.1211 15.1458 1.57366 14.748C1.24963 14.5126 0.964549 14.2275 0.729131 13.9035C0.331407 13.3561 0.160817 12.7224 0.0796529 11.9735C-0.000126137 11.2371 1.25338e-09 10.3111 1.25338e-09 9.14986V6.85014C1.25329e-09 5.68895 -0.000126137 4.7629 0.0796529 4.02655C0.160817 3.27758 0.331407 2.64394 0.729131 2.0965C0.964549 1.77247 1.24963 1.48739 1.57366 1.25197C2.1211 0.854248 2.75474 0.683657 3.50371 0.602493C4.24006 0.522714 5.16611 0.522841 6.3273 0.522841H9.67272ZM4.1828 14.0873L5.54303 14.1118C5.78636 14.1128 6.04709 14.1169 6.3273 14.1169H9.67272C10.8639 14.1169 11.7032 14.1164 12.3493 14.0465C12.9824 13.9779 13.3497 13.8494 13.6268 13.6482C13.8354 13.4966 14.0195 13.3125 14.1711 13.1039C14.3723 12.8268 14.5007 12.4595 14.5693 11.8264C14.6393 11.1803 14.6398 10.341 14.6398 9.14986V6.85014C14.6398 5.65896 14.6393 4.81967 14.5693 4.1736C14.5007 3.54048 14.3723 3.17318 14.1711 2.89609C14.0195 2.68747 13.8354 2.50337 13.6268 2.35179C13.3497 2.1506 12.9824 2.02212 12.3493 1.95353C11.7032 1.88358 10.8639 1.88307 9.67272 1.88307H6.3273C6.04709 1.88307 5.78636 1.8862 5.54303 1.88715L4.1828 1.91166C3.99125 1.9216 3.8148 1.93577 3.65076 1.95353C3.01764 2.02212 2.65034 2.1506 2.37325 2.35179C2.16463 2.50337 1.98052 2.68747 1.82895 2.89609C1.62776 3.17318 1.49928 3.54048 1.43069 4.1736C1.36074 4.81967 1.36023 5.65896 1.36023 6.85014V9.14986C1.36023 10.341 1.36074 11.1803 1.43069 11.8264C1.49928 12.4595 1.62776 12.8268 1.82895 13.1039C1.98052 13.3125 2.16463 13.4966 2.37325 13.6482C2.65034 13.8494 3.01764 13.9779 3.65076 14.0465C3.81478 14.0642 3.99127 14.0774 4.1828 14.0873Z\" fill=\"currentColor\"></path><path d=\"M8 0.523H12A4 4 0 0 1 16 4.523V11.477A4 4 0 0 1 12 15.477H8Z\" fill=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-dockkit/src/components/TabPanel.tsx#ZoneGlyph:svg1",
+      "site": "packages/client/ui-dockkit/src/client/components/TabPanel.tsx#ZoneGlyph:svg1",
       "name": "dock-right"
     },
     {
       "component": "DockZonetop",
       "svg": "<svg width=\"16\" height=\"16\" viewBox=\"-1 -1 18 18\" fill=\"none\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M9.67272 0.522841C10.8339 0.522841 11.76 0.522714 12.4963 0.602493C13.2453 0.683657 13.8789 0.854248 14.4264 1.25197C14.7504 1.48739 15.0355 1.77247 15.2709 2.0965C15.6686 2.64394 15.8392 3.27758 15.9204 4.02655C16.0002 4.7629 16 5.68895 16 6.85014V9.14986C16 10.3111 16.0002 11.2371 15.9204 11.9735C15.8392 12.7224 15.6686 13.3561 15.2709 13.9035C15.0355 14.2275 14.7504 14.5126 14.4264 14.748C13.8789 15.1458 13.2453 15.3163 12.4963 15.3975C11.76 15.4773 10.8339 15.4772 9.67272 15.4772H6.3273C5.16611 15.4772 4.24006 15.4773 3.50371 15.3975C2.75474 15.3163 2.1211 15.1458 1.57366 14.748C1.24963 14.5126 0.964549 14.2275 0.729131 13.9035C0.331407 13.3561 0.160817 12.7224 0.0796529 11.9735C-0.000126137 11.2371 1.25338e-09 10.3111 1.25338e-09 9.14986V6.85014C1.25329e-09 5.68895 -0.000126137 4.7629 0.0796529 4.02655C0.160817 3.27758 0.331407 2.64394 0.729131 2.0965C0.964549 1.77247 1.24963 1.48739 1.57366 1.25197C2.1211 0.854248 2.75474 0.683657 3.50371 0.602493C4.24006 0.522714 5.16611 0.522841 6.3273 0.522841H9.67272ZM4.1828 14.0873L5.54303 14.1118C5.78636 14.1128 6.04709 14.1169 6.3273 14.1169H9.67272C10.8639 14.1169 11.7032 14.1164 12.3493 14.0465C12.9824 13.9779 13.3497 13.8494 13.6268 13.6482C13.8354 13.4966 14.0195 13.3125 14.1711 13.1039C14.3723 12.8268 14.5007 12.4595 14.5693 11.8264C14.6393 11.1803 14.6398 10.341 14.6398 9.14986V6.85014C14.6398 5.65896 14.6393 4.81967 14.5693 4.1736C14.5007 3.54048 14.3723 3.17318 14.1711 2.89609C14.0195 2.68747 13.8354 2.50337 13.6268 2.35179C13.3497 2.1506 12.9824 2.02212 12.3493 1.95353C11.7032 1.88358 10.8639 1.88307 9.67272 1.88307H6.3273C6.04709 1.88307 5.78636 1.8862 5.54303 1.88715L4.1828 1.91166C3.99125 1.9216 3.8148 1.93577 3.65076 1.95353C3.01764 2.02212 2.65034 2.1506 2.37325 2.35179C2.16463 2.50337 1.98052 2.68747 1.82895 2.89609C1.62776 3.17318 1.49928 3.54048 1.43069 4.1736C1.36074 4.81967 1.36023 5.65896 1.36023 6.85014V9.14986C1.36023 10.341 1.36074 11.1803 1.43069 11.8264C1.49928 12.4595 1.62776 12.8268 1.82895 13.1039C1.98052 13.3125 2.16463 13.4966 2.37325 13.6482C2.65034 13.8494 3.01764 13.9779 3.65076 14.0465C3.81478 14.0642 3.99127 14.0774 4.1828 14.0873Z\" fill=\"currentColor\"></path><path d=\"M0 8V4.523A4 4 0 0 1 4 0.523H12A4 4 0 0 1 16 4.523V8Z\" fill=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-dockkit/src/components/TabPanel.tsx#ZoneGlyph:svg1",
+      "site": "packages/client/ui-dockkit/src/client/components/TabPanel.tsx#ZoneGlyph:svg1",
       "name": "dock-top"
     },
     {
@@ -422,6 +447,12 @@
       "name": "check-circle"
     },
     {
+      "component": "ForgeListPanel",
+      "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" aria-hidden=\"true\" data-forge-list-panel=\"\"><path vector-effect=\"non-scaling-stroke\" d=\"M13.5 1.5H2.5C1.94772 1.5 1.5 1.94772 1.5 2.5V13.5C1.5 14.0523 1.94772 14.5 2.5 14.5H13.5C14.0523 14.5 14.5 14.0523 14.5 13.5V2.5C14.5 1.94772 14.0523 1.5 13.5 1.5Z\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8 1.5V14.5\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.8 5H5.7M3.8 8H5.7M3.8 11H5.7\"></path></svg>",
+      "site": "packages/experimental/client-ui-forge/src/client/glyphs.tsx#ListPanelGlyph:svg1",
+      "name": "list-panel"
+    },
+    {
       "component": "Fullscreen",
       "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.33203 10.4054V13.1681C2.33229 13.444 2.55605 13.6681 2.83203 13.6681H5.49512V14.6681H2.83203C2.00376 14.6681 1.33229 13.9963 1.33203 13.1681V10.4054H2.33203ZM14.6689 13.1681C14.6687 13.996 13.9968 14.6676 13.1689 14.6681H10.4951V13.6681H13.1689C13.4445 13.6676 13.6687 13.4437 13.6689 13.1681V10.4054H14.6689V13.1681ZM13.1689 1.33118C13.9969 1.33163 14.6688 2.00315 14.6689 2.83118V5.4054H13.6689V2.83118C13.6688 2.55544 13.4446 2.33162 13.1689 2.33118H10.4951V1.33118H13.1689ZM5.49512 2.33118H2.83203C2.55598 2.33118 2.33218 2.55516 2.33203 2.83118V5.4054H1.33203V2.83118C1.33218 2.00288 2.00369 1.33118 2.83203 1.33118H5.49512V2.33118Z\" fill=\"currentColor\"></path></svg>",
       "site": "packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx#FullscreenGlyph:svg1",
@@ -454,1484 +485,1652 @@
     {
       "component": "IconAgentPresetOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-agent-preset-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-agent-preset-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-agent-preset-outline-medium",
       "name": "agent-preset"
     },
     {
       "component": "IconAgentPresetOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-agent-preset-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-agent-preset-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-agent-preset-outline-regular",
       "name": "agent-preset"
     },
     {
+      "component": "IconAgentsOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-agents-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-agents-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-agents-outline-medium",
+      "name": "users"
+    },
+    {
+      "component": "IconAgentsOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-agents-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-agents-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-agents-outline-regular",
+      "name": "users"
+    },
+    {
       "component": "IconAlarmClockOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-alarm-clock-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-alarm-clock-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-alarm-clock-outline-medium",
       "name": "alarm-clock"
     },
     {
       "component": "IconAlarmClockOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-alarm-clock-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-alarm-clock-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-alarm-clock-outline-regular",
       "name": "alarm-clock"
     },
     {
       "component": "IconApiOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-api-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-api-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-api-outline-medium",
       "name": "terminal"
     },
     {
       "component": "IconApiOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-api-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-api-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-api-outline-regular",
       "name": "terminal"
     },
     {
       "component": "IconAppsAddCompactMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-apps-add-compact-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-apps-add-compact-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-apps-add-compact-outline-medium",
       "name": "apps-add"
     },
     {
       "component": "IconAppsAddCompactRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-apps-add-compact-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-apps-add-compact-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-apps-add-compact-outline-regular",
       "name": "apps-add"
     },
     {
       "component": "IconAppsAddOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-apps-add-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-apps-add-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-apps-add-outline-medium",
       "name": "apps-add"
     },
     {
       "component": "IconAppsAddOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-apps-add-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-apps-add-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-apps-add-outline-regular",
       "name": "apps-add"
     },
     {
       "component": "IconArchiveCheckOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-archive-check-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-archive-check-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-archive-check-outline-medium",
       "name": "archive-check"
     },
     {
       "component": "IconArchiveCheckOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-archive-check-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-archive-check-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-archive-check-outline-regular",
       "name": "archive-check"
     },
     {
       "component": "IconArchiveOffOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-archive-off-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-archive-off-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-archive-off-outline-medium",
       "name": "archive-off"
     },
     {
       "component": "IconArchiveOffOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-archive-off-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-archive-off-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-archive-off-outline-regular",
       "name": "archive-off"
     },
     {
       "component": "IconArchiveOutlineMedium",
       "svg": "<svg width=\"20\" height=\"20\" data-icon=\"dsw-icon-archive-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-archive-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-archive-outline-medium",
       "name": "archive"
     },
     {
       "component": "IconArchiveOutlineRegular",
       "svg": "<svg width=\"20\" height=\"20\" data-icon=\"dsw-icon-archive-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-archive-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-archive-outline-regular",
       "name": "archive"
     },
     {
       "component": "IconBranchOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-branch-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-branch-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-branch-outline-medium",
       "name": "branch"
     },
     {
       "component": "IconBranchOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-branch-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-branch-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-branch-outline-regular",
       "name": "branch"
     },
     {
       "component": "IconBrowseOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-browse-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-browse-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-browse-outline-medium",
       "name": "browse"
     },
     {
       "component": "IconBrowseOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-browse-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-browse-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-browse-outline-regular",
       "name": "browse"
     },
     {
       "component": "IconCheckCircleFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-check-circle-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-check-circle-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-check-circle-fill-medium",
       "name": "check-circle"
     },
     {
       "component": "IconCheckCircleFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-check-circle-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-check-circle-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-check-circle-fill-regular",
       "name": "check-circle"
     },
     {
       "component": "IconCheckCircleOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-check-circle-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-check-circle-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-check-circle-outline-medium",
       "name": "check-circle"
     },
     {
       "component": "IconCheckCircleOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-check-circle-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-check-circle-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-check-circle-outline-regular",
       "name": "check-circle"
     },
     {
       "component": "IconChecklistOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-checklist-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-checklist-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-checklist-outline-medium",
       "name": "checklist"
     },
     {
       "component": "IconChecklistOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-checklist-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-checklist-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-checklist-outline-regular",
       "name": "checklist"
     },
     {
       "component": "IconCheckOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-check-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-check-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-check-outline-medium",
       "name": "check"
     },
     {
       "component": "IconCheckOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-check-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-check-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-check-outline-regular",
       "name": "check"
     },
     {
       "component": "IconChevronDownOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-down-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-down-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-down-outline-medium",
       "name": "chevron-down"
     },
     {
       "component": "IconChevronDownOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-down-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-down-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-down-outline-regular",
       "name": "chevron-down"
     },
     {
       "component": "IconChevronLeftOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-left-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-left-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-left-outline-medium",
       "name": "chevron-left"
     },
     {
       "component": "IconChevronLeftOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-left-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-left-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-left-outline-regular",
       "name": "chevron-left"
     },
     {
       "component": "IconChevronRightOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-right-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-right-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-right-outline-medium",
       "name": "chevron-right"
     },
     {
       "component": "IconChevronRightOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-right-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-right-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-right-outline-regular",
       "name": "chevron-right"
     },
     {
       "component": "IconChevronsUpDownOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-chevrons-up-down-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevrons-up-down-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevrons-up-down-outline-medium",
       "name": "chevrons-up-down"
     },
     {
       "component": "IconChevronsUpDownOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-chevrons-up-down-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevrons-up-down-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevrons-up-down-outline-regular",
       "name": "chevrons-up-down"
     },
     {
       "component": "IconChevronUpOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-up-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-up-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-up-outline-medium",
       "name": "chevron-up"
     },
     {
       "component": "IconChevronUpOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-chevron-up-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-chevron-up-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-chevron-up-outline-regular",
       "name": "chevron-up"
     },
     {
       "component": "IconClockOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-clock-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-clock-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-clock-outline-medium",
       "name": "clock"
     },
     {
       "component": "IconClockOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-clock-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-clock-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-clock-outline-regular",
       "name": "clock"
     },
     {
       "component": "IconCloseCircleFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-close-circle-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-close-circle-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-close-circle-fill-medium",
       "name": "close-circle"
     },
     {
       "component": "IconCloseCircleFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-close-circle-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-close-circle-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-close-circle-fill-regular",
       "name": "close-circle"
     },
     {
       "component": "IconCloseFillMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-close-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-close-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-close-fill-medium",
       "name": "close"
     },
     {
       "component": "IconCloseFillRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-close-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-close-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-close-fill-regular",
       "name": "close"
     },
     {
       "component": "IconCloseOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-close-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-close-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-close-outline-medium",
       "name": "close"
     },
     {
       "component": "IconCloseOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-close-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-close-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-close-outline-regular",
       "name": "close"
     },
     {
       "component": "IconCodeOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-code-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-code-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-code-outline-medium",
       "name": "code"
     },
     {
       "component": "IconCodeOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-code-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-code-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-code-outline-regular",
       "name": "code"
     },
     {
       "component": "IconCompactOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-compact-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-compact-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-compact-outline-medium",
       "name": "compact"
     },
     {
       "component": "IconCompactOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-compact-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-compact-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-compact-outline-regular",
       "name": "compact"
     },
     {
       "component": "IconCompareSplitOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-compare-split-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-compare-split-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-compare-split-outline-medium",
       "name": "compare-split"
     },
     {
       "component": "IconCompareSplitOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-compare-split-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-compare-split-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-compare-split-outline-regular",
       "name": "compare-split"
     },
     {
       "component": "IconContextInjectionOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-context-injection-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-context-injection-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-context-injection-outline-medium",
       "name": "context-injection"
     },
     {
       "component": "IconContextInjectionOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-context-injection-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-context-injection-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-context-injection-outline-regular",
       "name": "context-injection"
     },
     {
       "component": "IconCopyOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-copy-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-copy-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-copy-outline-medium",
       "name": "copy"
     },
     {
       "component": "IconCopyOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-copy-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-copy-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-copy-outline-regular",
       "name": "copy"
     },
     {
       "component": "IconCordisPluginOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-cordis-plugin-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-cordis-plugin-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-cordis-plugin-outline-medium",
       "name": "plugin"
     },
     {
       "component": "IconCordisPluginOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-cordis-plugin-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-cordis-plugin-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-cordis-plugin-outline-regular",
       "name": "plugin"
     },
     {
+      "component": "IconCursorOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-cursor-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-cursor-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-cursor-outline-medium",
+      "name": "cursor"
+    },
+    {
+      "component": "IconCursorOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-cursor-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-cursor-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-cursor-outline-regular",
+      "name": "cursor"
+    },
+    {
       "component": "IconDarkOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-dark-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-dark-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-dark-outline-medium",
       "name": "moon"
     },
     {
       "component": "IconDarkOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-dark-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-dark-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-dark-outline-regular",
       "name": "moon"
     },
     {
       "component": "IconDatabaseOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-database-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-database-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-database-outline-medium",
       "name": "database"
     },
     {
       "component": "IconDatabaseOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-database-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-database-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-database-outline-regular",
       "name": "database"
     },
     {
       "component": "IconDataOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-data-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-data-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-data-outline-medium",
       "name": "data"
     },
     {
       "component": "IconDataOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-data-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-data-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-data-outline-regular",
       "name": "data"
     },
     {
       "component": "IconDeliverDocMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-deliver-doc-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-deliver-doc-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-deliver-doc-medium",
       "name": "deliver-doc"
     },
     {
       "component": "IconDeliverDocRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-deliver-doc-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-deliver-doc-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-deliver-doc-regular",
       "name": "deliver-doc"
     },
     {
       "component": "IconDislikeFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-dislike-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-dislike-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-dislike-fill-medium",
       "name": "thumb-down"
     },
     {
       "component": "IconDislikeFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-dislike-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-dislike-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-dislike-fill-regular",
       "name": "thumb-down"
     },
     {
       "component": "IconDislikeOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-dislike-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-dislike-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-dislike-outline-medium",
       "name": "thumb-down"
     },
     {
       "component": "IconDislikeOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-dislike-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-dislike-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-dislike-outline-regular",
       "name": "thumb-down"
     },
     {
       "component": "IconDownloadOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-download-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-download-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-download-outline-medium",
       "name": "download"
     },
     {
       "component": "IconDownloadOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-download-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-download-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-download-outline-regular",
       "name": "download"
     },
     {
+      "component": "IconDragDotsFillMedium",
+      "svg": "<svg width=\"8\" height=\"14\" data-icon=\"dsw-icon-drag-dots-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-drag-dots-fill-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-drag-dots-fill-medium",
+      "name": "drag-dots"
+    },
+    {
+      "component": "IconDragDotsFillRegular",
+      "svg": "<svg width=\"8\" height=\"14\" data-icon=\"dsw-icon-drag-dots-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-drag-dots-fill-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-drag-dots-fill-regular",
+      "name": "drag-dots"
+    },
+    {
       "component": "IconDragHandleOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-drag-handle-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-drag-handle-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-drag-handle-outline-medium",
       "name": "drag-handle"
     },
     {
       "component": "IconDragHandleOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-drag-handle-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-drag-handle-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-drag-handle-outline-regular",
       "name": "drag-handle"
     },
     {
       "component": "IconEditOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-edit-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-edit-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-edit-outline-medium",
       "name": "edit"
     },
     {
       "component": "IconEditOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-edit-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-edit-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-edit-outline-regular",
       "name": "edit"
     },
     {
       "component": "IconEllipsisOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-ellipsis-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-ellipsis-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-ellipsis-outline-medium",
       "name": "ellipsis"
     },
     {
       "component": "IconEllipsisOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-ellipsis-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-ellipsis-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-ellipsis-outline-regular",
       "name": "ellipsis"
     },
     {
       "component": "IconEnhanceOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-enhance-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-enhance-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-enhance-outline-medium",
       "name": "enhance"
     },
     {
       "component": "IconEnhanceOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-enhance-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-enhance-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-enhance-outline-regular",
       "name": "enhance"
     },
     {
       "component": "IconEyeOffOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-eye-off-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-eye-off-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-eye-off-outline-medium",
       "name": "eye-off"
     },
     {
       "component": "IconEyeOffOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-eye-off-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-eye-off-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-eye-off-outline-regular",
       "name": "eye-off"
     },
     {
       "component": "IconEyeOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-eye-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-eye-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-eye-outline-medium",
       "name": "eye"
     },
     {
       "component": "IconEyeOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-eye-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-eye-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-eye-outline-regular",
       "name": "eye"
     },
     {
       "component": "IconFilesDiffOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-files-diff-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-files-diff-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-files-diff-outline-medium",
       "name": "files-diff"
     },
     {
       "component": "IconFilesDiffOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-files-diff-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-files-diff-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-files-diff-outline-regular",
       "name": "files-diff"
     },
     {
       "component": "IconFlatListOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-flat-list-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-flat-list-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-flat-list-outline-medium",
       "name": "flat-list"
     },
     {
       "component": "IconFlatListOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-flat-list-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-flat-list-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-flat-list-outline-regular",
       "name": "flat-list"
     },
     {
       "component": "IconFolderCloseMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-folder-close-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-folder-close-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-folder-close-medium",
       "name": "folder-closed"
     },
     {
       "component": "IconFolderCloseRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-folder-close-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-folder-close-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-folder-close-regular",
       "name": "folder-closed"
     },
     {
       "component": "IconFolderOpenMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-folder-open-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-folder-open-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-folder-open-medium",
       "name": "folder-open"
     },
     {
       "component": "IconFolderOpenOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-folder-open-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-folder-open-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-folder-open-outline-medium",
       "name": "folder-open"
     },
     {
       "component": "IconFolderOpenOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-folder-open-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-folder-open-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-folder-open-outline-regular",
       "name": "folder-open"
     },
     {
       "component": "IconFolderOpenRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-folder-open-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-folder-open-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-folder-open-regular",
       "name": "folder-open"
     },
     {
       "component": "IconFollowsystemOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-followsystem-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-followsystem-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-followsystem-outline-medium",
       "name": "monitor"
     },
     {
       "component": "IconFollowsystemOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-followsystem-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-followsystem-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-followsystem-outline-regular",
       "name": "monitor"
     },
     {
       "component": "IconFullscreenOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-fullscreen-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-fullscreen-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-fullscreen-outline-medium",
       "name": "fullscreen"
     },
     {
       "component": "IconFullscreenOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-fullscreen-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-fullscreen-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-fullscreen-outline-regular",
       "name": "fullscreen"
     },
     {
       "component": "IconGaugeOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-gauge-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-gauge-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-gauge-outline-medium",
       "name": "gauge"
     },
     {
       "component": "IconGaugeOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-gauge-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-gauge-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-gauge-outline-regular",
       "name": "gauge"
     },
     {
       "component": "IconGlobeOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-globe-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-globe-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-globe-outline-medium",
       "name": "globe"
     },
     {
       "component": "IconGlobeOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-globe-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-globe-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-globe-outline-regular",
       "name": "globe"
     },
     {
       "component": "IconGoalOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-goal-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-goal-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-goal-outline-medium",
       "name": "goal"
     },
     {
       "component": "IconGoalOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-goal-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-goal-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-goal-outline-regular",
       "name": "goal"
     },
     {
+      "component": "IconHubOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-hub-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-hub-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-hub-outline-medium",
+      "name": "hub"
+    },
+    {
+      "component": "IconHubOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-hub-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-hub-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-hub-outline-regular",
+      "name": "hub"
+    },
+    {
       "component": "IconInfoOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-info-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-info-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-info-outline-medium",
       "name": "info"
     },
     {
       "component": "IconInfoOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-info-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-info-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-info-outline-regular",
       "name": "info"
     },
     {
       "component": "IconInspectOutlineMedium",
       "svg": "<svg width=\"12\" height=\"12\" data-icon=\"dsw-icon-inspect-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-inspect-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-inspect-outline-medium",
       "name": "inspect"
     },
     {
       "component": "IconInspectOutlineRegular",
       "svg": "<svg width=\"12\" height=\"12\" data-icon=\"dsw-icon-inspect-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-inspect-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-inspect-outline-regular",
       "name": "inspect"
     },
     {
+      "component": "IconKeyboardOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-keyboard-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-keyboard-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-keyboard-outline-medium",
+      "name": "keyboard"
+    },
+    {
+      "component": "IconKeyboardOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-keyboard-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-keyboard-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-keyboard-outline-regular",
+      "name": "keyboard"
+    },
+    {
       "component": "IconLayersOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-layers-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-layers-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-layers-outline-medium",
       "name": "layers"
     },
     {
       "component": "IconLayersOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-layers-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-layers-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-layers-outline-regular",
       "name": "layers"
     },
     {
       "component": "IconLightOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-light-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-light-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-light-outline-medium",
       "name": "sun"
     },
     {
       "component": "IconLightOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-light-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-light-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-light-outline-regular",
       "name": "sun"
     },
     {
       "component": "IconLikeFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-like-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-like-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-like-fill-medium",
       "name": "thumb-up"
     },
     {
       "component": "IconLikeFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-like-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-like-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-like-fill-regular",
       "name": "thumb-up"
     },
     {
       "component": "IconLikeOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-like-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-like-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-like-outline-medium",
       "name": "thumb-up"
     },
     {
       "component": "IconLikeOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-like-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-like-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-like-outline-regular",
       "name": "thumb-up"
     },
     {
       "component": "IconLinkOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-link-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-link-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-link-outline-medium",
       "name": "link"
     },
     {
       "component": "IconLinkOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-link-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-link-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-link-outline-regular",
       "name": "link"
     },
     {
       "component": "IconListPenOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-list-pen-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-list-pen-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-list-pen-outline-medium",
       "name": "list-pen"
     },
     {
       "component": "IconListPenOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-list-pen-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-list-pen-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-list-pen-outline-regular",
       "name": "list-pen"
     },
     {
       "component": "IconLoadingOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-loading-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-loading-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-loading-outline-medium",
       "name": "loading"
     },
     {
       "component": "IconLoadingOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-loading-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-loading-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-loading-outline-regular",
       "name": "loading"
     },
     {
       "component": "IconMailReadOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-mail-read-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-mail-read-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-mail-read-outline-medium",
       "name": "mail-read"
     },
     {
       "component": "IconMailReadOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-mail-read-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-mail-read-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-mail-read-outline-regular",
       "name": "mail-read"
     },
     {
       "component": "IconMailUnreadOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-mail-unread-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-mail-unread-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-mail-unread-outline-medium",
       "name": "mail-unread"
     },
     {
       "component": "IconMailUnreadOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-mail-unread-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-mail-unread-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-mail-unread-outline-regular",
       "name": "mail-unread"
     },
     {
       "component": "IconMicrophoneOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-microphone-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-microphone-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-microphone-outline-medium",
       "name": "microphone"
     },
     {
       "component": "IconMicrophoneOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-microphone-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-microphone-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-microphone-outline-regular",
       "name": "microphone"
     },
     {
       "component": "IconNewChatOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-new-chat-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-new-chat-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-new-chat-outline-medium",
       "name": "new-session"
     },
     {
       "component": "IconNewChatOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-new-chat-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-new-chat-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-new-chat-outline-regular",
       "name": "new-session"
     },
     {
       "component": "IconNowrapFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-nowrap-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-nowrap-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-nowrap-fill-medium",
       "name": "nowrap"
     },
     {
       "component": "IconNowrapFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-nowrap-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-nowrap-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-nowrap-fill-regular",
       "name": "nowrap"
     },
     {
       "component": "IconPanelLeftOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-panel-left-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-panel-left-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-panel-left-outline-medium",
       "name": "panel-collapse"
     },
     {
       "component": "IconPanelLeftOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-panel-left-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-panel-left-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-panel-left-outline-regular",
       "name": "panel-collapse"
     },
     {
       "component": "IconPaperclipOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-paperclip-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-paperclip-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-paperclip-outline-medium",
       "name": "paperclip"
     },
     {
       "component": "IconPaperclipOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-paperclip-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-paperclip-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-paperclip-outline-regular",
       "name": "paperclip"
     },
     {
       "component": "IconPaperPlaneOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-paper-plane-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-paper-plane-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-paper-plane-outline-medium",
       "name": "paper-plane"
     },
     {
       "component": "IconPaperPlaneOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-paper-plane-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-paper-plane-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-paper-plane-outline-regular",
       "name": "paper-plane"
     },
     {
       "component": "IconPauseOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-pause-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-pause-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-pause-outline-medium",
       "name": "pause"
     },
     {
       "component": "IconPauseOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-pause-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-pause-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-pause-outline-regular",
       "name": "pause"
     },
     {
       "component": "IconPersonalizationOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-personalization-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-personalization-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-personalization-outline-medium",
       "name": "sliders"
     },
     {
       "component": "IconPersonalizationOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-personalization-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-personalization-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-personalization-outline-regular",
       "name": "sliders"
     },
     {
       "component": "IconPinFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-pin-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-pin-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-pin-fill-medium",
       "name": "pin-filled"
     },
     {
       "component": "IconPinFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-pin-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-pin-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-pin-fill-regular",
       "name": "pin-filled"
     },
     {
       "component": "IconPinOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-pin-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-pin-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-pin-outline-medium",
       "name": "pin"
     },
     {
       "component": "IconPinOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-pin-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-pin-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-pin-outline-regular",
       "name": "pin"
     },
     {
       "component": "IconPlanOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-plan-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-plan-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-plan-outline-medium",
       "name": "list-pen"
     },
     {
       "component": "IconPlanOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-plan-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-plan-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-plan-outline-regular",
       "name": "list-pen"
     },
     {
       "component": "IconPlayOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-play-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-play-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-play-outline-medium",
       "name": "play"
     },
     {
       "component": "IconPlayOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-play-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-play-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-play-outline-regular",
       "name": "play"
     },
     {
       "component": "IconPluginPinwheelOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-plugin-pinwheel-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-plugin-pinwheel-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-plugin-pinwheel-outline-medium",
       "name": "plugin-pinwheel"
     },
     {
       "component": "IconPluginPinwheelOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-plugin-pinwheel-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-plugin-pinwheel-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-plugin-pinwheel-outline-regular",
       "name": "plugin-pinwheel"
     },
     {
       "component": "IconPlusOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-plus-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-plus-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-plus-outline-medium",
       "name": "plus"
     },
     {
       "component": "IconPlusOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-plus-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-plus-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-plus-outline-regular",
       "name": "plus"
     },
     {
       "component": "IconProjectAddOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-project-add-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-project-add-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-project-add-outline-medium",
       "name": "add-workspace"
     },
     {
       "component": "IconProjectAddOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-project-add-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-project-add-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-project-add-outline-regular",
       "name": "add-workspace"
     },
     {
       "component": "IconQuestionOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-question-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-question-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-question-outline-medium",
       "name": "question"
     },
     {
       "component": "IconQuestionOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-question-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-question-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-question-outline-regular",
       "name": "question"
     },
     {
       "component": "IconQueueOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-queue-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-queue-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-queue-outline-medium",
       "name": "queue"
     },
     {
       "component": "IconQueueOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-queue-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-queue-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-queue-outline-regular",
       "name": "queue"
     },
     {
+      "component": "IconQuoteOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-quote-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-quote-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-quote-outline-medium",
+      "name": "quote"
+    },
+    {
+      "component": "IconQuoteOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-quote-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-quote-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-quote-outline-regular",
+      "name": "quote"
+    },
+    {
       "component": "IconRefreshOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-refresh-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-refresh-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-refresh-outline-medium",
       "name": "refresh"
     },
     {
       "component": "IconRefreshOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-refresh-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-refresh-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-refresh-outline-regular",
       "name": "refresh"
     },
     {
       "component": "IconRemoteConnectionOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-remote-connection-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-remote-connection-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-remote-connection-outline-medium",
       "name": "remote-connection"
     },
     {
       "component": "IconRemoteConnectionOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-remote-connection-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-remote-connection-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-remote-connection-outline-regular",
       "name": "remote-connection"
     },
     {
       "component": "IconRightUpOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-right-up-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-right-up-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-right-up-outline-medium",
       "name": "right-up"
     },
     {
       "component": "IconRightUpOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-right-up-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-right-up-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-right-up-outline-regular",
       "name": "right-up"
     },
     {
       "component": "IconSaveOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-save-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-save-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-save-outline-medium",
       "name": "save"
     },
     {
       "component": "IconSaveOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-save-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-save-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-save-outline-regular",
       "name": "save"
     },
     {
+      "component": "IconScreenshotOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-screenshot-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-screenshot-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-screenshot-outline-medium",
+      "name": "screenshot"
+    },
+    {
+      "component": "IconScreenshotOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-screenshot-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-screenshot-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-screenshot-outline-regular",
+      "name": "screenshot"
+    },
+    {
       "component": "IconSearchOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-search-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-search-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-search-outline-medium",
       "name": "search"
     },
     {
       "component": "IconSearchOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-search-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-search-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-search-outline-regular",
       "name": "search"
     },
     {
       "component": "IconSendOutlineMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-send-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-send-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-send-outline-medium",
       "name": "send"
     },
     {
       "component": "IconSendOutlineRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-send-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-send-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-send-outline-regular",
       "name": "send"
     },
     {
       "component": "IconSettingsOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-settings-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-settings-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-settings-outline-medium",
       "name": "gear"
     },
     {
       "component": "IconSettingsOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-settings-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-settings-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-settings-outline-regular",
       "name": "gear"
     },
     {
       "component": "IconShareOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-share-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-share-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-share-outline-medium",
       "name": "share"
     },
     {
       "component": "IconShareOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-share-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-share-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-share-outline-regular",
       "name": "share"
     },
     {
       "component": "IconShieldOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-shield-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-shield-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-shield-outline-medium",
       "name": "shield"
     },
     {
       "component": "IconShieldOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-shield-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-shield-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-shield-outline-regular",
       "name": "shield"
     },
     {
       "component": "IconSkillOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-skill-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-skill-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-skill-outline-medium",
       "name": "skill"
     },
     {
       "component": "IconSkillOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-skill-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-skill-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-skill-outline-regular",
       "name": "skill"
     },
     {
       "component": "IconSlidersTwoOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-sliders-two-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-sliders-two-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-sliders-two-outline-medium",
       "name": "sliders-two"
     },
     {
       "component": "IconSlidersTwoOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-sliders-two-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-sliders-two-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-sliders-two-outline-regular",
       "name": "sliders-two"
     },
     {
       "component": "IconSparkleMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-sparkle-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-sparkle-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-sparkle-medium",
       "name": "sparkle"
     },
     {
       "component": "IconSparkleRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-sparkle-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-sparkle-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-sparkle-regular",
       "name": "sparkle"
     },
     {
+      "component": "IconSpeakerOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-speaker-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-speaker-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-speaker-outline-medium",
+      "name": "speaker"
+    },
+    {
+      "component": "IconSpeakerOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-speaker-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-speaker-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-speaker-outline-regular",
+      "name": "speaker"
+    },
+    {
       "component": "IconStopFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-stop-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-stop-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-stop-fill-medium",
       "name": "stop"
     },
     {
       "component": "IconStopFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-stop-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-stop-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-stop-fill-regular",
       "name": "stop"
     },
     {
+      "component": "IconTerminalOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-terminal-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-terminal-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-terminal-outline-medium",
+      "name": "terminal"
+    },
+    {
+      "component": "IconTerminalOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-terminal-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-terminal-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-terminal-outline-regular",
+      "name": "terminal"
+    },
+    {
       "component": "IconThinkOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-think-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-think-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-think-outline-medium",
       "name": "think"
     },
     {
       "component": "IconThinkOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-think-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-think-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-think-outline-regular",
       "name": "think"
     },
     {
       "component": "IconTrashOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-trash-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-trash-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-trash-outline-medium",
       "name": "trash"
     },
     {
       "component": "IconTrashOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-trash-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-trash-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-trash-outline-regular",
       "name": "trash"
     },
     {
       "component": "IconTreeCornerMedium",
       "svg": "<svg width=\"8\" height=\"10\" data-icon=\"dsw-icon-tree-corner-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-tree-corner-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-tree-corner-medium",
       "name": "tree-corner"
     },
     {
       "component": "IconTreeCornerRegular",
       "svg": "<svg width=\"8\" height=\"10\" data-icon=\"dsw-icon-tree-corner-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-tree-corner-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-tree-corner-regular",
       "name": "tree-corner"
     },
     {
       "component": "IconTriangleRightFillMedium",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-triangle-right-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-triangle-right-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-triangle-right-fill-medium",
       "name": "caret-right"
     },
     {
       "component": "IconTriangleRightFillRegular",
       "svg": "<svg width=\"14\" height=\"14\" data-icon=\"dsw-icon-triangle-right-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-triangle-right-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-triangle-right-fill-regular",
       "name": "caret-right"
     },
     {
       "component": "IconUnarchiveOutlineMedium",
       "svg": "<svg width=\"20\" height=\"20\" data-icon=\"dsw-icon-unarchive-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-unarchive-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-unarchive-outline-medium",
       "name": "unarchive"
     },
     {
       "component": "IconUnarchiveOutlineRegular",
       "svg": "<svg width=\"20\" height=\"20\" data-icon=\"dsw-icon-unarchive-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-unarchive-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-unarchive-outline-regular",
       "name": "unarchive"
     },
     {
       "component": "IconUploadOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-upload-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-upload-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-upload-outline-medium",
       "name": "upload"
     },
     {
       "component": "IconUploadOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-upload-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-upload-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-upload-outline-regular",
       "name": "upload"
     },
     {
       "component": "IconUserOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-user-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-user-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-user-outline-medium",
       "name": "user"
     },
     {
       "component": "IconUserOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-user-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-user-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-user-outline-regular",
       "name": "user"
     },
     {
       "component": "IconUsersOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-users-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-users-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-users-outline-medium",
       "name": "users"
     },
     {
       "component": "IconUsersOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-users-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-users-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-users-outline-regular",
       "name": "users"
     },
     {
       "component": "IconWarningOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-warning-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-warning-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-warning-outline-medium",
       "name": "warning"
     },
     {
       "component": "IconWarningOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-warning-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-warning-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-warning-outline-regular",
       "name": "warning"
     },
     {
       "component": "IconWarningTriangleOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-warning-triangle-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-warning-triangle-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-warning-triangle-outline-medium",
       "name": "warning-triangle"
     },
     {
       "component": "IconWarningTriangleOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-warning-triangle-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-warning-triangle-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-warning-triangle-outline-regular",
       "name": "warning-triangle"
     },
     {
+      "component": "IconWifiOffOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wifi-off-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-wifi-off-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-wifi-off-outline-medium",
+      "name": "wifi-off"
+    },
+    {
+      "component": "IconWifiOffOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wifi-off-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-wifi-off-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-wifi-off-outline-regular",
+      "name": "wifi-off"
+    },
+    {
+      "component": "IconWifiOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wifi-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-wifi-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-wifi-outline-medium",
+      "name": "wifi"
+    },
+    {
+      "component": "IconWifiOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wifi-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-wifi-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-wifi-outline-regular",
+      "name": "wifi"
+    },
+    {
+      "component": "IconWindowOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-window-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-window-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-window-outline-medium",
+      "name": "window"
+    },
+    {
+      "component": "IconWindowOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-window-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-window-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-window-outline-regular",
+      "name": "window"
+    },
+    {
       "component": "IconWorkspaceTreeOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-workspace-tree-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-workspace-tree-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-workspace-tree-outline-medium",
       "name": "workspace-tree"
     },
     {
       "component": "IconWorkspaceTreeOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-workspace-tree-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-workspace-tree-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-workspace-tree-outline-regular",
       "name": "workspace-tree"
     },
     {
       "component": "IconWrapFillMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wrap-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-wrap-fill-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-wrap-fill-medium",
       "name": "wrap"
     },
     {
       "component": "IconWrapFillRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wrap-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-wrap-fill-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-wrap-fill-regular",
       "name": "wrap"
     },
     {
       "component": "IconWrapLinesOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wrap-lines-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-wrap-lines-outline-medium\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-wrap-lines-outline-medium",
       "name": "wrap-lines"
     },
     {
       "component": "IconWrapLinesOutlineRegular",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-wrap-lines-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-wrap-lines-outline-regular\"></use></svg>",
-      "site": "packages/client/ui-primitives/src/icons/index.tsx#productIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-wrap-lines-outline-regular",
       "name": "wrap-lines"
     },
@@ -1950,25 +2149,25 @@
     {
       "component": "JsonCollapse",
       "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M9.5 1.5V6.5H14.5M1.5 9.5H6.5V14.5\"></path></svg>",
-      "site": "packages/client/ui-primitives/src/JsonTree.tsx#JsonString:svg1",
+      "site": "packages/client/ui-primitives/src/client/JsonTree.tsx#JsonString:svg1",
       "name": "fullscreen-exit"
     },
     {
       "component": "LinkDocument",
       "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M3.51919 14.5069H12.4807C13.0679 14.5069 13.5438 14.031 13.5438 13.4438V5.97499C13.5438 5.68818 13.428 5.41352 13.2226 5.21341L9.71251 1.79459C9.51402 1.60124 9.24781 1.49304 8.97075 1.49304H3.51919C2.93204 1.49304 2.45605 1.96902 2.45605 2.55618V13.4438C2.45605 14.031 2.93203 14.5069 3.51919 14.5069Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8.90454 1.6095V4.87091C8.90454 5.45806 9.38051 5.93405 9.96768 5.93405H13.4953\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.31152 8.7561H7.83046\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.31152 11.3651H9.36598\" stroke=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-primitives/src/LinkIcon.tsx#PaperDocGlyph:svg1",
+      "site": "packages/client/ui-primitives/src/client/LinkIcon.tsx#PaperDocGlyph:svg1",
       "name": "document"
     },
     {
       "component": "LinkFile",
       "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M3.75275 14.271H12.2473C12.7749 14.271 13.2027 13.8433 13.2027 13.3156V5.91732C13.2027 5.65958 13.0985 5.41276 12.9139 5.23293L9.59477 2.00011C9.4164 1.82636 9.17717 1.72913 8.9282 1.72913H3.75275C3.22511 1.72913 2.79736 2.15686 2.79736 2.68451V13.3156C2.79736 13.8433 3.22511 14.271 3.75275 14.271Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8.84888 1.83838V4.94133C8.84888 5.46896 9.2766 5.89671 9.80426 5.89671H13.157\" stroke=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-primitives/src/LinkIcon.tsx#PaperGlyph:svg1",
+      "site": "packages/client/ui-primitives/src/client/LinkIcon.tsx#PaperGlyph:svg1",
       "name": "file"
     },
     {
       "component": "LinkImage",
       "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M12.4326 2.38086H3.56763C2.46306 2.38086 1.56763 3.27629 1.56763 4.38086V11.6192C1.56763 12.7237 2.46306 13.6192 3.56763 13.6192H12.4326C13.5372 13.6192 14.4326 12.7237 14.4326 11.6192V4.38086C14.4326 3.27629 13.5372 2.38086 12.4326 2.38086Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.536 7.03286C11.1948 7.03286 11.7288 6.49884 11.7288 5.8401C11.7288 5.18136 11.1948 4.64734 10.536 4.64734C9.87728 4.64734 9.34326 5.18136 9.34326 5.8401C9.34326 6.49884 9.87728 7.03286 10.536 7.03286Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.5979 9.28409L4.17738 7.37514C4.57462 7.08117 5.12701 7.12145 5.47741 7.46992L8.3322 10.309C8.6572 10.6323 9.1605 10.6931 9.5532 10.4566L10.8859 9.65399C11.2531 9.43289 11.7205 9.47039 12.0477 9.74729L14.2823 11.6379\" stroke=\"currentColor\"></path></svg>",
-      "site": "packages/client/ui-primitives/src/LinkIcon.tsx#PhotoGlyph:svg1",
+      "site": "packages/client/ui-primitives/src/client/LinkIcon.tsx#PhotoGlyph:svg1",
       "name": "image"
     },
     {
@@ -2026,7 +2225,7 @@
     {
       "component": "QuoteMark",
       "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><g transform=\"translate(6.8 2.4)\"><path d=\"M2.8125 0.583008L3.2002 1.16602C2.43912 1.6713 1.88491 2.41238 1.60547 3.25684H2.98926V6.70605H0V4.52148C1.96593e-05 2.70313 0.9109 1.00575 2.42578 0L2.8125 0.583008Z\" fill=\"currentColor\"></path><path d=\"M7.50781 0.583008L7.89551 1.16602C7.13443 1.6713 6.58022 2.41238 6.30078 3.25684H7.68457V6.70605H4.69531V4.52148C4.69533 2.70313 5.60621 1.00575 7.12109 0L7.50781 0.583008Z\" fill=\"currentColor\"></path></g></svg>",
-      "site": "packages/client/ui-primitives/src/QuotePreview.tsx#QuoteMarkIcon:svg1",
+      "site": "packages/client/ui-primitives/src/client/QuotePreview.tsx#QuoteMarkIcon:svg1",
       "name": "quote"
     },
     {
@@ -2080,16 +2279,6 @@
       "name": "check-circle"
     },
     {
-      "component": "StateDotOngoing",
-      "svg": "<svg class=\"spinner\" data-state=\"ongoing\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g class=\"spinnerMotion\"><circle class=\"spinnerTrack\" cx=\"12\" cy=\"12\" r=\"9.5\"></circle><circle class=\"spinnerArc\" cx=\"12\" cy=\"12\" r=\"9.5\"></circle></g></svg>",
-      "name": "loading"
-    },
-    {
-      "component": "StateDotOngoingLarge",
-      "svg": "<svg class=\"spinner\" data-state=\"ongoing\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g class=\"spinnerMotion\"><circle class=\"spinnerTrack\" cx=\"12\" cy=\"12\" r=\"9.5\"></circle><circle class=\"spinnerArc\" cx=\"12\" cy=\"12\" r=\"9.5\"></circle></g></svg>",
-      "name": "loading"
-    },
-    {
       "component": "SubagentSwitch",
       "svg": "<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5.99951 12.7L8.95546 14.9478C9.40011 15.2859 9.62244 15.455 9.87526 15.488C9.95774 15.4988 10.0413 15.4988 10.1238 15.488C10.3766 15.455 10.5989 15.2859 11.0436 14.9478L13.9995 12.7\" stroke=\"currentColor\" stroke-width=\"1.5\"></path><path d=\"M13.9995 7.7417L11.0436 5.49387C10.5989 5.15574 10.3766 4.98668 10.1238 4.95362C10.0413 4.94283 9.95775 4.94283 9.87527 4.95362C9.62245 4.98668 9.40012 5.15574 8.95547 5.49387L5.99952 7.7417\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg>",
       "site": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx#SubagentSwitcherIcon:svg1",
@@ -2100,6 +2289,12 @@
       "svg": "<svg viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"22\" height=\"19\" rx=\"3\" fill=\"#17191d\"></rect><path d=\"m8 10 4 4-4 4M15 18h5\" stroke=\"#fff\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
       "site": "packages/client/ui-sidebar-terminal/src/client/terminal.tsx#TerminalBody:svg1",
       "name": "terminal"
+    },
+    {
+      "component": "TimelineIcon",
+      "svg": "<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 4.75v2M3.5 9.25v2\"></path><circle cx=\"3.5\" cy=\"3.5\" r=\"1.25\"></circle><circle cx=\"3.5\" cy=\"8\" r=\"1.25\"></circle><circle cx=\"3.5\" cy=\"12.5\" r=\"1.25\"></circle><path d=\"M7 3.5h6M7 8h4M7 12.5h6\"></path></svg>",
+      "site": "packages/experimental/timeline/src/client/TimelineIcon.tsx#TimelineIcon:svg1",
+      "name": "timeline"
     },
     {
       "component": "TrajectoryCallWrench",
@@ -2140,7 +2335,7 @@
     {
       "component": "ZoomOut",
       "svg": "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg>",
-      "site": "packages/client/ui-primitives/src/ZoomControls.tsx#ZoomControls:svg1",
+      "site": "packages/client/ui-primitives/src/client/ZoomControls.tsx#ZoomControls:svg1",
       "name": "minus"
     }
   ],
@@ -2153,20 +2348,32 @@
         "packages/client/ui-attachment/src/FileCard.module.css#spinner"
       ],
       "sources": {
-        "packages/client/ui-attachment/src/FileCard.tsx": "a8359cae61e22b7a752c3349c4945f32c7fbcf0b",
+        "packages/client/ui-attachment/src/FileCard.tsx": "2981f4b97b5eae85e8256f520cf296dbe8ac6f7f",
         "packages/client/ui-attachment/src/FileCard.module.css": "01b434da976b97992357df45b13844fbed9a09af"
       }
     },
     {
       "component": "PlatformAuthorization",
       "name": "loading",
-      "html": "<div class=\"platform_overlay\" role=\"dialog\" aria-modal=\"true\" data-shortcut-modal=\"platform\"><header></header><div class=\"platform_viewport\"><div class=\"platform_status\" role=\"status\" aria-label=\"Loading\"><span class=\"platform_spinner\" aria-hidden=\"true\"></span></div></div></div>",
+      "html": "<div data-document-portal=\"\" style=\"display: contents;\"><div class=\"platform_overlay\" role=\"dialog\" aria-modal=\"true\" data-shortcut-modal=\"platform\"><header></header><div class=\"platform_viewport\"><div class=\"platform_status\" role=\"status\" aria-label=\"Loading\"><span class=\"platform_spinner\" aria-hidden=\"true\"></span></div></div></div></div>",
       "css": [
         "packages/client/ui-settings-account/src/client/PlatformOverlay.module.css#spinner"
       ],
       "sources": {
-        "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "0da3fa466a9953785e9fc984e8e50bc1db67d696",
+        "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "0358202719d6cb9c4cb740e384690f95ab4fffdb",
         "packages/client/ui-settings-account/src/client/PlatformOverlay.module.css": "3d07ca18211e9b8b8b3d48fa3df0ee122741ed1d"
+      }
+    },
+    {
+      "component": "StateDotOngoing",
+      "name": "loading",
+      "html": "<span class=\"state_spinner\" data-state=\"ongoing\" style=\"width: 14px; height: 14px; --dsh-state-dot-stroke: 1.1666666666666667px; --dsh-state-dot-inset: 0.875px;\" aria-hidden=\"true\"><span class=\"state_spinnerTrack\"></span><span class=\"state_spinnerRotor\"><span class=\"state_spinnerClip\" data-side=\"left\"><span class=\"state_spinnerArc\"></span></span><span class=\"state_spinnerClip\" data-side=\"right\"><span class=\"state_spinnerArc\"></span></span></span></span>",
+      "css": [
+        "packages/client/ui-primitives/src/client/StateDot.module.css#spinner"
+      ],
+      "sources": {
+        "packages/client/ui-primitives/src/client/StateDot.tsx": "b7fdbebc3942463ea0e0661af893fd0051681c3c",
+        "packages/client/ui-primitives/src/client/StateDot.module.css": "bcba459155c029856ea948c9faa04c5c9f7c02f7"
       }
     }
   ]

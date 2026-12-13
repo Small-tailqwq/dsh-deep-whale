@@ -4,6 +4,7 @@ import {
   SkinAttributeProjector,
   type SkinCustomizationState,
 } from '../../../skin-manager/src/protocol.ts'
+import type { ShippedCustomization } from '../../../shared/shipped-customization.ts'
 
 export const COMPOSER_SCROLL_HIDE_ATTRIBUTE = 'data-dsh-whale-orca-composer-scroll-hide'
 export const COMPOSER_BOTTOM_ONLY_ATTRIBUTE = 'data-dsh-whale-orca-composer-bottom-only'
@@ -63,10 +64,6 @@ export function installOrcaCustomization(root: HTMLElement = document.documentEl
     protocol: SKIN_CUSTOMIZATION_PROTOCOL,
     skinId: 'orca-link',
     title: 'ORCA LINK',
-    // Groups decide what the manager shows together and in which order; the
-    // array below follows the same order so a manager that predates groups
-    // still lists related options side by side. New options go at the end of
-    // their group (see docs/skin-settings-guidelines.md).
     groups: [
       { key: 'scene', label: '场景', labelEn: 'Scene' },
       { key: 'interface', label: '界面', labelEn: 'Interface' },
@@ -182,5 +179,5 @@ export function installOrcaCustomization(root: HTMLElement = document.documentEl
       },
     ],
     apply,
-  })
+  } satisfies ShippedCustomization)
 }

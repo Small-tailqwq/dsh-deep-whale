@@ -25,6 +25,15 @@ function gitAvailable(): boolean {
 }
 
 const hasGit = gitAvailable()
+
+it.each(['maid-atelier', 'orca-link'])('recognizes the shipped %s build and its complete fingerprint', (skin) => {
+  const dir = join(__dirname, '../..', skin)
+  const actual = computeSkinFingerprint(dir)
+  expect(actual).toMatch(/^[a-f0-9]{64}$/)
+  expect(readSkinBuildMeta(dir)).toMatchObject({
+    path: skin, repository: 'Small-tailqwq/dsh-deep-whale', fingerprint: actual,
+  })
+})
 const LONG_HASH = 'a'.repeat(40)
 const REMOTE_FINGERPRINT = 'b'.repeat(64)
 

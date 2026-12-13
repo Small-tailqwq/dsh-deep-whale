@@ -1,6 +1,7 @@
-// rc.1 mounts the panel in the settings slot; rc.2 portals it to <body>.
+// rc.1 mounts the panel in the settings slot; later hosts portal it into a
+// display: contents `[data-document-portal]` layer under <body>.
 const NAV_SELECTOR = "[data-slot='sidebar.settings'] > [role='presentation'] > [role='dialog'] > nav, "
-  + "body > [role='presentation'] > [role='dialog'][data-shortcut-modal='settings'] > nav"
+  + "body > [data-document-portal] > [role='presentation'] > [role='dialog'][data-shortcut-modal='settings'] > nav"
 const MORE_ATTRIBUTE = 'data-maid-settings-more'
 interface SettingsNavigation {
   synchronize: () => void

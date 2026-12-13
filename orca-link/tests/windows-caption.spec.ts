@@ -32,7 +32,7 @@ describe('ORCA LINK Windows caption controls', () => {
     expect(rule).toContain('color: var(--dsw-alias-label-secondary)')
   })
 
-  it('releases the 0.2.2-rc.3 New Session row so the caption button keeps its tier', () => {
+  it('releases the New Session row so the caption button keeps its tier', () => {
     expect(block(`${ROOT} > \\[class\\*='newSessionRow'\\]`)).toContain('z-index: auto')
   })
 

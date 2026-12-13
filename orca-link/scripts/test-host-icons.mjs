@@ -1,45 +1,50 @@
-import { mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { probeFixtures } from '../../scripts/style-audit/fixture-probe.mjs'
+import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { renderHostIcons } from './render-host-icons.mjs'
+import { loaderSources, renderHostIcons } from './render-host-icons.mjs'
 
-const { values } = parseArgs({ options: {
-  source: { type: 'string' }, ref: { type: 'string' }, write: { type: 'boolean', default: false },
-} })
-if (!values.source) throw new Error('Usage: npm run test:host-icons -- --source <official-dsh-checkout> [--ref <tag-or-sha>] [--write]')
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const fixturePath = join(root, 'tests/fixtures/dsh-icons.json')
-const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'))
-const ref = values.ref ?? fixture.hostCommit
-const rendered = renderHostIcons(resolve(values.source), ref)
+const root = resolve(import.meta.dirname, '..')
+
 // Expected meanings are reviewed fixture data, never inferred from the matcher.
-const names = new Map(fixture.icons.map(icon => [icon.component, icon.name]))
-const target = {
-  ...rendered,
-  loaders: fixture.loaders,
-  icons: rendered.icons.map(icon => ({ ...icon, name: names.get(icon.component) ?? null })),
+export function iconCandidate(fixture, rendered) {
+  const names = new Map(fixture.icons.map(icon => [icon.component, icon.name]))
+  const components = new Set(rendered.icons.map(icon => icon.component))
+  const issues = rendered.errors.map(item => item.source + ': ' + item.error)
+  if (!components.size || components.size !== rendered.icons.length || names.size !== fixture.icons.length) issues.push('Empty or duplicate icon components')
+  for (const component of components) if (!names.get(component)) issues.push('Review name: ' + component)
+  for (const component of names.keys()) if (!components.has(component)) issues.push('Review removal: ' + component)
+  // HTML loaders are hand-reviewed projections. A new blob cannot be certified
+  // by copying the old HTML or by replacing the hash with the current one.
+  if (fixture.loaders.length !== Object.keys(loaderSources).length) issues.push('Review loader inventory')
+  for (const [name, paths] of Object.entries(loaderSources)) {
+    const loader = fixture.loaders.find(item => item.component === name)
+    if (!loader?.html || Object.keys(loader.sources).length !== paths.length) issues.push('Review loader: ' + name)
+    for (const path of paths) {
+      if (!loader?.sources[path] || rendered.sources[path] !== loader.sources[path]) issues.push('Review ' + name + ': ' + path)
+    }
+  }
+  return {
+    issues,
+    target: { ...rendered, loaders: fixture.loaders,
+      icons: rendered.icons.map(icon => ({ ...icon, name: names.get(icon.component) ?? null })) },
+  }
 }
-const added = target.icons.filter(icon => !names.has(icon.component)).map(icon => icon.component)
-const present = new Set(target.icons.map(icon => icon.component))
-const removed = fixture.icons.filter(icon => !present.has(icon.component)).map(icon => icon.component)
-console.log(`DSH ${ref} @ ${target.hostCommit}: ${target.icons.length} SVG variants`)
-for (const error of rendered.errors) console.error(`${error.source}: ${error.error}`)
-if (added.length) console.log(`Added (review name): ${added.join(', ')}`)
-if (removed.length) console.log(`Removed (review callers): ${removed.join(', ')}`)
-const directory = mkdtempSync(join(tmpdir(), 'orca-host-icons-'))
-const path = join(directory, 'icons.json')
-writeFileSync(path, `${JSON.stringify(target, null, 2)}\n`)
-try {
-  if (values.write) writeFileSync(fixturePath, readFileSync(path))
-  const result = spawnSync(process.execPath, [join(root, 'node_modules/vitest/vitest.mjs'), 'run', 'tests/icons.spec.ts'], {
-    cwd: root, stdio: 'inherit', env: { ...process.env, DSH_ICON_FIXTURE: path },
-  })
-  if (result.error) throw result.error
-  process.exitCode = (result.status ?? 1) || (added.length || removed.length || rendered.errors.length ? 1 : 0)
-} finally {
-  unlinkSync(path)
-  rmdirSync(directory)
+
+if (import.meta.main) {
+  const { values } = parseArgs({ options: {
+    source: { type: 'string' }, ref: { type: 'string' }, write: { type: 'boolean' },
+  } })
+  if (!values.source) throw new Error('Usage: npm run test:host-icons -- --source <trusted-official-dsh-checkout> [--ref <tag-or-sha>] [--write]')
+  if (values.write) {
+    const { run } = await import('../../scripts/host-fixtures.mjs')
+    process.exitCode = run(values)
+  } else {
+    const fixture = JSON.parse(readFileSync(join(root, 'tests/fixtures/dsh-icons.json'), 'utf8'))
+    const rendered = renderHostIcons(resolve(values.source), values.ref ?? fixture.hostCommit)
+    const { issues, target } = iconCandidate(fixture, rendered)
+    console.log('DSH ' + target.hostVersion + ' @ ' + target.hostCommit + ': ' + target.icons.length + ' SVG variants')
+    for (const issue of issues) console.error(issue)
+    process.exitCode = probeFixtures({ icons: target }).icons && !issues.length ? 0 : 1
+  }
 }

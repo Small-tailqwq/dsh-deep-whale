@@ -32,5 +32,5 @@ export function auditExitCode(summary) {
   if (summary.testRunsFailed || summary.regressions || summary.runtimeErrors) return 1
   return Object.keys(summary.statuses).some(status => status !== 'runtime-hit') || !summary.rows
     || summary.sourceIssues || summary.staleBindings || summary.propertyReview || summary.styleChanges
-    || summary.missingScenes || summary.inventoryChanges || !summary.runtimeScenes ? 2 : 0
+    || summary.missingScenes || summary.inventoryChanges || summary.surfaceReview || !summary.runtimeScenes ? 2 : 0
 }

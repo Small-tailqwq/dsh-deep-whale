@@ -8,7 +8,7 @@ const css = readFileSync(
 
 // DSH 0.1.7-rc.1 mounts the settings panel inside its slot; rc.2 portals it to
 // <body>. Every settings selector accepts both mounts through these forms.
-const SETTINGS_OVERLAY = ":is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay])"
+const SETTINGS_OVERLAY = ":is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay])"
 const SETTINGS_DIALOG = ":is([data-slot='sidebar.settings'] [role='dialog'], [role='dialog'][data-shortcut-modal='settings'])"
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 

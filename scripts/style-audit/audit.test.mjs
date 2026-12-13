@@ -6,8 +6,9 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { selectorRows, cssInventory, literal, sourceEvidence, repository, ts } from './inventory.mjs'
-import { matchFixtureDocuments, chromium, inspectPage } from './browser.mjs'
+import { matchFixtureDocuments, launchFixtureBrowser, inspectPage } from './browser.mjs'
 import { compareReports, auditExitCode } from './comparison.mjs'
+import { surfaceInventory, rowSurface, surfaceDelta, surfaceReviewCount } from './surface.mjs'
 import { recordFixtures, readCurrentRecords, isQueryAtSite } from './fixture-recorder.mjs'
 
 const site = { skin: 'test', file: 'test.css', line: 1 }
@@ -36,12 +37,15 @@ test('nested alternatives retain the ancestor branch and negative predicates', a
 })
 
 test('source-pinned width variants expose a relationship regression', async () => {
+  // alpha.3 moved the handles into the widthControls factory root: the attribute
+  // names all survive, yet the direct-child rule that matched alpha.2 finds nothing.
   const fixture = JSON.parse(readFileSync(join(repository, 'orca-link/tests/fixtures/conversation-width.json'), 'utf8'))
-  const rows = [":has(>[data-conversation-scroll])>[data-width-handle]", '[data-conversation-content]>[data-width-handle]'].map(selector => selectorRows(selector, site, [], '{}')[0])
+  const rows = ['[data-conversation-content]>[data-width-handle]',
+    "[data-conversation-content]>[data-slot-factory-children='conversation.content:widthControls']>[data-width-handle]"].map(selector => selectorRows(selector, site, [], '{}')[0])
   const snapshots = fixture.variants.map(variant => ({ id: variant.hostCommit, html: variant.html, test: variant.label }))
   const result = await matchFixtureDocuments(rows, snapshots, {})
-  assert.deepEqual(result.result[rows[0].query].witnesses.map(hit => hit.count), [2])
-  assert.deepEqual(result.result[rows[1].query].witnesses.map(hit => hit.count), [2, 2])
+  assert.deepEqual(result.result[rows[0].query].witnesses.map(hit => hit.count), [])
+  assert.deepEqual(result.result[rows[1].query].witnesses.map(hit => hit.count), [2])
 })
 
 test('query constants respect parameters, mutable bindings and nested blocks', () => {
@@ -99,7 +103,7 @@ test('inventory identities are unique and module styles match committed bundles'
 })
 
 test('browser evidence respects conditions and records pseudo-element geometry', async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true })
+  const browser = await launchFixtureBrowser()
   try {
     const page = await browser.newPage()
     await page.setContent('<style>button::after{content:"";display:block;width:12px;height:3px}</style><button>x</button>')
@@ -136,7 +140,7 @@ test('exit codes preserve incomplete coverage and test failures', () => {
   const complete = { rows: 1, statuses: { 'runtime-hit': 1 }, runtimeScenes: 1 }
   assert.equal(auditExitCode(complete), 0)
   assert.equal(auditExitCode({ ...complete, testRunsFailed: 1 }), 1)
-  for (const gap of [{ runtimeScenes: 0 }, { staleBindings: 1 }, { missingScenes: 1 }, { propertyReview: 1 }, { rows: 0 }, { statuses: { 'fixture-only': 1 } }]) assert.equal(auditExitCode({ ...complete, ...gap }), 2)
+  for (const gap of [{ runtimeScenes: 0 }, { staleBindings: 1 }, { missingScenes: 1 }, { propertyReview: 1 }, { surfaceReview: 1 }, { rows: 0 }, { statuses: { 'fixture-only': 1 } }]) assert.equal(auditExitCode({ ...complete, ...gap }), 2)
 })
 
 test('fixture recorder counts empty forms as elements and restores prototypes', () => {
@@ -173,4 +177,63 @@ test('fixture recorder counts empty forms as elements and restores prototypes', 
     assert.ok(output.startsWith(join(tmpdir(), 'dsh-style-recorder-')))
     rmSync(output, { recursive: true })
   }
+})
+
+const hostAt = (commit, sources) => ({ commit, version: commit, sources: new Map(Object.entries(sources).map(([path, text]) => [path, { blob: path, text }])) })
+const surfaceOf = (...selectors) => rowSurface(selectors.flatMap(selector => selectorRows(selector, site, [], '{}')))
+const DISCLOSURE = 'export function DisclosureRow() { return <div data-open><div data-disclosure-header><div data-disclosure-row /></div></div> }'
+
+test('a new caller of a scoped primitive is flagged until a skin rule reaches it', () => {
+  const tool = 'export function ToolRow() { return <div data-variant={variant}><DisclosureRow /></div> }'
+  const program = 'export function ProgramCallRow() { return <div data-program-call={name}><DisclosureRow /></div> }'
+  const base = surfaceInventory(hostAt('base', { 'p/DisclosureRow.tsx': DISCLOSURE, 'p/ToolRow.tsx': tool }))
+  const target = surfaceInventory(hostAt('target', { 'p/DisclosureRow.tsx': DISCLOSURE, 'p/ToolRow.tsx': tool, 'p/ProgramCallRow.tsx': program }))
+  const strip = 'body [data-variant] > * > [data-disclosure-header] > [data-disclosure-row]'
+  const flagged = surfaceDelta(base, target, { skin: surfaceOf(strip) })
+  assert.deepEqual(flagged.consumers.map(item => [item.consumer, item.primitive, item.missingScopes, item.peers]),
+    [['p/ProgramCallRow.tsx', 'DisclosureRow', ['data-variant'], ['p/ToolRow.tsx']]])
+  assert.ok(flagged.reshaped.some(item => item.change === 'added' && item.signature === 'div[data-program-call=*]') === false, 'unreferenced wrappers are not reshaped skin targets')
+  assert.deepEqual(flagged.addedAttributes.map(item => [item.name, item.coveredBy, item.adjacent]), [['data-program-call', [], true]])
+  assert.equal(surfaceReviewCount(flagged), 1)
+  // A rule of its own through the caller's wrapper settles it.
+  const covered = surfaceDelta(base, target, { skin: surfaceOf(strip, '[data-program-call] > * > [data-disclosure-header] > [data-disclosure-row]') })
+  assert.deepEqual(covered.consumers, [])
+  // Unscoped rules make no per-caller promise to break.
+  assert.deepEqual(surfaceDelta(base, target, { skin: surfaceOf('body [data-disclosure-row]') }).consumers, [])
+})
+
+test('reshaped skin targets survive moves; unrelated attribute edits are listed but not counted', () => {
+  const base = surfaceInventory(hostAt('base', {
+    'p/src/StateDot.tsx': 'export const StateDot = () => <svg data-state="ongoing" />',
+    'p/ToolRow.tsx': 'export function ToolRow() { return <div data-variant={variant} data-state={state} /> }',
+  }))
+  const target = surfaceInventory(hostAt('target', {
+    'p/src/client/StateDot.tsx': 'export const StateDot = () => <span data-state="ongoing"><span data-side="left" /></span>',
+    'p/ToolRow.tsx': 'export function ToolRow() { return <div data-inspect-scope data-variant={variant} data-state={state} /> }',
+  }))
+  const delta = surfaceDelta(base, target, { skin: surfaceOf("[data-state='ongoing'] svg", '[data-variant] [data-state]') })
+  const counted = delta.reshaped.filter(item => item.referenced).map(item => `${item.change} ${item.signature}`).sort()
+  assert.deepEqual(counted, ['added span[data-state=ongoing]', 'removed svg[data-state=ongoing]'])
+  const edit = delta.reshaped.find(item => item.change === 'changed')
+  assert.equal(edit.before, 'div[data-state=*][data-variant=*]')
+  assert.equal(edit.referenced, false)
+})
+
+test('retired skin dependencies are reported unless the target still builds them', () => {
+  const base = surfaceInventory(hostAt('base', {
+    'p/Input.tsx': 'export const Input = () => <div data-input-backdrop data-tone="calm" />',
+    'p/Slots.tsx': "export const S = () => renderSlot('conversation.old.tail')",
+  }))
+  const target = surfaceInventory(hostAt('target', {
+    'p/Input.tsx': 'export const Input = () => <div data-tone={tone} />',
+    'p/Slots.tsx': "export const S = () => renderSlot('conversation.new.tail')",
+    'p/Dynamic.tsx': "const name = 'calm'; el.setAttribute('data-tone', name)",
+  }))
+  const delta = surfaceDelta(base, target, { skin: surfaceOf('[data-input-backdrop]', "[data-tone='calm']", "[data-slot='conversation.old.tail']") })
+  assert.deepEqual(delta.retired.map(item => item.token), ['data-input-backdrop', 'data-slot=conversation.old.tail'])
+  assert.deepEqual(delta.addedValues.map(item => `${item.name}=${item.value}`), ['data-slot=conversation.new.tail'])
+  // The element that lost the attribute is one referenced edit as well.
+  assert.deepEqual(delta.reshaped.map(item => [item.change, item.before, item.signature, item.referenced]),
+    [['changed', 'div[data-input-backdrop][data-tone=calm]', 'div[data-tone=*]', true]])
+  assert.equal(surfaceReviewCount(delta), 4)
 })

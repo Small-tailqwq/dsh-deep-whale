@@ -35,15 +35,6 @@ Nhấp vào ảnh để xem kích thước đầy đủ.
 > [!NOTE]
 > Nếu bạn dùng dsh-web (đã cài `@linxin666/dsh-web-all`), hãy cài `maid-atelier` và `orca-link` từ trung tâm giao diện của chính dsh-web, đừng chạy các lệnh bên dưới. Hai bản được điều chỉnh riêng, cài lẫn vào cùng một profile sẽ làm giao diện hiển thị sai.
 
-Trước tiên hãy chọn nhánh phát hành theo phiên bản DSH của bạn:
-
-| DSH | Phiên bản giao diện | Cách cài |
-|---|---|---|
-| 0.2.2 | 0.1.x (npm `latest`) | Dùng nguyên tên package bên dưới |
-| Dòng 0.2.3 (từ alpha.2) | Bản xem trước 0.2.x (npm `next`) | Thêm `@next` vào sau mỗi tên package, ví dụ `@smalltailqwq/dsh-client-ui-skin-maid-atelier@next` |
-
-Nhánh `main` của nguồn GitHub đi theo nhánh `next`.
-
 ### Ứng dụng desktop chính thức
 
 1. Chọn một hoặc nhiều giao diện theo nhu cầu. Mở **Plugins** ở thanh bên, nhấn **Add plugin**, rồi nhập và cài từng package npm tương ứng dưới đây.
@@ -65,7 +56,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-Với cấu hình mặc định, pnpm 11.7.0 đi kèm DSH ưu tiên các phiên bản npm đã phát hành ít nhất 24 giờ. Để cài ngay một bản mới cụ thể, nhập `tên-package@^phiên-bản` vào cùng ô **Add plugin**, ví dụ `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.12` (không thêm tiền tố lệnh). Thao tác `add` chỉ định phiên bản này sẽ cài bản mới và ghi phiên bản chính xác vào `minimumReleaseAgeExclude` trong `pnpm-workspace.yaml`, đồng thời giữ dependency ở dạng khoảng phiên bản caret. Hành vi này áp dụng cho phiên bản đi kèm và cấu hình mặc định; phiên bản pnpm khác hoặc chính sách tùy chỉnh có thể khác. Nguồn GitHub không chịu kiểm tra tuổi package npm này.
+Với cấu hình mặc định, pnpm 11.7.0 đi kèm DSH ưu tiên các phiên bản npm đã phát hành ít nhất 24 giờ. Để cài ngay một bản mới cụ thể, nhập `tên-package@^phiên-bản` vào cùng ô **Add plugin**, ví dụ `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.11` (không thêm tiền tố lệnh). Thao tác `add` chỉ định phiên bản này sẽ cài bản mới và ghi phiên bản chính xác vào `minimumReleaseAgeExclude` trong `pnpm-workspace.yaml`, đồng thời giữ dependency ở dạng khoảng phiên bản caret. Hành vi này áp dụng cho phiên bản đi kèm và cấu hình mặc định; phiên bản pnpm khác hoặc chính sách tùy chỉnh có thể khác. Nguồn GitHub không chịu kiểm tra tuổi package npm này.
 
 Ứng dụng desktop tự quản lý profile `desktop`; bạn không cần thiết lập lệnh `dsh`. Các lệnh dùng `web` bên dưới không cài giao diện vào ứng dụng desktop.
 
@@ -113,11 +104,7 @@ Sau đó **khởi động lại DSH một lần**. Nếu đã cài trình quản
 
 - Nếu chỉ cài một giao diện, bạn có thể bỏ lệnh `add` của giao diện còn lại và trình quản lý; không có trình quản lý thì không dùng được bảng tùy chỉnh, chức năng cho phép phiên bản không tương thích qua giao diện đồ họa và quản lý tự động việc loại trừ giữa nhiều giao diện. Khi đã cài, hãy giữ trình quản lý được bật. Nếu cài nhiều giao diện, phải cài và giữ trình quản lý được bật để tránh chúng chạy cùng lúc.
 - Nếu cài cả hai giao diện, sau lần khởi động lại đầu tiên DSH vẫn trông như mặc định chính thức. Đó là bình thường: hai giao diện chạy cùng lúc sẽ xung đột, nên trình quản lý tắt cả hai để bạn tự chọn.
-- Không muốn gõ lệnh? Gửi câu sau cho bất kỳ trợ lý AI nào (hoặc chính DSH), nó sẽ cài theo [INSTALL.md](INSTALL.md):
-
-  ```
-  Đọc https://github.com/Small-tailqwq/dsh-deep-whale/INSTALL.md và cài các giao diện của kho này theo hướng dẫn
-  ```
+- Xem [hướng dẫn cài đặt](INSTALL.md) cho phiên bản máy tính và Web.
 
 ## Cập nhật
 
@@ -140,7 +127,7 @@ Lệnh này dùng được cho cả hai nguồn: nguồn npm sẽ lên bản ph�
 Với cấu hình mặc định, pnpm 11.7.0 đi kèm DSH ưu tiên các phiên bản npm đã phát hành ít nhất 24 giờ, nên `update` có thể vẫn giữ bản cũ. Để cài ngay một bản mới cụ thể, hãy dùng `add` với `@^<phiên bản>` sau tên package: pnpm sẽ cài bản đó và ghi phiên bản chính xác vào `minimumReleaseAgeExclude` trong `pnpm-workspace.yaml`, đồng thời giữ dependency ở dạng khoảng phiên bản caret. Phiên bản pnpm khác hoặc chính sách tùy chỉnh có thể khác. Số phiên bản có tại [Releases](https://github.com/Small-tailqwq/dsh-deep-whale/releases):
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.12'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.11'
 ```
 
 Đừng bỏ dấu `^`: thiếu nó, package sẽ bị cố định ở đúng phiên bản đó và các lần `update` sau sẽ không nâng cấp nữa.
@@ -149,7 +136,7 @@ dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.1.12
 
 **Giao diện biến mất sau khi nâng cấp DSH**
 
-Mỗi giao diện khai báo phạm vi phiên bản DSH hỗ trợ (nhánh `latest` hỗ trợ DSH 0.2.2; nhánh `next` hỗ trợ từ 0.2.3-alpha.2 đến bản chính thức 0.2.3). Khi DSH mới hơn giao diện, DSH sẽ tự tắt giao diện và trở về giao diện chính thức, tránh việc giao diện cũ che mất các điều khiển như ô nhập.
+Mỗi giao diện khai báo phạm vi phiên bản DSH hỗ trợ (hiện từ 0.3.0-rc.1 đến bản chính thức 0.3.0). Khi DSH mới hơn giao diện, DSH sẽ tự tắt giao diện và trở về giao diện chính thức, tránh việc giao diện cũ che mất các điều khiển như ô nhập.
 
 Hãy cập nhật giao diện trước. Nếu chưa có bản mới mà vẫn muốn dùng tạm bản cũ, mở «Cài đặt → Quản lý giao diện»: giao diện bị tắt sẽ được ghi chú là chưa khai báo hỗ trợ phiên bản DSH hiện tại. Nhấn «Chuyển» và xác nhận. Việc cho phép này chỉ áp dụng cho phiên bản giao diện và phiên bản DSH hiện tại, sẽ được kiểm tra lại khi một trong hai thay đổi; bạn có thể quay về «Mặc định chính thức» bất cứ lúc nào.
 
@@ -198,7 +185,7 @@ Khi phát triển cục bộ hoặc muốn thử một commit cụ thể, hãy c
 
 ```sh
 git clone --depth 1 https://github.com/Small-tailqwq/dsh-deep-whale
-node <đường dẫn tuyệt đối tới bản clone>/.agents/skills/dsh-skin-install/scripts/stage-mutual-exclusion.mjs --profile web --target maid-atelier
+node <đường dẫn tuyệt đối tới bản clone>/scripts/stage-mutual-exclusion.mjs --profile web --target maid-atelier
 dsh plugin --profile web add <đường dẫn tuyệt đối tới bản clone>/skin-manager
 dsh plugin --profile web add <đường dẫn tuyệt đối tới bản clone>/maid-atelier
 dsh plugin --profile web add <đường dẫn tuyệt đối tới bản clone>/orca-link

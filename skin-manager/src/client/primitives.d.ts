@@ -13,6 +13,8 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
     disabled?: boolean
     title?: string
     className?: string
+    autoFocus?: boolean
+    describedBy?: string
   }): ReactNode
 
   export const Button: ForwardRefExoticComponent<

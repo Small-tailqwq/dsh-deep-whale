@@ -57,7 +57,7 @@ npm run build       # 校验静态图片、构建两端 JS、生成指纹
 npm test            # 行为测试
 ```
 
-PNG/WebP 以原字节随包分发，通过宿主同源资源路由加载。升级时需同步 `lib/`、`assets/runtime/` 与 `skin.build.json`；仅替换客户端文件会缺少图片服务。资源路径、缓存与素材更新方式见 [静态图片说明](../docs/asset-delivery.md)。
+PNG/WebP 以原字节随包分发，通过宿主同源资源路由加载。升级时需同步 `lib/`、`assets/runtime/` 与 `skin.build.json`；仅替换客户端文件会缺少图片服务。
 
 ## 许可
 

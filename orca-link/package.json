@@ -26,7 +26,8 @@
     "test": "vitest run",
     "test:host-icons": "node scripts/test-host-icons.mjs",
     "test:host-structure": "node scripts/test-host-structure.mjs",
-    "audit:styles": "node ../scripts/audit-host-styles.mjs"
+    "audit:styles": "node ../scripts/audit-host-styles.mjs",
+    "audit:surfaces": "node ../scripts/host-surface-delta.mjs"
   },
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -44,7 +45,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh": ">=0.2.3-alpha.2 <0.2.4-0"
+    "@deepseek-ai/dsh": ">=0.3.0-rc.1 <0.3.1-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": {

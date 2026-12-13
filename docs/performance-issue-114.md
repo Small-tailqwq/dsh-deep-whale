@@ -60,17 +60,7 @@
 - `official-chrome-before.json`、`maid-before-final.json`、`orca-before-final.json`、`maid-after-final.json`、`orca-after-final.json`：本表原始三轮结果。其他实验文件不用于本表。
 - `functional-114.mjs`、`verify-*.png`：外观、动态关系与切换检查；`lifecycle-114.json`：生命周期检查和 GPU 信息。
 
-在本机独立实例已启动、探针依赖路径有效时：
-
-```powershell
-$env:CHANNEL='chrome'
-$env:RUNS='3'
-$env:AFTER='1'
-node .test-env/perf-probe/measure-114.mjs maid-atelier maid-after-final
-node .test-env/perf-probe/measure-114.mjs orca-link orca-after-final
-```
-
-两条测量必须串行运行；它们共享独立实例的皮肤开关。正式计时不与构建、其他浏览器探针或测试并行。
+两套皮肤在同一隔离实例上串行测量，计时期间没有并行构建、其他浏览器探针或测试。
 
 ## 左栏局部状态优化的接手复测
 

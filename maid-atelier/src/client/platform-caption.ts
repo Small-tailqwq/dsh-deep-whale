@@ -1,8 +1,14 @@
 import type { Context } from '@deepseek-ai/cordis'
 
-/** Match the account feature's full-window portal without depending on localized labels. */
+/**
+ * Match the account feature's full-window portal without depending on localized labels.
+ * The host mounts it in a display: contents `[data-document-portal]` layer that
+ * joins <body> already filled, so a body child-list observer sees it come and go.
+ */
 function platformOverlay(body: HTMLElement): HTMLElement | undefined {
-  return Array.from(body.children).find((element): element is HTMLElement =>
+  return Array.from(body.children).flatMap(layer => (
+    layer.hasAttribute('data-document-portal') ? Array.from(layer.children) : []
+  )).find((element): element is HTMLElement =>
     element instanceof HTMLElement
     && element.matches("[role='dialog'][aria-modal='true']")
     && Array.from(element.classList).some(name => name.endsWith('_overlay'))

@@ -14,7 +14,7 @@ import { installOrcaPageIcons } from '../src/client/page-icons.ts'
 
 // Complete SVGs rendered from the pinned official source; no host checkout is needed at test time.
 const HOST_ICONS: Array<{ component: string; name: string; svg: string }> = JSON.parse(
-  readFileSync(resolve(process.cwd(), 'tests/fixtures/dsh-icons.json'), 'utf8'),
+  readFileSync(process.env.DSH_ICON_FIXTURE ?? resolve(process.cwd(), 'tests/fixtures/dsh-icons.json'), 'utf8'),
 ).icons
 function hostIcon(component: string, attributes = ''): string {
   const fixture = HOST_ICONS.find(icon => icon.component === component)
@@ -22,9 +22,19 @@ function hostIcon(component: string, attributes = ''): string {
   return fixture.svg.replace('<svg ', `<svg ${attributes} `)
 }
 
+function conversationSurface(phase: 'hero' | 'active', content: string): string {
+  return `<div data-phase="${phase}">
+    <div class="fixture_body" data-conversation-content>
+      <div data-slot="conversation.hero.frame" style="display: contents">
+        <div class="fixture_scrollBody" data-conversation-scroll>${content}</div>
+      </div>
+    </div>
+  </div>`
+}
+
 const CSS = readFileSync(resolve(process.cwd(), 'src/client/orca-link.module.css'), 'utf8')
 const WIDTH_FIXTURES: { label: string; html: string }[] = JSON.parse(
-  readFileSync(resolve(process.cwd(), 'tests/fixtures/conversation-width.json'), 'utf8'),
+  readFileSync(process.env.DSH_WIDTH_FIXTURE ?? resolve(process.cwd(), 'tests/fixtures/conversation-width.json'), 'utf8'),
 ).variants
 const TURN_MARK_SELECTOR = "[data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]"
 
@@ -59,20 +69,15 @@ afterEach(async () => {
 const settleLinkStatus = (): Promise<void> => new Promise(resolve => { setTimeout(resolve, 140) })
 
 describe('Orca Link skin apply', () => {
-  it('keeps the upstream RC1 wide-table gutter stable across interaction states', () => {
-    const rule = CSS.match(
-      /\[data-chat-flow-kind='assistant-step'\] :global\(\.md-table-wide\)\s*\{([^}]*)\}/s,
-    )?.[1] ?? ''
-
-    expect(rule).toContain('padding-bottom: var(--dsh-scrollbar-width, 8px)')
-    expect(rule).not.toContain('overflow-x:')
+  it('leaves reply table scrollbars and hover geometry to AssistantMarkdown', () => {
+    expect(CSS).not.toContain(':global(.md-table-wide)')
   })
 
   it.each(WIDTH_FIXTURES)('styles both width handles across themes and drag states ($label)', ({ html }) => {
     const fixture = document.implementation.createHTMLDocument()
     fixture.body.setAttribute('data-dsh-orca-link', '')
     fixture.body.innerHTML = html
-    const handles = fixture.querySelectorAll('[data-conversation-content] > [data-width-handle]')
+    const handles = fixture.querySelectorAll("[data-conversation-content] > [data-slot-factory-children='conversation.content:widthControls'] > [data-width-handle]")
     expect(handles).toHaveLength(2)
     const rules = [...CSS.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
       .filter(([, selector]) => selector!.includes('[data-width-handle]'))
@@ -107,7 +112,7 @@ describe('Orca Link skin apply', () => {
     expect(rules.some(rule => handle.matches(rule.selector))).toBe(false)
   })
 
-  it('targets the alpha2 turn rail outside the transcript in every locale and follow state', async () => {
+  it('targets the turn rail outside the transcript in every locale and follow state', async () => {
     document.body.innerHTML = `
       <div data-phase="active">
         <div>
@@ -462,16 +467,16 @@ describe('Orca Link skin apply', () => {
     expect(document.body.hasAttribute('data-orca-settings-sidebar-wide')).toBe(false)
 
     // The settings portal is outside the sidebar, so it gets a body copy for as long as it lives.
-    const mask = document.createElement('div')
-    mask.setAttribute('role', 'presentation')
-    mask.innerHTML = '<div role="dialog" aria-modal="true" data-shortcut-modal="settings"></div>'
-    document.body.append(mask)
+    const layer = document.createElement('div')
+    layer.setAttribute('data-document-portal', '')
+    layer.innerHTML = '<div role="presentation"><div role="dialog" aria-modal="true" data-shortcut-modal="settings"></div></div>'
+    document.body.append(layer)
     await Promise.resolve(); await Promise.resolve()
     expect(document.body.hasAttribute('data-orca-settings-open')).toBe(true)
     expect(document.body.hasAttribute('data-orca-settings-sidebar-wide')).toBe(true)
     expect(document.body.style.getPropertyValue('--orca-sidebar-width')).toBe('280px')
 
-    mask.remove()
+    layer.remove()
     await Promise.resolve(); await Promise.resolve()
     expect(document.body.hasAttribute('data-orca-settings-sidebar-wide')).toBe(false)
     expect(document.body.style.getPropertyValue('--orca-sidebar-width')).toBe('')
@@ -490,13 +495,7 @@ describe('Orca Link skin apply', () => {
           </div>
         </div>
       </div>
-      <div data-phase="hero">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-composer-seat><div data-composer-input contenteditable="true" data-phase="plain"></div></div>
-          </div>
-        </div>
-      </div>
+      ${conversationSurface('hero', `<div data-composer-seat><div data-composer-input contenteditable="true" data-phase="plain"></div></div>`)}
     `
     const root = document.querySelector<HTMLElement>('[data-phase="hero"]')!
     const scroll = document.querySelector<HTMLElement>('[data-conversation-scroll]')!
@@ -888,23 +887,19 @@ describe('Orca Link skin apply', () => {
   })
 
   it('mirrors the context-usage ring as a bottom-up pixel gauge', async () => {
-    // Neutral class names: the ring's real classes are CSS-module hashes that
-    // move with the host build, so the matcher must key off the drawing.
-    document.body.innerHTML = `
-      <svg viewBox="0 0 14 14" aria-label="上下文已用 50%">
-        <circle class="host_track" cx="7" cy="7" r="5.5"></circle>
-        <circle class="host_fill" cx="7" cy="7" r="5.5" stroke-dasharray="17.28 34.56" transform="rotate(-90 7 7)"></circle>
-      </svg>
-    `
+    document.body.innerHTML = hostIcon('ContextUsage25')
     const gauge = document.querySelector('svg')!
     fiber = await mount()
     expect(gauge.getAttribute('data-orca-link-icon')).toBe('usage')
     const cells = Array.from(gauge.querySelectorAll<SVGElement>('rect[data-orca-link-usage-cell]'))
     expect(cells).toHaveLength(36)
-    // 50%: eighteen solid cells, the rest a faint grid.
+    expect(cells[8]?.getAttribute('opacity')).toBe('1')
+    expect(cells[9]?.getAttribute('opacity')).toBe('0.12')
+    const ring = gauge.querySelector('circle[stroke-dasharray]')!
+    ring.setAttribute('stroke-dasharray', '17.28 34.56')
+    await new Promise(resolve => { setTimeout(resolve, 0) })
     expect(cells[17]?.getAttribute('opacity')).toBe('1')
     expect(cells[18]?.getAttribute('opacity')).toBe('0.12')
-    const ring = gauge.querySelector('circle[stroke-dasharray]')!
     // 15%: five solid cells and the boundary cell fading in at 0.4.
     ring.setAttribute('stroke-dasharray', '5.184 34.56')
     await new Promise(resolve => { setTimeout(resolve, 0) })
@@ -973,21 +968,15 @@ describe('Orca Link skin apply', () => {
   })
 
   it('plays the hero exit ghost only once the host leaves the hero phase', async () => {
-    document.body.innerHTML = `
-      <div data-phase="hero">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-chat-flow></div>
-            <div data-composer-seat>
-              <div data-composer-card>
-                <div data-composer-input contenteditable="true">launch</div>
-                <button type="button">send</button>
-              </div>
-            </div>
-          </div>
+    document.body.innerHTML = conversationSurface('hero', `
+      <div data-chat-flow></div>
+      <div data-composer-seat>
+        <div data-composer-card>
+          <div data-composer-input contenteditable="true">launch</div>
+          <button type="button">send</button>
         </div>
       </div>
-    `
+    `)
     const root = document.querySelector<HTMLElement>('[data-phase]')!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
     const card = document.querySelector<HTMLElement>('[data-composer-card]')!
@@ -1019,26 +1008,20 @@ describe('Orca Link skin apply', () => {
     // A candidate menu rendered into the composer card answers Enter with its
     // own pick, so the phase stays hero: the exit must never hide the seat on a
     // press the host did not treat as a submit.
-    document.body.innerHTML = `
-      <div data-phase="hero">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-chat-flow></div>
-            <div data-composer-seat>
-              <div data-composer-card>
-                <div data-trigger-menu>
-                  <div role="listbox" aria-activedescendant="dsh-slash-option-command-0">
-                    <button id="dsh-slash-option-command-0" type="button" role="option" aria-selected="true">/plan</button>
-                  </div>
-                </div>
-                <div data-composer-input contenteditable="true">/pl</div>
-                <button type="button">send</button>
-              </div>
+    document.body.innerHTML = conversationSurface('hero', `
+      <div data-chat-flow></div>
+      <div data-composer-seat>
+        <div data-composer-card>
+          <div data-trigger-menu>
+            <div role="listbox" aria-activedescendant="dsh-slash-option-command-0">
+              <button id="dsh-slash-option-command-0" type="button" role="option" aria-selected="true">/plan</button>
             </div>
           </div>
+          <div data-composer-input contenteditable="true">/pl</div>
+          <button type="button">send</button>
         </div>
       </div>
-    `
+    `)
     const root = document.querySelector<HTMLElement>('[data-phase]')!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
     const card = document.querySelector<HTMLElement>('[data-composer-card]')!
@@ -1071,21 +1054,15 @@ describe('Orca Link skin apply', () => {
   })
 
   it('arms the same snapshot when the hero submit button is clicked', async () => {
-    document.body.innerHTML = `
-      <div data-phase="hero">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-chat-flow></div>
-            <div data-composer-seat>
-              <div data-composer-card>
-                <div data-composer-input contenteditable="true">launch</div>
-                <button type="button">send</button>
-              </div>
-            </div>
-          </div>
+    document.body.innerHTML = conversationSurface('hero', `
+      <div data-chat-flow></div>
+      <div data-composer-seat>
+        <div data-composer-card>
+          <div data-composer-input contenteditable="true">launch</div>
+          <button type="button">send</button>
         </div>
       </div>
-    `
+    `)
     const root = document.querySelector<HTMLElement>('[data-phase]')!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
     const card = document.querySelector<HTMLElement>('[data-composer-card]')!
@@ -1106,21 +1083,15 @@ describe('Orca Link skin apply', () => {
   })
 
   it('plays the exit ghost as soon as the host leaves hero, settling included', async () => {
-    document.body.innerHTML = `
-      <div data-phase="hero">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-chat-flow></div>
-            <div data-composer-seat>
-              <div data-composer-card>
-                <div data-composer-input contenteditable="true">launch</div>
-                <button type="button">send</button>
-              </div>
-            </div>
-          </div>
+    document.body.innerHTML = conversationSurface('hero', `
+      <div data-chat-flow></div>
+      <div data-composer-seat>
+        <div data-composer-card>
+          <div data-composer-input contenteditable="true">launch</div>
+          <button type="button">send</button>
         </div>
       </div>
-    `
+    `)
     const root = document.querySelector<HTMLElement>('[data-phase]')!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
     const card = document.querySelector<HTMLElement>('[data-composer-card]')!
@@ -1146,21 +1117,15 @@ describe('Orca Link skin apply', () => {
   })
 
   it('still plays the exit ghost when the started session replaces the conversation root', async () => {
-    document.body.innerHTML = `
-      <div data-phase="hero">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-chat-flow></div>
-            <div data-composer-seat>
-              <div data-composer-card>
-                <div data-composer-input contenteditable="true">launch</div>
-                <button type="button">send</button>
-              </div>
-            </div>
-          </div>
+    document.body.innerHTML = conversationSurface('hero', `
+      <div data-chat-flow></div>
+      <div data-composer-seat>
+        <div data-composer-card>
+          <div data-composer-input contenteditable="true">launch</div>
+          <button type="button">send</button>
         </div>
       </div>
-    `
+    `)
     const oldRoot = document.querySelector<HTMLElement>('[data-phase]')!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
     const card = document.querySelector<HTMLElement>('[data-composer-card]')!
@@ -1329,18 +1294,12 @@ describe('Orca Link skin apply', () => {
 
   it('collapses the composer from either inward handle and keeps it manually locked', async () => {
     document.documentElement.lang = 'zh-CN'
-    document.body.innerHTML = `
-      <div data-phase="active">
-        <div class="fixture_conversationBody">
-          <div data-conversation-scroll>
-            <div data-chat-flow></div>
-            <div data-composer-seat>
-              <div data-composer-card><div data-composer-input contenteditable="true">保留这段草稿</div></div>
-            </div>
-          </div>
-        </div>
+    document.body.innerHTML = conversationSurface('active', `
+      <div data-chat-flow></div>
+      <div data-composer-seat>
+        <div data-composer-card><div data-composer-input contenteditable="true">保留这段草稿</div></div>
       </div>
-    `
+    `)
     const root = document.querySelector<HTMLElement>('[data-phase]')!
     const scrollport = document.querySelector<HTMLElement>('[data-conversation-scroll]')!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
@@ -1517,13 +1476,13 @@ describe('Orca Link skin apply', () => {
       <div data-phase="active">
         <div data-conversation-scroll>
           <div data-slot="conversation.session">
-            <div data-slot="conversation.view"><div data-chat-flow></div></div>
+            <div data-slot="conversation.view" style="display: contents"><div data-slot-item style="display: contents"><div data-chat-flow></div></div></div>
           </div>
           <div data-composer-seat><div data-composer-card><div data-composer-input contenteditable="true"></div></div></div>
         </div>
       </div>
     `
-    const view = document.querySelector<HTMLElement>("[data-slot='conversation.view']")!
+    const view = document.querySelector<HTMLElement>("[data-slot='conversation.view'] > [data-slot-item]")!
     const seat = document.querySelector<HTMLElement>('[data-composer-seat]')!
 
     fiber = await mount()

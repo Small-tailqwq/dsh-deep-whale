@@ -162,7 +162,7 @@ export function apply(ctx: PanelContext): void {
   const disposeRailSearch = installOrcaRailSearch(body)
   const disposeWindowResume = installOrcaWindowResume(body)
   const disposeTerminalPerformance = installOrcaTerminalPerformance(body)
-  const disposeSettingsOverlay = installOrcaSettingsOverlay(body)
+  ctx.effect(() => installOrcaSettingsOverlay(body), 'ui-skin-orca-link: settings overlay')
 
   let wordmarkRow: Element | null = null
   const wordmarkObserver = new MutationObserver((records) => {
@@ -346,7 +346,6 @@ export function apply(ctx: PanelContext): void {
     disposeRailSearch()
     disposeWindowResume()
     disposeTerminalPerformance()
-    disposeSettingsOverlay()
     delete body.dataset.dshOrcaLink
     if (originalLightHeroArt === '') body.style.removeProperty(LIGHT_HERO_ART_PROPERTY)
     else body.style.setProperty(LIGHT_HERO_ART_PROPERTY, originalLightHeroArt)

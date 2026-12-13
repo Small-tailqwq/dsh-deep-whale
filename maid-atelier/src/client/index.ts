@@ -74,9 +74,11 @@ const ACTIVE_CONVERSATION_SELECTOR = "[data-phase='active']"
 // The conversation's tab strip; other pages also place a tablist in a header.
 const WORKSPACE_SELECTOR = 'header [data-conversation-tabs]'
 const CORDIS_PANEL_SELECTOR = '[data-cordis-panel]'
-// Tags the rc.2 settings portal's mask (a direct body child) so CSS can match it
-// by attribute instead of a `:has()` probe evaluated on every style pass.
+// Tags the settings portal's mask so CSS can match it by attribute instead of a
+// `:has()` probe evaluated on every style pass. The host mounts the mask in a
+// display: contents `[data-document-portal]` layer that is a direct body child.
 const SETTINGS_OVERLAY_ATTRIBUTE = 'data-maid-settings-overlay'
+const DOCUMENT_PORTAL_ATTRIBUTE = 'data-document-portal'
 const TERMINAL_SELECTOR = '.xterm'
 // The sidebar releases a layer of its own chrome around a tooltip, a dialog or a
 // cordis panel mounted inside it. CSS can only reach that *ancestor* through
@@ -112,7 +114,7 @@ function syncSidebarCarriers(): void {
       }
     }
   }
-  for (const child of document.querySelectorAll("[data-slot='sidebar.footer.action'] > *")) {
+  for (const child of document.querySelectorAll("[data-slot='sidebar.footer.action'] > [data-slot-item] > *")) {
     markCarrier(child, SIDEBAR_CARRIER_MARKS.badge, child.querySelector('[data-cordis-badge]') !== null)
   }
 }
@@ -881,7 +883,9 @@ export function apply(ctx: PanelContext): void {
       document.querySelector(SETTINGS_SLOT_DIALOG_SELECTOR) !== null,
     )
     const portalMask = document.querySelector(SETTINGS_PORTAL_DIALOG_SELECTOR)?.parentElement ?? null
-    const overlay = portalMask !== null && portalMask.parentElement === body
+    const portalLayer = portalMask?.parentElement ?? null
+    const overlay = portalMask !== null && portalLayer?.parentElement === body
+      && portalLayer.hasAttribute(DOCUMENT_PORTAL_ATTRIBUTE)
       && portalMask.getAttribute('role') === 'presentation'
       ? portalMask
       : null
@@ -1129,14 +1133,15 @@ export function apply(ctx: PanelContext): void {
           || appNodes.some(node => nodeTouches(node, CONVERSATION_COLUMN_SELECTOR)))) {
         chatStructureChanged = true
       }
-      // The settings mask is owned by the settings slot (rc.1) or by the
-      // body-level portal (rc.2). Chat subtree replacements cannot change it
-      // and must not scan their descendants for mask classes; the portal is
-      // only probed through its own direct children.
+      // The settings mask is owned by the settings slot (rc.1) or by a
+      // document portal layer. Chat subtree replacements cannot change it and
+      // must not scan their descendants for mask classes. The settings root
+      // adds its layer on open and removes it, possibly already emptied, on
+      // close, so a layer entering or leaving the body is enough to resync.
       if (!settingsStateChanged && appNodes.length > 0 && target !== undefined
         && (target.closest(SETTINGS_OWNER_SELECTOR) !== null
           || (target === body && appNodes.some(node => (node as Element)
-            .querySelector(`:scope > ${SETTINGS_PORTAL_DIALOG_SELECTOR}`) !== null)))) {
+            .hasAttribute(DOCUMENT_PORTAL_ATTRIBUTE))))) {
         settingsStateChanged = true
       }
       if (!projectedStateChanged && appNodes.length > 0 && (appNodes.some(node => nodeTouches(node, PROJECTED_STATE_SELECTOR))

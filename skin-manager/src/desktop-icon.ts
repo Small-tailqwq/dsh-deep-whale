@@ -22,7 +22,7 @@
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { basename, dirname, isAbsolute, join as joinPath, relative as relativePath, resolve as resolvePath } from 'node:path'
+import { dirname, isAbsolute, join as joinPath, relative as relativePath, resolve as resolvePath, win32 } from 'node:path'
 
 /** Largest ICO accepted from a skin manifest; real multi-size icons stay well below it. */
 const MAX_ICON_BYTES = 2 * 1024 * 1024
@@ -45,7 +45,7 @@ export function detectDesktopShell(
   execPath: string = process.execPath,
 ): DesktopShell | null {
   if (platform !== 'win32' || env.ELECTRON_RUN_AS_NODE !== '1') return null
-  if (!/\.exe$/i.test(execPath) || /^node\.exe$/i.test(basename(execPath))) return null
+  if (!/\.exe$/i.test(execPath) || /^node\.exe$/i.test(win32.basename(execPath))) return null
   return { execPath }
 }
 
@@ -113,9 +113,9 @@ type ShortcutFailureCode = 'shared-denied' | 'save-blocked'
 /** Folders holding the all-users desktop and Start menu shortcuts. */
 export function sharedShortcutRoots(env: NodeJS.ProcessEnv = process.env): string[] {
   const roots: string[] = []
-  if (env.PUBLIC) roots.push(joinPath(env.PUBLIC, 'Desktop'))
+  if (env.PUBLIC) roots.push(win32.join(env.PUBLIC, 'Desktop'))
   const programData = env.ProgramData ?? env.ALLUSERSPROFILE
-  if (programData) roots.push(joinPath(programData, 'Microsoft', 'Windows', 'Start Menu'))
+  if (programData) roots.push(win32.join(programData, 'Microsoft', 'Windows', 'Start Menu'))
   return roots
 }
 
@@ -131,7 +131,7 @@ export function describeShortcutFailure(path: string, error: string | undefined,
 
 const emptyState = (): DesktopIconState => ({ version: 1, enabled: false, shortcuts: {} })
 
-const pathKey = (path: string): string => resolvePath(path).replaceAll('/', '\\').toLowerCase()
+const pathKey = (path: string): string => win32.resolve(path).toLowerCase()
 
 /** IconLocation path without its `,index` suffix. */
 function iconFile(icon: string): string {
@@ -142,9 +142,9 @@ function iconFile(icon: string): string {
 /** Whether an IconLocation points into the managed icon directory. */
 export function isManagedIcon(icon: string, managedDir: string): boolean {
   const file = iconFile(icon)
-  if (file === '' || !isAbsolute(file)) return false
-  const rel = relativePath(pathKey(managedDir), pathKey(file))
-  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)
+  if (file === '' || !win32.isAbsolute(file)) return false
+  const rel = win32.relative(managedDir, file)
+  return rel !== '' && !rel.startsWith('..') && !win32.isAbsolute(rel)
 }
 
 /**

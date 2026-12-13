@@ -335,7 +335,7 @@ body[data-dsh-orca-link] > [style*='--dsh-hover-preview-fade'] {
    6px core on `::after` with a hard-coded 50% radius, and the numbered step
    variant is a round badge; neither is a token surface. Both are an
    aria-hidden span carrying `data-state`, so square that pair locally; the
-   ongoing SVG loader is redrawn separately by icons.ts. */
+   ongoing loader is redrawn separately by icons.ts. */
 body[data-dsh-orca-link] :where(span[data-state][aria-hidden='true']):not(
   [data-slot='conversation.input.left'] *,
   [data-slot='conversation.input.right'] *,
@@ -642,15 +642,6 @@ body[data-dsh-orca-link] [role='dialog']:has(> [data-session-stats-usage]) {
   background: var(--dsw-input-solid);
   border-color: var(--orca-line);
   box-shadow: var(--orca-shadow);
-}
-
-/* Temporary compatibility patch for upstream DSH issue #614. RC1 removes
-   the reserved scrollbar gutter on hover/focus even when a wide-table
-   candidate does not overflow, moving the hit-test edge into a layout loop.
-   Remove this after the host stops changing the wrapper's box geometry. */
-body[data-dsh-orca-link]
-  [data-chat-flow-kind='assistant-step'] :global(.md-table-wide) {
-  padding-bottom: var(--dsh-scrollbar-width, 8px);
 }
 
 /* Keep the plugin terminal's forced measurements and intermediate redraws
@@ -1045,7 +1036,7 @@ body[data-dsh-orca-link][data-ds-dark-theme] [role='dialog']:not([data-slot='sid
 }
 
 /* Large settings panels dock beside the sidebar trigger. */
-body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) {
+body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) {
   position: fixed;
   z-index: var(--orca-settings-overlay-z);
   isolation: isolate;
@@ -1059,16 +1050,16 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
    One rung over that promotion keeps the panel on top without relying on the
    portal's document order, and still under the host Modal ceiling (1000) so a
    dialog opened from inside settings keeps covering it. */
-body[data-dsh-orca-link][data-orca-settings-open] > [role='presentation']:has(> [role='dialog'][data-shortcut-modal='settings']) {
+body[data-dsh-orca-link][data-orca-settings-open] > :where([data-document-portal]) > [role='presentation']:has(> [role='dialog'][data-shortcut-modal='settings']) {
   z-index: calc(var(--orca-settings-overlay-z) + 1);
 }
 
-body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > :first-child {
+body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > :first-child {
   z-index: 0;
   animation: orcaSettingsMaskIn 170ms ease-out both;
 }
 
-body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
+body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
   position: relative;
   z-index: 1;
   border: 1px solid var(--orca-line);
@@ -1139,18 +1130,18 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
 @media (min-width: 768px) {
   /* The title and signal chevron stay outside the scrolling category list.
      The footer reserves enough space for the chevron to clear every button. */
-  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav {
+  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav {
     position: relative;
     min-height: 0;
     padding-bottom: 24px;
     overflow: hidden;
   }
 
-  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :first-child {
+  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :first-child {
     flex-shrink: 0;
   }
 
-  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :last-child {
+  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :last-child {
     /* Short docked lists keep the group's bottom alignment. */
     flex: 0 1 auto;
     min-height: 0;
@@ -1159,15 +1150,15 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
     scrollbar-width: none;
   }
 
-  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :last-child > button {
+  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :last-child > button {
     flex-shrink: 0;
   }
 
-  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :last-child::-webkit-scrollbar {
+  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav > :last-child::-webkit-scrollbar {
     display: none;
   }
 
-  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav[data-orca-settings-more]::after {
+  body[data-dsh-orca-link] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav[data-orca-settings-more]::after {
     content: '';
     position: absolute;
     bottom: 9px;
@@ -1185,31 +1176,31 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
 /* Large desktop: the panel opens immediately beside the sidebar trigger and
    grows from its lower-left corner. Navigation stays near the pointer. */
 @media (min-width: 1100px) and (min-height: 681px) {
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) {
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) {
     justify-content: flex-start;
     align-items: flex-end;
     padding: 18px 18px 18px 72px;
   }
 
   body[data-dsh-orca-link][data-orca-settings-sidebar-wide]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) {
     padding-left: calc(var(--orca-sidebar-width) + 16px);
   }
 
   /* The docked panel sits on the bottom edge; its height also gives up the
      desktop window strip so a short window cannot push its top under the
      titlebar menu and caption buttons. */
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
     width: min(760px, calc(100vw - 108px));
     height: min(680px, calc(100vh - 36px - var(--orca-window-strip, 0px)));
   }
 
   body[data-dsh-orca-link][data-orca-settings-sidebar-wide]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
     width: min(760px, calc(100vw - var(--orca-sidebar-width) - 34px));
   }
 
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav {
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav {
     /* Keep short navigation bottom-aligned; overflow starts at the first item. */
     justify-content: safe flex-end;
     padding-bottom: 24px;
@@ -1227,7 +1218,7 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
 
   html[data-dsh-whale-orca-settings-layout='centered']
     body[data-dsh-orca-link][data-orca-settings-open]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) {
     justify-content: center;
     align-items: center;
     padding: calc(24px + var(--orca-window-strip, 0px)) 24px 24px;
@@ -1235,16 +1226,16 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
 
   html[data-dsh-whale-orca-settings-layout='centered']
     body[data-dsh-orca-link][data-orca-settings-sidebar-wide]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) {
     padding-left: 24px;
   }
 
   html[data-dsh-whale-orca-settings-layout='centered']
     body[data-dsh-orca-link][data-orca-settings-open]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'],
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'],
   html[data-dsh-whale-orca-settings-layout='centered']
     body[data-dsh-orca-link][data-orca-settings-sidebar-wide]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] {
     width: min(800px, calc(100vw - 48px));
     height: min(760px, calc(100vh - 48px - var(--orca-window-strip, 0px)));
     transform-origin: center;
@@ -1252,7 +1243,7 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
 
   html[data-dsh-whale-orca-settings-layout='centered']
     body[data-dsh-orca-link][data-orca-settings-open]
-    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav {
+    :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'] > nav {
     justify-content: flex-start;
     padding-bottom: 24px;
   }
@@ -2651,9 +2642,14 @@ body[data-dsh-orca-link] [data-slot='sidebar'] div[role='treeitem'][aria-selecte
   font-size: 13px;
 }
 
-/* Empty extension slots retain their host-owned data-slot wrapper. */
+/* Empty extension slots retain their host-owned data-slot wrapper, and each
+   registered row keeps an item root even when it renders nothing. The slot is
+   empty unless it holds something besides that outlet or a filled item root. */
 body[data-dsh-orca-link] [data-slot='sidebar'] div[role='treeitem'][aria-selected]
-  > span[class*='_slot']:is(:empty, :has(> [data-slot='sidebar.session.row.leading']:only-child:empty)) {
+  > span[class*='_slot']:not(:has(
+    > :not([data-slot='sidebar.session.row.leading']),
+    > [data-slot='sidebar.session.row.leading'] > :not([data-slot-item]:empty)
+  )) {
   display: none;
 }
 
@@ -3744,6 +3740,12 @@ body[data-dsh-orca-link] [data-orca-link-loader]::before {
   display: none !important;
 }
 
+/* StateDot draws its ongoing ring from track and arc spans; the art replaces
+   them, so the host spans step aside rather than turning behind it. */
+body[data-dsh-orca-link] [data-orca-link-loader] > :not([data-orca-link-loader-art]) {
+  display: none !important;
+}
+
 body[data-dsh-orca-link] [data-orca-link-loader-art] {
   position: absolute;
   inset: 0;
@@ -3874,10 +3876,10 @@ body[data-dsh-orca-link] {
   body[data-dsh-orca-link] [data-plugin-bar][data-natural]::before { transition: none; }
   body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > :first-child::after,
   body[data-dsh-orca-link] .signalDot,
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > :first-child,
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'],
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::before,
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::after,
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > :first-child,
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'],
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::before,
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::after,
   body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge'])::after,
   body[data-dsh-orca-link] [data-composer-seat][data-orca-composer-entering] [data-composer-card],
   body[data-dsh-orca-link] [data-orca-composer-ghost],
@@ -3894,8 +3896,8 @@ body[data-dsh-orca-link] {
   body[data-dsh-orca-link] [role='switch'] > [class*='thumb'],
   body[data-dsh-orca-link] [data-slot='sidebar'] button[aria-haspopup='dialog']::after { transition: none; }
   body[data-dsh-orca-link] .statusCharacterBubble { transition: none; }
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::before,
-  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::after { display: none; }
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::before,
+  body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::after { display: none; }
   body[data-dsh-orca-link] .pricingLight[data-orca-link-price='transition'] .pricingLampAmber { animation: none; }
 }
 
@@ -3904,6 +3906,7 @@ body[data-dsh-orca-link] {
 body[data-dsh-orca-link]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle][data-side]::after {
   width: 3px;
   /* The host bar keeps a 2px radius; the signal rail is a hard line. */
@@ -3927,6 +3930,7 @@ body[data-dsh-orca-link]
 body[data-dsh-orca-link][data-ds-dark-theme]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle][data-side]::after {
   background: linear-gradient(
     to bottom,
@@ -3946,6 +3950,7 @@ body[data-dsh-orca-link][data-ds-dark-theme]
 body[data-dsh-orca-link]
   [data-phase='active']
   [data-conversation-content]
+  > [data-slot-factory-children='conversation.content:widthControls']
   > [data-width-handle][data-side]:is(:hover, [data-dragging])::after {
   transform-origin: center;
   animation: orcaLinkWidthHandleSignal 920ms steps(4, end) infinite;
@@ -4004,6 +4009,7 @@ body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * 
   body[data-dsh-orca-link]
     [data-phase='active']
     [data-conversation-content]
+    > [data-slot-factory-children='conversation.content:widthControls']
     > [data-width-handle][data-side]::after {
     animation: none;
   }
@@ -4052,4 +4058,32 @@ body[data-dsh-orca-link] :global(:is(.timeline-overview, .timeline-dock))
     color-mix(in srgb, var(--dsw-alias-bg-base) 45%, transparent) 42% 58%,
     transparent 58%);
   animation-timing-function: steps(12, end);
+}
+
+/* Session activities, selection tools and floating review details sit over
+   the transcript. Keep native sizing, drag handles and status colours. */
+body[data-dsh-orca-link] :is([data-session-panel], [data-selection-action-bar], [data-forge-review-status-float]) {
+  background: var(--dsw-alias-bg-overlay);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l3), var(--orca-shadow);
+}
+
+body[data-dsh-orca-link] [data-selection-action-bar] {
+  --dsw-alias-button-floating-hover: var(--dsw-alias-interactive-bg-hover);
+}
+
+body[data-dsh-orca-link] [data-session-panel] [data-activity-row][data-expanded='true'] {
+  background: var(--dsw-alias-interactive-bg-hover);
+  box-shadow: inset 2px 0 var(--dsw-alias-brand-primary);
+}
+
+body[data-dsh-orca-link] [data-activity-content] [data-job-output-panel] [data-terminal] {
+  border-color: var(--dsw-alias-border-l2);
+  border-radius: 4px;
+}
+
+/* DropZone mixes its base with transparency even while a drag is active. */
+body[data-dsh-orca-link] [data-drop-zone] {
+  --dsw-alias-bg-base: var(--dsw-alias-bg-overlay);
+  --dsw-alias-brand-primary-new-colorprimary-new-color: var(--dsw-alias-brand-primary);
 }

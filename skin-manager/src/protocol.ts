@@ -42,24 +42,8 @@ export interface SkinSettingCondition {
   values: SkinConditionValue[]
 }
 
-/**
- * At least one of the listed conditions must match. A control that belongs to
- * a family of switches — the maid skin's glasses artwork is only meaningful
- * while either the desktop or the mobile model-driven artwork switch is on —
- * needs this instead of a single-key condition.
- *
- * A manager that predates this shape ignores the unknown field and keeps
- * rendering the control, so the degradation is "always visible" rather than
- * "never visible".
- */
-export interface SkinSettingConditionAnyOf {
-  /**
-   * Mirror of the first entry as a plain single-key condition. Required on
-   * purpose: a manager that predates `anyOf` reads `key`/`values` directly and
-   * would otherwise read `undefined` and throw while rendering the card.
-   */
-  key: string
-  values: SkinConditionValue[]
+/** Older managers evaluate the single condition mirrored from one of the alternatives. */
+export interface SkinSettingConditionAnyOf extends SkinSettingCondition {
   anyOf: SkinSettingCondition[]
 }
 

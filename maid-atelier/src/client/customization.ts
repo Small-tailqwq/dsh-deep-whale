@@ -6,6 +6,7 @@ import {
   type SkinSettingValue,
 } from '../../../skin-manager/src/protocol.ts'
 import { matchesMobile } from './mobile-viewport.ts'
+import type { ShippedCustomization } from '../../../shared/shipped-customization.ts'
 
 const ATTR_ART = 'data-dsh-whale-maid-art'
 const ATTR_FONT = 'data-dsh-whale-maid-font'
@@ -192,10 +193,6 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
     skinId: 'maid-atelier',
     title: '深海女仆工坊',
     titleEn: 'Abyssal Maid Atelier',
-    // Groups decide what the manager shows together and in which order; the
-    // array below follows the same order so a manager that predates groups
-    // still lists related options side by side. New options go at the end of
-    // their group (see docs/skin-settings-guidelines.md).
     groups: [
       { key: 'artwork', label: '立绘', labelEn: 'Artwork' },
       { key: 'appearance', label: '外观', labelEn: 'Appearance' },
@@ -371,5 +368,5 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
       },
     ],
     apply,
-  })
+  } satisfies ShippedCustomization)
 }

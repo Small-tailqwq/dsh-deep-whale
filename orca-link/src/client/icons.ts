@@ -13,7 +13,7 @@ import { hasMutationOutsideTerminal } from './mutation-filter.ts'
  * the art groups.
  *
  * Product icons use the host's semantic symbol IDs. Library-external SVGs
- * use distinctive drawing fragments from DSH 0.2.3-alpha.2 (4b399c39a6d1).
+ * use distinctive drawing fragments from DSH 0.3.0-rc.1 (bb6cdc38265d).
  * Unmatched drawings, such as the brand wordmark and hero artwork, keep
  * their host geometry.
  */
@@ -27,6 +27,7 @@ const ICON_ART_ATTRIBUTE = 'data-orca-link-icon-art'
  * currentColor, square caps, mitre joins; filled shapes opt out explicitly.
  */
 const ICON_ART: Record<string, string> = {
+  'list-panel': '<path d="M2 2h12v12H2zM8 2v12M4.25 5h1.5M4.25 8h1.5M4.25 11h1.5"/>',
   'panel-collapse': [
     '<path d="M2.25 2.25h11.5v11.5H2.25z"/>',
     '<path d="M2.25 2.25h3.75v11.5H2.25z" fill="currentColor" stroke="none"/>',
@@ -399,6 +400,27 @@ const ICON_ART: Record<string, string> = {
   ].join(''),
   'plugin-pinwheel': ['<path d="M6.5 6.5h3v3h-3zM6.5 6.5V2h6v4.5h-3M9.5 9.5V14h-6V9.5h3M6.5 9.5H2v-6h4.5M9.5 6.5H14v6H9.5"/>'].join(''),
   'drag-handle': '<path d="M3 4.5h10M3 8h10M3 11.5h10"/>',
+  'drag-dots': '<path d="M5 3h2v2H5zM9 3h2v2H9zM5 7h2v2H5zM9 7h2v2H9zM5 11h2v2H5zM9 11h2v2H9z" fill="currentColor" stroke="none"/>',
+  cursor: '<path d="M3 3l10.5 4-4.25 2.25L7 13.5z"/>',
+  hub: [
+    '<path d="M6.5 7.5h3v3h-3zM6.75 1.75h2.5v2.5h-2.5zM1.75 11.75h2.5v2.5h-2.5zM11.75 11.75h2.5v2.5h-2.5z"/>',
+    '<path d="M8 4.25V7.5M6.5 10.5l-2.25 1.25M9.5 10.5l2.25 1.25"/>',
+  ].join(''),
+  keyboard: [
+    '<path d="M1.75 3.5h12.5v9H1.75zM5.5 9.75h5"/>',
+    '<path d="M3.5 5.75H5v1.5H3.5zM6 5.75h1.5v1.5H6zM8.5 5.75H10v1.5H8.5zM11 5.75h1.5v1.5H11z" fill="currentColor" stroke="none"/>',
+  ].join(''),
+  screenshot: '<path d="M1.75 5V1.75H5M11 1.75h3.25V5M14.25 11v3.25H11M5 14.25H1.75V11M5.5 5.5h5v5h-5z"/>',
+  speaker: '<path d="M1.75 5.25h2.5l4-3.5v12.5l-4-3.5h-2.5zM10.75 6v4M13.25 3.75v8.5"/>',
+  wifi: [
+    '<path d="M1.75 6.25 8 3l6.25 3.25M4 8.75 8 6.5l4 2.25M6.25 11 8 10l1.75 1"/>',
+    '<path d="M7.25 12.25h1.5v1.5h-1.5z" fill="currentColor" stroke="none"/>',
+  ].join(''),
+  'wifi-off': [
+    '<path d="M1.75 6.25 8 3l6.25 3.25M4 8.75 8 6.5l4 2.25M6.25 11 8 10l1.75 1M2.5 2.5l11 11"/>',
+    '<path d="M7.25 12.25h1.5v1.5h-1.5z" fill="currentColor" stroke="none"/>',
+  ].join(''),
+  window: '<path d="M1.75 2.75h12.5v10.5H1.75zM1.75 6.25h12.5M3.75 4.5h2.5"/>',
   'apps-add': '<path d="M2 2h4v4H2zM2 10h4v4H2zM10 10h4v4h-4zM9 4h6M12 1v6"/>',
   quote: '<path d="M2 5h5v5H4v2H2zM9 5h5v5h-3v2H9z" fill="currentColor" stroke="none"/>',
   'change-open': '<path d="M2.5 2h3v3h-3zM2.5 11h3v3h-3zM10.5 11h3v3h-3zM4 5v6M12 11V4.5H8M10 2.5l-2 2 2 2"/>',
@@ -505,6 +527,9 @@ const SYMBOL_ICONS = new Map<string, string>([
   ['warning-triangle-outline', 'warning-triangle'],
   ['user-outline', 'user'],
   ['users-outline', 'users'],
+  ['agents-outline', 'users'],
+  ['quote-outline', 'quote'],
+  ['terminal-outline', 'terminal'],
   ['paper-plane-outline', 'paper-plane'],
   ['stop-fill', 'stop'],
   ['paperclip-outline', 'paperclip'],
@@ -567,9 +592,18 @@ const SYMBOL_ICONS = new Map<string, string>([
   ['microphone-outline', 'microphone'],
   ['apps-add-outline', 'apps-add'],
   ['apps-add-compact-outline', 'apps-add'],
+  ['cursor-outline', 'cursor'],
+  ['drag-dots-fill', 'drag-dots'],
+  ['hub-outline', 'hub'],
+  ['keyboard-outline', 'keyboard'],
+  ['screenshot-outline', 'screenshot'],
+  ['speaker-outline', 'speaker'],
+  ['wifi-outline', 'wifi'],
+  ['wifi-off-outline', 'wifi-off'],
+  ['window-outline', 'window'],
 ])
 
-/** Inline glyph fragments verified against DSH 0.2.3-alpha.2 (4b399c39a6d1).
+/** Inline glyph fragments verified against DSH 0.3.0-rc.1 (bb6cdc38265d).
  * Shared contours are keyed by their distinguishing drawing, not the frame.
  * Full target SVGs, including inline controls, live in tests/fixtures. */
 const ICON_KEYS: ReadonlyArray<readonly [string, string]> = [
@@ -580,8 +614,8 @@ const ICON_KEYS: ReadonlyArray<readonly [string, string]> = [
   ['d="M2.6 2.1L5.4 4.9', 'change-blocked'],
   ['d="M4 5.1V10.9M12 10.4V9.6', 'change-draft'],
   ['d="M4.5 5.1V10.9M4.5 5.1C', 'change-merged'],
-  ['d="M4 5.1V10.9M12 10.9V8.6', 'change-closed'],
-  ['d="M12 10.9V6.6C12 5.5', 'change-open'],
+  ['d="M4 5.1V10.9M12 10.9V7.1', 'change-closed'],
+  ['d="M12 10.9V5.5C12 4.4', 'change-open'],
   ['d="M8 2.8A5.2 5.2 0 0 1 8 13.2Z"', 'loading'], // ForgeCheck pending
   ['d="M5.9 5.9L10.1 10.1', 'close-circle'], // ForgeCheck failure
   ['d="M5.5 8H10.5"', 'check-neutral'],
@@ -748,12 +782,6 @@ function matchIcon(html: string): string | null {
  * the host itself draws for tools.
  */
 function contextualName(svg: SVGElement, name: string): string {
-  // StateDot is also used by model fetches, approvals and management pages.
-  // Only explicit Todo/tool/terminal owners mean task execution; generic
-  // loading icons and plugin install/update steps remain hourglasses.
-  if (name === 'loading' && svg.getAttribute('data-state') === 'ongoing') {
-    return svg.closest("[data-testid='todo-panel'], [data-tool]:not([data-tool='ask_user_question']), [data-terminal]") !== null ? 'task-loading' : name
-  }
   if (name === 'pin') {
     return svg.querySelector(':scope > path')?.getAttribute('fill') === 'currentColor' ? 'pin-filled' : name
   }
@@ -769,8 +797,7 @@ function contextualName(svg: SVGElement, name: string): string {
  * The context meter's ring: a track circle plus a dashed progress circle. Its
  * class name is a CSS-module hash that moves with the host's build (path,
  * toolchain and content all feed it), so the drawing — not the class — is the
- * identity. StateDot also has two circles, but drives its arc from CSS rather
- * than the progress circle's stroke-dasharray attribute.
+ * identity.
  */
 function isUsageRing(svg: SVGElement): boolean {
   return svg.querySelectorAll('circle').length === 2
@@ -786,13 +813,29 @@ function resolveIconName(svg: SVGElement): string | null {
     return name === undefined || svg.querySelector(':scope > use')?.getAttribute('href') !== `#${id}`
       ? null : contextualName(svg, name)
   }
-  // StateDot loaders are separate from the primitive icon export table.
-  if (svg.getAttribute('data-state') === 'ongoing'
-    && svg.getAttribute('viewBox') === '0 0 24 24'
-    && svg.querySelectorAll('circle[cx="12"][cy="12"][r="9.5"]').length === 2) return contextualName(svg, 'loading')
+  // ListPanelGlyph shares its centre divider with DockSplit.
+  if (svg.hasAttribute('data-forge-list-panel')) return 'list-panel'
   if (isUsageRing(svg)) return 'usage'
   const matched = matchIcon(hostHtml(svg))
   return matched === null ? null : contextualName(svg, matched)
+}
+
+/**
+ * StateDot's ongoing loader: a track span beside a rotor span that holds two
+ * clipped arcs, all turned by compositor CSS. StateDot also marks model
+ * fetches, approvals and management pages, so only explicit Todo/tool/terminal/activity
+ * owners mean task execution; every other wait remains an hourglass.
+ */
+const STATE_DOT_LOADER = "span[data-state='ongoing'][aria-hidden='true']"
+const TASK_OWNERS = [
+  "[data-testid='todo-panel']", "[data-tool]:not([data-tool='ask_user_question'])", '[data-terminal]',
+  "[data-slot='conversation.session.panel.activity.item.status']",
+].join(', ')
+
+function isStateDotLoader(node: Element): boolean {
+  return node.matches(STATE_DOT_LOADER)
+    && node.querySelectorAll(':scope > span').length === 2
+    && node.querySelectorAll(':scope > span > span[data-side] > span').length === 2
 }
 
 /**
@@ -881,22 +924,30 @@ export function installOrcaIcons(body: HTMLElement): () => void {
   const usageObservers = new Map<Element, MutationObserver>()
   const iconArts = new Map<SVGElement, SVGGElement>()
   const htmlLoaders = new Map<HTMLElement, SVGElement>()
-  const loaderCandidates = 'span[class$="_spinner"]'
+  const loaderCandidates = `span[class$="_spinner"], ${STATE_DOT_LOADER}`
   const loaderSelector = [
     '[class$="_card"][title] > [class$="_icon"][aria-hidden="true"] > span[class$="_spinner"]',
     '[role="dialog"][aria-modal="true"] > [class$="_viewport"] > [role="status"] > span[class$="_spinner"][aria-hidden="true"]',
   ].join(',')
 
   const decorateLoader = (node: Element): void => {
-    if (!(node instanceof HTMLElement) || !node.matches(loaderSelector) || node.hasAttribute('data-orca-link-loader')) return
+    if (!(node instanceof HTMLElement)) return
+    const stateDot = isStateDotLoader(node)
+    if (!stateDot && !node.matches(loaderSelector)) return
+    const name = stateDot && node.closest(TASK_OWNERS) !== null ? 'task-loading' : 'loading'
+    const current = htmlLoaders.get(node)
+    // Redraw a retained loader that moved between a task and a waiting owner;
+    // a loader decorated by another activation stays that activation's.
+    if (current === undefined ? node.hasAttribute('data-orca-link-loader') : current.getAttribute(ICON_ATTRIBUTE) === name) return
+    current?.remove()
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     htmlLoaders.set(node, svg)
     node.setAttribute('data-orca-link-loader', '')
     svg.setAttribute('viewBox', '0 0 16 16')
     svg.setAttribute('aria-hidden', 'true')
     svg.setAttribute('data-orca-link-loader-art', '')
-    svg.setAttribute(ICON_ATTRIBUTE, 'loading')
-    svg.append(buildArt('loading', svg))
+    svg.setAttribute(ICON_ATTRIBUTE, name)
+    svg.append(buildArt(name, svg))
     node.append(svg)
   }
 

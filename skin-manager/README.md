@@ -1,6 +1,6 @@
 # DSH Skin Manager
 
-当前适配官方 `dsh-v0.2.3-alpha.2`（`4b399c39a6d1479cd84ca591b4d7c88e24d38a96`），管理请求使用 WebServer 的路由认证和 owner 身份参数；更早的宿主没有这套路由接口。
+当前适配官方 `dsh-v0.3.0-rc.1`（`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
 
 `skin-manager` 是常驻的通用皮肤管理模块。它在 DSH 设置页注册“皮肤管理”一级页面，并提供：
 
@@ -49,7 +49,6 @@ const dispose = exposeSkinCustomization({
   ],
   settings: [
     { key: 'artwork', group: 'artwork', type: 'boolean', label: '显示立绘', defaultValue: true },
-    { key: 'accent', group: 'appearance', type: 'color', label: '强调色', defaultValue: '#ff536f' },
     {
       key: 'accentTargets',
       group: 'artwork',
@@ -66,6 +65,7 @@ const dispose = exposeSkinCustomization({
       label: '定时隐藏立绘',
       defaultValue: { enabled: false, outside: 'visible', ranges: [] },
     },
+    { key: 'accent', group: 'appearance', type: 'color', label: '强调色', defaultValue: '#ff536f' },
   ],
   apply(state) {
     // state === null 时恢复本皮肤拥有的 DOM/CSS 状态。
@@ -74,9 +74,9 @@ const dispose = exposeSkinCustomization({
 })
 ```
 
-`visibleWhen` 按另一设置的当前值决定是否渲染依赖项；需要「同族开关任一开启即可」时用 `visibleWhen: { key, values, anyOf: [{ key, values }, …] }`，任一条目成立就渲染。`anyOf` 声明**必须**同时保留顶层的 `key`/`values`：只认识单键形式的管理器会直接读这两个字段，缺失时会读到 `undefined` 并在渲染卡片时抛错，而不是降级为常显。`legacyValue` 可在新键尚未写入时把旧键值映射为新默认值，用于无损拆分已有设置。`disabledWhen` 指向一个布尔设置，该设置开启时本项变灰并注明原因。`groups` 与 `group` 决定分组和组的顺序，依赖项（`visibleWhen` / `disabledWhen`）自动排在同组父项下方；旧版管理器忽略分组，按数组顺序平铺。分组、文案与控件选型的约定见 [`docs/skin-settings-guidelines.md`](../docs/skin-settings-guidelines.md)。复选组的值按声明中的 option 顺序保存为字符串数组。颜色设置由 manager 自绘带完整边框的色域、色相与 RGB 弹层，不依赖无法被页面样式控制的浏览器原生取色弹窗。
+使用 `visibleWhen.anyOf` 时，顶层的 `key` 和 `values` 也要对应其中一个条件，旧版管理器只读取这两个字段。完整类型见 [protocol.ts](src/protocol.ts)。
 
-皮肤必须持有并清理自己的 DOM、CSS、observer、listener 与 timer；管理器只处理声明、持久化和时间规则，不了解皮肤内部选择器。`exposeSkinCustomization()` 的返回值应注册到皮肤的 Cordis effect disposer。
+将返回的 `dispose` 注册到皮肤的 Cordis effect 中。
 
 ## 桌面图标
 

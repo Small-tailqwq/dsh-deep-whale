@@ -8,9 +8,12 @@ import { pathToFileURL } from 'node:url'
 
 const { values } = parseArgs({ options: {
   repo: { type: 'string', default: '.' }, source: { type: 'string' }, ref: { type: 'string' },
-  base: { type: 'string' }, output: { type: 'string' },
+  base: { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean', short: 'h' },
 } })
-if (!values.source) throw new Error('Use --source <official-dsh-checkout> [--repo <skin-repo>] [--ref <target>] [--base <baseline>] [--output <report.json>]')
+if (values.help || !values.source) {
+  console.log('Usage: node scripts/scan-host-icons.mjs --source <official-dsh-checkout> [--repo <skin-repo>] [--ref <target>] [--base <baseline>] [--output <report.json>]')
+  process.exit(values.help ? 0 : 2)
+}
 const repo = resolve(values.repo)
 const source = resolve(values.source)
 const skin = resolve(repo, 'orca-link')

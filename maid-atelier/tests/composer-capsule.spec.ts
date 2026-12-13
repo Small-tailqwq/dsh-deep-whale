@@ -4,7 +4,15 @@ import { installMaidComposerCapsule } from '../src/client/composer-capsule.ts'
 
 const MODE = 'data-maid-composer-mode'
 const CAPSULE = 'data-maid-composer-capsule'
+
 const EMBEDDED = 'data-maid-composer-embedded'
+
+function todoPanel() {
+  const panel = document.createElement('section')
+  panel.dataset.testid = 'todo-panel'
+  panel.innerHTML = '<div><button type="button" aria-expanded="false">展开 TODO</button></div>'
+  return { panel, toggle: panel.querySelector('button')! }
+}
 
 interface Fixture {
   root: HTMLElement
@@ -109,11 +117,9 @@ describe('maid composer empty-state capsule', () => {
     await nextMicrotask()
     expect(seat.hasAttribute(CAPSULE)).toBe(false)
     // Clicking transcript/todo content (an open popover excepted) re-arms.
-    const todo = document.createElement('button')
-    todo.dataset.testid = 'todo-toggle'
-    todo.textContent = '展开 TODO'
-    root.append(todo)
-    todo.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    const { panel, toggle } = todoPanel()
+    root.append(panel)
+    toggle.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
     await nextMicrotask()
     expect(seat.hasAttribute(CAPSULE)).toBe(true)
     dispose()
@@ -165,11 +171,11 @@ describe('maid composer empty-state capsule', () => {
     expect(seat.hasAttribute(CAPSULE)).toBe(true)
     // Todo/goal/queue panels are rendered near or even inside the seat; only
     // the pill card itself may steal focus.
-    const queue = document.createElement('button')
-    queue.dataset.testid = 'queue-item'
-    queue.textContent = '展开队列消息'
+    const queue = document.createElement('div')
+    queue.dataset.queueDock = ''
+    queue.innerHTML = '<div><button type="button" aria-expanded="false" aria-controls="queue">展开队列消息</button><ul id="queue" hidden></ul></div>'
     seat.append(queue)
-    queue.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    queue.querySelector('button')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(document.activeElement).not.toBe(input)
     expect(seat.hasAttribute(CAPSULE)).toBe(true)
     // clicking the pill card still expands
@@ -181,14 +187,12 @@ describe('maid composer empty-state capsule', () => {
   it('does not expand when clicking todo content outside the seat', () => {
     const { root, scrollport, seat, input, dispose } = mount()
     expect(seat.hasAttribute(CAPSULE)).toBe(true)
-    const todo = document.createElement('button')
-    todo.dataset.testid = 'todo-toggle'
-    todo.textContent = '展开 TODO'
-    scrollport.insertBefore(todo, seat)
+    const { panel, toggle: todo } = todoPanel()
+    scrollport.insertBefore(panel, seat)
     todo.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(document.activeElement).not.toBe(input)
     expect(seat.hasAttribute(CAPSULE)).toBe(true)
-    root.append(todo)
+    root.append(panel)
     todo.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     expect(document.activeElement).not.toBe(input)
     expect(seat.hasAttribute(CAPSULE)).toBe(true)

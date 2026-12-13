@@ -27,6 +27,7 @@ function mount(): Fixture {
   column.className = 'pI_x6G_sidebarCol'
   const toggle = document.createElement('button')
   toggle.type = 'button'
+  toggle.setAttribute('data-sidebar-toggle', '')
   toggle.className = 'hHd-Xa_iconButton hHd-Xa_toggle'
   const row = document.createElement('div')
   row.dataset.maidSessionRow = ''
@@ -126,12 +127,49 @@ describe('Maid Atelier mobile drawer auto-close', () => {
     fixture.frame.removeAttribute('data-sidebar-collapsed')
     const toggleClick = vi.spyOn(fixture.toggle, 'click')
 
+    const drawer = document.createElement('div')
+    drawer.setAttribute('role', 'dialog')
+    drawer.setAttribute('data-shortcut-modal', 'sidebar')
+    drawer.setAttribute('aria-modal', 'true')
+    fixture.column.append(drawer)
+    drawer.append(fixture.toggle, fixture.row)
+
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     fixture.row.prepend(icon)
     icon.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await settle()
 
     expect(toggleClick).toHaveBeenCalledTimes(1)
+    fixture.dispose()
+  })
+
+  it('leaves the native mask click to AppFrame while SidebarRoot is modal', () => {
+    const fixture = mount()
+    setColumnWidth(fixture.column, 301)
+    const mask = document.createElement('div')
+    mask.setAttribute('data-sidebar-mask', '')
+    fixture.frame.prepend(mask)
+    fixture.column.setAttribute('role', 'dialog')
+    fixture.column.setAttribute('data-shortcut-modal', 'sidebar')
+    fixture.column.setAttribute('aria-modal', 'true')
+    const toggle = vi.spyOn(fixture.toggle, 'click')
+    const dismiss = vi.fn()
+    mask.addEventListener('click', dismiss)
+    pointerDown(mask)
+    click(mask)
+    expect(dismiss).toHaveBeenCalledTimes(1)
+    expect(toggle).not.toHaveBeenCalled()
+    fixture.dispose()
+  })
+
+  it('does not reopen a drawer already closed by host navigation', async () => {
+    const fixture = mount()
+    setColumnWidth(fixture.column, 301)
+    const toggle = vi.spyOn(fixture.toggle, 'click')
+    fixture.row.click()
+    fixture.frame.setAttribute('data-sidebar-collapsed', '')
+    await settle()
+    expect(toggle).not.toHaveBeenCalled()
     fixture.dispose()
   })
 

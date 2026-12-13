@@ -19,27 +19,45 @@ const TOOLTIP_SELECTOR = "[role='tooltip']"
 const DIALOG_SELECTOR = "dialog, [role='dialog'], [role='alertdialog']"
 const CORDIS_PANEL_SELECTOR = '[data-cordis-panel]'
 
-function mark(element: Element, attribute: string, on: boolean): void {
-  if (element.hasAttribute(attribute) !== on) element.toggleAttribute(attribute, on)
-}
-
-/** Tag the sidebar root, and the root's children, that hold a tooltip, dialog or cordis panel. */
-export function syncOrcaSidebarCarriers(root: ParentNode = document): void {
-  for (const pane of root.querySelectorAll(SIDEBAR_ROOT_SELECTOR)) {
-    mark(pane, ORCA_CARRIER_MARKS.tooltipRoot, pane.querySelector(TOOLTIP_SELECTOR) !== null)
-    mark(pane, ORCA_CARRIER_MARKS.dialogRoot, pane.querySelector(DIALOG_SELECTOR) !== null)
-    for (const child of pane.children) {
-      mark(child, ORCA_CARRIER_MARKS.tooltip, child.querySelector(TOOLTIP_SELECTOR) !== null)
-      mark(child, ORCA_CARRIER_MARKS.dialog, child.querySelector(DIALOG_SELECTOR) !== null)
-      mark(child, ORCA_CARRIER_MARKS.cordis, child.querySelector(CORDIS_PANEL_SELECTOR) !== null)
+/** Keep handles to marked nodes since the host can detach a whole sidebar at once. */
+export function createOrcaSidebarCarriers(root: ParentNode) {
+  const owned = new Map<Element, Set<string>>()
+  const reconcile = (wanted: Map<Element, Set<string>>) => {
+    for (const [element, attributes] of owned) {
+      for (const name of attributes) {
+        if (wanted.get(element)?.has(name)) continue
+        if (element.getAttribute(name) === '') element.removeAttribute(name)
+        attributes.delete(name)
+      }
+      if (!attributes.size) owned.delete(element)
+    }
+    for (const [element, attributes] of wanted) {
+      for (const name of attributes) {
+        if (element.hasAttribute(name)) continue
+        const marks = owned.get(element) ?? new Set<string>()
+        owned.set(element, marks.add(name))
+        element.setAttribute(name, '')
+      }
     }
   }
-}
 
-export function clearOrcaSidebarCarriers(root: ParentNode = document): void {
-  const attributes = Object.values(ORCA_CARRIER_MARKS)
-  const selector = attributes.map(attribute => `[${attribute}]`).join(', ')
-  for (const element of root.querySelectorAll(selector)) {
-    for (const attribute of attributes) element.removeAttribute(attribute)
+  const synchronize = () => {
+    const wanted = new Map<Element, Set<string>>()
+    const mark = (element: Element, attribute: string, selector: string) => {
+      if (!element.querySelector(selector)) return
+      const marks = wanted.get(element) ?? new Set<string>()
+      wanted.set(element, marks.add(attribute))
+    }
+    for (const pane of root.querySelectorAll(SIDEBAR_ROOT_SELECTOR)) {
+      mark(pane, ORCA_CARRIER_MARKS.tooltipRoot, TOOLTIP_SELECTOR)
+      mark(pane, ORCA_CARRIER_MARKS.dialogRoot, DIALOG_SELECTOR)
+      for (const child of pane.children) {
+        mark(child, ORCA_CARRIER_MARKS.tooltip, TOOLTIP_SELECTOR)
+        mark(child, ORCA_CARRIER_MARKS.dialog, DIALOG_SELECTOR)
+        mark(child, ORCA_CARRIER_MARKS.cordis, CORDIS_PANEL_SELECTOR)
+      }
+    }
+    reconcile(wanted)
   }
+  return { synchronize, dispose: () => reconcile(new Map()) }
 }

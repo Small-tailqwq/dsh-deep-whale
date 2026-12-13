@@ -16,20 +16,41 @@ afterEach(() => {
   document.body.removeAttribute('data-ds-dark-theme')
 })
 
+// Every registered turn-tail row renders inside a display: contents
+// `[data-slot-item]` root, which stays in place even when the row renders nothing.
+function turnTail(...rows: (HTMLElement | null)[]): HTMLElement {
+  document.body.setAttribute('data-dsh-maid-atelier', '')
+  const style = document.createElement('style')
+  style.textContent = rules
+  document.head.append(style)
+  const slot = document.createElement('div')
+  slot.dataset.slot = 'conversation.chat.turnTail'
+  slot.style.display = 'contents'
+  for (const row of rows) {
+    const item = document.createElement('div')
+    item.setAttribute('data-slot-item', '')
+    item.style.display = 'contents'
+    if (row !== null) item.append(row)
+    slot.append(item)
+  }
+  document.body.append(slot)
+  return slot
+}
+
 describe('turn-tail reading surface', () => {
-  it.each([false, true])('keeps delivered cards full width without trapping fixed overlays (dark=%s)', dark => {
-    document.body.setAttribute('data-dsh-maid-atelier', '')
+  it.each([false, true])('paints nothing when every row renders nothing (dark=%s)', dark => {
     document.body.toggleAttribute('data-ds-dark-theme', dark)
-    const style = document.createElement('style')
-    style.textContent = rules
-    document.head.append(style)
-    const slot = document.createElement('div')
-    slot.dataset.slot = 'conversation.chat.turnTail'
+    const surface = getComputedStyle(turnTail(null, null))
+    expect(surface.display).toBe('contents')
+    expect(surface.backgroundColor).toMatch(/^(?:rgba\(0, 0, 0, 0\)|transparent)?$/)
+  })
+
+  it.each([false, true])('keeps delivered cards full width without trapping fixed overlays (dark=%s)', dark => {
+    document.body.toggleAttribute('data-ds-dark-theme', dark)
     const delivery = document.createElement('div')
     delivery.style.containerType = 'inline-size'
     delivery.textContent = 'Delivered report'
-    slot.append(delivery)
-    document.body.append(slot)
+    const slot = turnTail(null, delivery)
 
     const surface = getComputedStyle(slot)
     expect(surface.display).toBe('flex')
