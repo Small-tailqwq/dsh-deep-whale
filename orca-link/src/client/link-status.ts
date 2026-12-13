@@ -54,7 +54,14 @@ function lastFlowRow(flow: HTMLElement, skipTail = false): HTMLElement | null {
   return null
 }
 
-function resolveStatus(root: HTMLElement | null): LinkStatus {
+function hasVisiblePlanPreview(body: HTMLElement): boolean {
+  for (const preview of body.querySelectorAll<HTMLElement>('[data-plan-preview]')) {
+    if (preview.closest('[hidden]') === null) return true
+  }
+  return false
+}
+
+function resolveStatus(body: HTMLElement, root: HTMLElement | null): LinkStatus {
   if (root === null) return 'standby'
   const phase = root.dataset.phase ?? ''
   if (phase === 'hero') return 'standby'
@@ -66,19 +73,32 @@ function resolveStatus(root: HTMLElement | null): LinkStatus {
   if (root.querySelector('[data-question-key]') !== null) return 'input'
 
   const input = root.querySelector<HTMLElement>('[data-composer-input][data-phase]')
-  if (input?.dataset.phase === 'submitting' || input?.dataset.phase === 'adjudicating') return 'syncing'
+  if (
+    input?.dataset.phase === 'submitting'
+    || input?.dataset.phase === 'adjudicating'
+    || input?.dataset.phase === 'sending'
+  ) return 'syncing'
   if (
     root.querySelector("svg[data-orca-link-icon='stop']") !== null
-    || root.querySelector("[data-state='running']") !== null
+    || root.querySelector("[data-state='running'], [data-state='preparing'], [data-workflow-run][data-run-status='running']") !== null
   ) return 'working'
   if (input?.getAttribute('aria-disabled') === 'true') return 'offline'
 
   const flow = root.querySelector<HTMLElement>('[data-chat-flow]')
-  if (flow === null) return 'ready'
-  const tail = lastFlowRow(flow)
-  const meaningful = lastFlowRow(flow, true)
-  if (meaningful !== null && meaningful.querySelector("[data-state='error'], [data-state='interrupted']") !== null) return 'fault'
-  if (tail?.dataset.chatFlowKind === 'turn-tail') return 'complete'
+  if (flow !== null) {
+    const tail = lastFlowRow(flow)
+    const meaningful = lastFlowRow(flow, true)
+    if (
+      meaningful !== null && (
+        meaningful.dataset.chatFlowKind === 'turn-error'
+        || meaningful.querySelector("[data-state='error'], [data-state='stopped'], [data-state='interrupted']") !== null
+      )
+    ) return 'fault'
+    if (hasVisiblePlanPreview(body)) return 'review'
+    if (tail?.dataset.chatFlowKind === 'turn-tail') return 'complete'
+    return 'ready'
+  }
+  if (hasVisiblePlanPreview(body)) return 'review'
   return 'ready'
 }
 
@@ -91,7 +111,7 @@ export function installOrcaLinkStatus(body: HTMLElement): () => void {
   const originalBodyStatus = body.getAttribute('data-orca-link-status')
 
   const synchronize = (): void => {
-    const status = resolveStatus(conversationRoot(body))
+    const status = resolveStatus(body, conversationRoot(body))
     if (body.dataset.orcaLinkStatus !== status) body.dataset.orcaLinkStatus = status
     const chip = body.querySelector<HTMLElement>(SIGNAL_SELECTOR)
     if (chip === null) return
@@ -128,8 +148,10 @@ export function installOrcaLinkStatus(body: HTMLElement): () => void {
       'aria-selected',
       'data-phase',
       'data-state',
+      'data-run-status',
       'data-orca-link-icon',
       'aria-disabled',
+      'hidden',
     ],
   })
   synchronize()

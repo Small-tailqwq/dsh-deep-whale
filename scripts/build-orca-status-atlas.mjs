@@ -13,20 +13,37 @@ const syncingBlinkCels = [0, 0, 0, 1, 3, 1, 0, 0]
 const eyeMotion = new Set(['standby', 'review', 'offline'])
 const inputCell = 444
 const cell = 256
-const drawing = 224
+const drawing = 236
 const padding = (cell - drawing) / 2
-// The input gesture moves its hand, not its seated knees. These offsets were
-// fitted to the neutral stocking/strap contour after whole-pose registration.
-const inputLegAdjustments = [
-  { x: 0, y: 0, scale: 1 },
-  { x: -8, y: 2, scale: 1.02 },
-  { x: -8, y: 2, scale: 1.02 },
-  { x: -9, y: 2, scale: 1.02 },
-  { x: -9, y: 2, scale: 1.02 },
-  { x: -10, y: 4, scale: 1.04 },
-  { x: -9, y: 4, scale: 1.04 },
-  { x: -9, y: 4, scale: 1.04 },
-]
+// Crisp static minimalist desk-edge polyline in registration (444x444) space,
+// composited behind each registered frame so thin ink never flickers or drops.
+const deskEdgeSvg = Buffer.from(
+  `<svg width="${inputCell}" height="${inputCell}" xmlns="http://www.w3.org/2000/svg">`
+  + `<polyline points="208,414 345.5,250.5 406,250.5" fill="none" stroke="#1e2229" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="miter"/>`
+  + `</svg>`
+)
+
+async function applyCrispDeskEdge(png) {
+  // Clear faint/shifted partial line remnants in the two empty background strips
+  // around the desk edge before laying the canonical vector polyline underneath.
+  const pixels = await sharp(png).ensureAlpha().raw().toBuffer()
+  for (let y = 240; y <= 258; y++) {
+    for (let x = 334; x <= 416; x++) {
+      const i = (y * inputCell + x) * 4
+      pixels[i] = pixels[i + 1] = pixels[i + 2] = pixels[i + 3] = 0
+    }
+  }
+  for (let y = 398; y <= 424; y++) {
+    for (let x = 196; x <= 226; x++) {
+      const i = (y * inputCell + x) * 4
+      pixels[i] = pixels[i + 1] = pixels[i + 2] = pixels[i + 3] = 0
+    }
+  }
+  return sharp(pixels, { raw: { width: inputCell, height: inputCell, channels: 4 } })
+    .composite([{ input: deskEdgeSvg, blend: 'dest-over' }])
+    .png()
+    .toBuffer()
+}
 
 async function readCells(name) {
   const path = `${source}/${name}.png`
@@ -75,10 +92,27 @@ function registrationSamples(pixels, status) {
   const samples = []
   for (let y = 0; y < inputCell; y += 4) {
     for (let x = 0; x < inputCell; x += 4) {
-      const head = x >= 65 && x < 335 && y < 270
-      const tail = status === 'working' && x < 160 && y > 285
-      if ((!head && !tail) || (x > 205 && x < 295 && y > 145 && y < 222)) continue
-      if (status === 'fault' && y >= 145) continue
+      const eyeAndMouth = x >= 216 && x <= 290 && y >= 136 && y <= 212
+      const upperHead = x >= 120 && x <= 310 && y >= 24 && y <= 216 && !eyeAndMouth
+      const crownOnly = x >= 120 && x <= 300 && y >= 24 && y < 126
+      const tailAndSkirt = x >= 28 && x <= 248 && y >= 268 && y <= 405
+      const keyboardLower = x >= 300 && x <= 415 && y >= 290 && y <= 345
+
+      let keep = false
+      if (eyeMotion.has(status)) {
+        // Eye-only statuses composite just the eye box onto neutral; lock strictly to head silhouette.
+        keep = upperHead
+      } else if (status === 'complete') {
+        // Complete nods the head slightly while locking skirt, desk-line, tail and devices.
+        keep = tailAndSkirt || keyboardLower
+      } else if (status === 'fault') {
+        // Fault raises the near right hand to the temple; anchor to crown, tail, skirt and desk-line.
+        keep = crownOnly || tailAndSkirt || keyboardLower
+      } else {
+        // Working, approval and input keep head, tail, skirt and desk-line locked.
+        keep = upperHead || tailAndSkirt
+      }
+      if (!keep) continue
       const i = (y * inputCell + x) * 4
       samples.push([x, y, pixels[i + 3], pixels[i] * pixels[i + 3] / 255])
     }
@@ -136,7 +170,7 @@ async function transformFrame(frame, transform, neutral) {
   const output = neutral === undefined ? Buffer.alloc(inputCell * inputCell * 4) : Buffer.from(neutral.pixels)
   for (let y = 0; y < inputCell; y++) {
     for (let x = 0; x < inputCell; x++) {
-      const weight = neutral === undefined ? 1 : softRect(x, y, 218, 157, 63, 54, 5)
+      const weight = neutral === undefined ? 1 : softRect(x, y, 220, 144, 54, 48, 5)
       if (weight === 0) continue
       const i = (y * inputCell + x) * 4
       const sample = samplePixel(frame.pixels, (x - transform.x) / transform.scale, (y - transform.y) / transform.scale)
@@ -145,38 +179,6 @@ async function transformFrame(frame, transform, neutral) {
       for (let c = 0; c < 3; c++) output[i + c] = alpha === 0 ? 0
         : Math.round(((neutral?.pixels[i + c] ?? 0) * baseAlpha * (1 - weight) + sample[c] * weight) / alpha)
       output[i + 3] = Math.round(alpha)
-    }
-  }
-  return sharp(output, { raw: { width: inputCell, height: inputCell, channels: 4 } }).png().toBuffer()
-}
-
-function smoothStep(start, end, value) {
-  const t = Math.max(0, Math.min(1, (value - start) / (end - start)))
-  return t * t * (3 - 2 * t)
-}
-
-async function anchorInputLegs(png, column) {
-  const adjustment = inputLegAdjustments[column]
-  const pixels = await sharp(png).ensureAlpha().raw().toBuffer()
-  const output = Buffer.from(pixels)
-  for (let y = 358; y < 438; y++) {
-    for (let x = 165; x < 300; x++) {
-      let weight = smoothStep(358, 386, y) * smoothStep(165, 178, x)
-        * (1 - smoothStep(284, 298, x)) * (1 - smoothStep(431, 438, y))
-      // The near sleeve occludes the knee during lift-off. Keep it in place.
-      if (column === 1) weight *= smoothStep(386, 397, y)
-        + (1 - smoothStep(216, 227, x)) * (1 - smoothStep(386, 397, y))
-      if (column === 2) weight *= smoothStep(365, 383, y)
-        + (1 - smoothStep(218, 230, x)) * (1 - smoothStep(365, 383, y))
-      if (weight === 0) continue
-      const sx = x + ((x - 220 - adjustment.x) / adjustment.scale + 220 - x) * weight
-      const sy = y + ((y - 405 - adjustment.y) / adjustment.scale + 405 - y) * weight
-      // Deform one complete source contour, rather than blend two silhouettes
-      // or graft a rectangle from another cel through a hand or device.
-      const sample = samplePixel(pixels, sx, sy)
-      const i = (y * inputCell + x) * 4
-      output[i + 3] = Math.round(sample[3])
-      for (let c = 0; c < 3; c++) output[i + c] = sample[3] === 0 ? 0 : Math.round(sample[c] / sample[3])
     }
   }
   return sharp(output, { raw: { width: inputCell, height: inputCell, channels: 4 } }).png().toBuffer()
@@ -214,7 +216,7 @@ for (const [row, status] of statuses.entries()) {
       // A hand, device and body contour stay in the same complete source drawing.
       if (frame !== neutral) png = await transformFrame(frame, transform, eyeMotion.has(status) ? neutral : undefined)
     }
-    if (status === 'input' && column !== 0) png = await anchorInputLegs(png, column)
+    if (status !== 'syncing') png = await applyCrispDeskEdge(png)
     if (status === 'standby') standbyFrames.push({ png, transform: registrations[status][column] })
     offsets[status].push([offset.x, offset.y])
     layers.push({
@@ -243,6 +245,5 @@ const art = await readFile(artPath, 'utf8')
 await writeFile(artPath, art.replace(/(ORCA_LINK_STATUS_ATLAS = skinAssetUrl\(')[a-f0-9]{64}\.(?:png|webp)('\))/, `$1${filename}$2`))
 await writeFile(`${source}/alignment.json`, JSON.stringify({ cell, drawing, registrationCell: inputCell, offsets, registrations,
   derivedFrames: { syncing: { source: 'standby', columns: syncingBlinkCels } },
-  inputLegAdjustments: { registrationCell: inputCell, anchor: [220, 405], columns: inputLegAdjustments },
 }, null, 2) + '\n')
 console.log(`ORCA status atlas: ${filename} (${cell * 8} x ${cell * 10}, ${atlas.length} bytes)`)

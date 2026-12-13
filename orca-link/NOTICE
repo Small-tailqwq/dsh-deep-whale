@@ -17,9 +17,10 @@ author in the chain is credited:
    The skin scenes, status-character atlas and UI assets derived from 上善's
    original character design.
 
-   The right-facing, right-handed status-character cels were redrawn with
-   OpenAI ImageGen from the original character reference supplied by the
-   maintainer. Their source sheets and prompts are retained in
+   The right-facing, right-handed status-character cels (with a minimalist
+   diagonal desk-edge occlusion line) were redrawn with Google Nano Banana
+   (Gemini image generation) from the original character references supplied
+   by the maintainer. Their source sheets and prompts are retained in
    assets/source/status-character/; scripts/build-orca-status-atlas.mjs packs
    them into the runtime atlas. These derivatives retain the attribution and
    CC BY-NC-SA 4.0 terms above.
