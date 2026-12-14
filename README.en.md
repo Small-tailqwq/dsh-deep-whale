@@ -41,9 +41,9 @@ Click an image for the full size.
 
    | Plugin | npm package name |
    |---|---|
-   | [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.1` |
-   | [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1` |
-   | [Skin Manager](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1` |
+   | [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2` |
+   | [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2` |
+   | [Skin Manager](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2` |
 
 2. With **one skin**, the manager is optional; without it, the customization panel, graphical version-compatibility approval and automatic management of mutual exclusion between skins are unavailable. With **multiple skins, install and keep the manager enabled** to prevent them from running together and breaking the layout. Once installed, keep the manager enabled even with one skin. Enable the plugins when prompted after installation, then **restart DSH once**.
 3. If you installed Skin Manager, open **Settings → Skins** after restarting. If the first start still shows the official UI, select the skin you want to enable there.
@@ -56,7 +56,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-With its default configuration, DSH's bundled pnpm 11.7.0 prefers npm versions published at least 24 hours ago. To install a specific new release immediately, enter `package-name@^version` in the same **Add plugin** field, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.1` (without a command prefix). This explicit `add` installs the new release and records its exact version in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`, while keeping the dependency as a caret range. This behavior describes the bundled version and default configuration; other pnpm versions or custom policies may differ. GitHub sources are not subject to this npm package-age check.
+With its default configuration, DSH's bundled pnpm 11.7.0 prefers npm versions published at least 24 hours ago. To install a specific new release immediately, enter `package-name@^version` in the same **Add plugin** field, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2` (without a command prefix). This explicit `add` installs the new release and records its exact version in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`, while keeping the dependency as a caret range. This behavior describes the bundled version and default configuration; other pnpm versions or custom policies may differ. GitHub sources are not subject to this npm package-age check.
 
 The desktop app manages its own `desktop` profile; you do not need to set up a `dsh` command. The `web` commands below do not install skins into the desktop app.
 
@@ -78,12 +78,12 @@ If you're not sure, pick npm. Copy the command for your shell and run it — no 
 
 ```sh
 # Linux / macOS / WSL
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
 ```
 
 ```powershell
 # PowerShell
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.1'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
 ```
 
 **Install from GitHub**
@@ -127,7 +127,7 @@ This works for both sources: npm installs move to the newest release, GitHub ins
 With its default configuration, DSH's bundled pnpm 11.7.0 prefers npm versions published at least 24 hours ago, so `update` may stay on an older release. To install a specific new release immediately, explicitly `add` it with `@^<version>` after the package name: pnpm installs it and records its exact version in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`, while keeping the dependency as a caret range. Other pnpm versions or custom policies may differ. Version numbers are listed under [Releases](https://github.com/Small-tailqwq/dsh-deep-whale/releases):
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2'
 ```
 
 Keep the `^`: without it the package is pinned to that exact version and later `update` runs won't upgrade it.
@@ -136,7 +136,7 @@ Keep the `^`: without it the package is pinned to that exact version and later `
 
 **The skin disappeared after upgrading DSH**
 
-Each skin declares its supported DSH version range (currently 0.3.0-rc.1 through the stable 0.3.0 release). When DSH moves ahead of a skin, DSH disables the skin and falls back to the official UI, so an outdated skin can't hide controls such as the input box.
+Each skin declares its supported DSH version range (currently 0.3.0-rc.2 through the stable 0.3.0 release). When DSH moves ahead of a skin, DSH disables the skin and falls back to the official UI, so an outdated skin can't hide controls such as the input box.
 
 Update the skins first. If no update is out yet and you'd like to keep using the old skin, open **Settings → Skins**: the disabled skin shows “Not declared for DSH x.y.z; disabled automatically”. Click **Switch** and confirm. This approval covers only the current skin version and DSH version and is checked again when either changes; you can switch back to **Official Default** at any time.
 

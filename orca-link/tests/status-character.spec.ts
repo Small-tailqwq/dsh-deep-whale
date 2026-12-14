@@ -112,7 +112,7 @@ describe('ORCA LINK status character', () => {
     expect(document.querySelector('[data-orca-link-character]')).toBeNull()
   })
 
-  it('tracks DSH 0.3.0-rc.1 sending, preparing, stopped, turn-error, workflow-run, and plan-preview signals', async () => {
+  it('tracks DSH 0.3.0-rc.2 sending, preparing, stopped, turn-error, workflow-run, and plan-preview signals', async () => {
     document.body.innerHTML = `
       <div data-phase="active">
         <div data-conversation-scroll>
@@ -144,7 +144,7 @@ describe('ORCA LINK status character', () => {
     await flush()
     expect(document.body.dataset.orcaLinkStatus).toBe('working')
 
-    // Stopped tool (0.2.x/0.3.0-rc.1 manual abort) maps to fault even with a turn-tail.
+    // Stopped tool (0.2.x/0.3.0-rc.2 manual abort) maps to fault even with a turn-tail.
     flow.innerHTML = `
       <div data-chat-flow-kind="assistant-step"><div data-tool="bash" data-state="stopped"></div></div>
       <div data-chat-flow-kind="turn-tail"></div>

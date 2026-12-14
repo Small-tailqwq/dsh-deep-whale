@@ -49,7 +49,8 @@ describe('preset plugin icons', () => {
       <li data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"><div class="host_cardHead"><span class="host_cardIcon" id="voice"><img src="/voice.svg"></span></div></li>
       <li data-plugin-package="@deepseek-ai/dsh-deepseek-chat-import"><div class="host_cardHead"><span class="host_cardIcon" id="chat-import"><img src="/chat-import.svg"></span></div></li>
       <li data-plugin-package="@deepseek-ai/dsh-timeline"><div class="host_cardHead"><span class="host_cardIcon" id="timeline"><img src="/timeline.svg"></span></div></li>
-      <div data-plugin-detail="@deepseek-ai/dsh-cua-bundle"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="cua"><img src="/cua.svg"></span></div></div></div>
+      <li data-plugin-item="ui-cua"><div class="host_cardHead"><span class="host_cardIcon" id="cua-card"><img src="/cua.svg"></span></div></li>
+      <div data-plugin-item-detail="ui-cua"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="cua"><img src="/cua.svg"></span></div></div></div>
       <div data-plugin-detail="@deepseek-ai/dsh-subagent-codex"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="codex"><img src="/codex.svg"></span></div></div>
         <li data-plugin-package="third-party"><div class="host_cardHead"><span class="host_cardIcon" id="nested"><svg></svg></span></div></li>
       </div>
@@ -76,7 +77,7 @@ describe('preset plugin icons', () => {
     cleanups.push(() => definition.apply(null))
     definition.apply(enabled)
     const rules = [...skinStyle.sheet!.cssRules] as CSSStyleRule[]
-    for (const id of ['shell', 'voice', 'chat-import', 'timeline', 'cua', 'codex', 'search', 'market-default', 'market-detail']) {
+    for (const id of ['shell', 'voice', 'chat-import', 'timeline', 'cua-card', 'cua', 'codex', 'search', 'market-default', 'market-detail']) {
       const target = document.getElementById(id)!
       expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(true)
     }
@@ -111,6 +112,35 @@ describe('preset plugin icons', () => {
         const value = matched[0]!.style.getPropertyValue('--dsh-preset-plugin-icon')
         expect(value.replace(/\\([()])/g, '$1'), pkg).toContain(encodeURIComponent(svg))
       }
+    }
+  })
+
+  it.each(['maid-atelier', 'orca-link'])('applies %s computer-use artwork and hides native img on built-in ui-cua card and detail', skin => {
+    const root = resolve('..', skin)
+    const style = document.createElement('style')
+    style.textContent = readFileSync(join(root, 'src/client/plugin-icons.generated.module.css'), 'utf8')
+    document.head.append(style)
+    const attr = JSON.parse(readFileSync(join(root, 'skin.json'), 'utf8')).bodyAttr
+    document.body.setAttribute(attr, '')
+    cleanups.push(() => { style.remove(); document.body.removeAttribute(attr) })
+    document.body.innerHTML = `
+      <li data-plugin-item="ui-cua"><div class="x_cardHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></li>
+      <div data-plugin-item-detail="ui-cua"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></div></div>`
+    const rules = [...style.sheet!.cssRules] as CSSStyleRule[]
+    const svg = readFileSync(join(root, 'assets/plugin-icons/computer-use.svg'), 'utf8')
+    const css = readFileSync(join(root, 'src/client/plugin-icons.generated.module.css'), 'utf8')
+    const rawMatch = css.match(/data-plugin-item="ui-cua"[^\n]+url\("data:image\/svg\+xml,([^"\n]+)"\)/)
+    expect(rawMatch).not.toBeNull()
+    expect(decodeURIComponent(rawMatch![1]!)).toBe(svg)
+    const icons = document.querySelectorAll('.x_cardIcon')
+    expect(icons).toHaveLength(2)
+    for (const icon of icons) {
+      const img = icon.querySelector('img')!
+      const matched = rules.filter(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && icon.matches(rule.selectorText))
+      expect(matched).toHaveLength(1)
+      const value = matched[0]!.style.getPropertyValue('--dsh-preset-plugin-icon')
+      expect(value.replace(/\\([()])/g, '$1')).toContain(encodeURIComponent(svg))
+      expect(rules.some(rule => rule.style.getPropertyValue('visibility') && img.matches(rule.selectorText))).toBe(true)
     }
   })
 
