@@ -2764,7 +2764,10 @@ body[data-dsh-orca-link] [data-slot='sidebar'] [data-orca-workspace-overflow] > 
   pointer-events: none;
 }
 
+/* The host paints its check and indeterminate dash over the input's own
+   state fill. Keep both field backgrounds off that input, including on focus. */
 body[data-dsh-orca-link] :where(input, textarea, select):not(
+    [type='checkbox'],
     [data-slot='conversation.input.left'] *,
     [data-slot='conversation.input.right'] *,
     [data-slot='sidebar.footer.action'] *,
@@ -2776,7 +2779,7 @@ body[data-dsh-orca-link] :where(input, textarea, select):not(
   caret-color: var(--orca-blue);
 }
 
-body[data-dsh-orca-link] [data-composer-card] :is(input, textarea, [data-composer-input]) {
+body[data-dsh-orca-link] [data-composer-card] :is(input:not(:where([type='checkbox'])), textarea, [data-composer-input]) {
   background-color: transparent;
 }
 
@@ -2797,6 +2800,7 @@ body[data-dsh-orca-link] :where(input, textarea):not(
 }
 
 body[data-dsh-orca-link] :where(input, textarea, select):focus:not(
+    [type='checkbox'],
     [data-slot='conversation.input.left'] *,
     [data-slot='conversation.input.right'] *,
     [data-slot='sidebar.footer.action'] *,

@@ -69,6 +69,33 @@ afterEach(async () => {
 const settleLinkStatus = (): Promise<void> => new Promise(resolve => { setTimeout(resolve, 140) })
 
 describe('Orca Link skin apply', () => {
+  it('leaves the risk checkbox fill to the host even while focused (#267)', () => {
+    document.body.setAttribute('data-dsh-orca-link', '')
+    document.body.innerHTML = `<div role="dialog">
+      <label class="fixture_checkbox"><span><input type="checkbox"><span class="fixture_mark"></span></span></label>
+      <input type="text">
+    </div>`
+    const checkbox = document.querySelector<HTMLInputElement>('input[type=checkbox]')!
+    const field = document.querySelector<HTMLInputElement>('input[type=text]')!
+    const fills = [...CSS.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, selector, body]) => selector!.includes('input') && /background-color: var\(--dsw-(specific-input-major|input-solid)\)/.test(body!))
+      .map(([, selector]) => selector!.trim())
+    const matching = (input: HTMLInputElement) => fills.filter(selector => input.matches(selector))
+    try {
+      expect(matching(field)).toHaveLength(1)
+      checkbox.click()
+      expect(matching(checkbox)).toEqual([])
+      checkbox.focus()
+      expect(matching(checkbox)).toEqual([])
+      checkbox.indeterminate = true
+      expect(matching(checkbox)).toEqual([])
+      field.focus()
+      expect(matching(field)).toHaveLength(2)
+    } finally {
+      document.body.removeAttribute('data-dsh-orca-link')
+    }
+  })
+
   it('leaves reply table scrollbars and hover geometry to AssistantMarkdown', () => {
     expect(CSS).not.toContain(':global(.md-table-wide)')
   })
