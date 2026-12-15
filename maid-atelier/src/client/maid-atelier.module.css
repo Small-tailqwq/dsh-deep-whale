@@ -760,6 +760,16 @@ body[data-dsh-maid-atelier] [class*='sidebarCol'] > div {
     inset -8px 0 18px rgba(0, 0, 0, 0.26);
 }
 
+/* RC2 sets the menu token directly on the macOS body in both themes.
+   Keep the opaque layer for menus over a foreign shell's navy header. */
+html[data-platform='darwin'] body[data-dsh-maid-atelier]:not([data-maid-shell='foreign']) {
+  --dsw-specific-menu: var(--dsw-alias-bg-layer-3);
+}
+
+html[data-platform='darwin'] body[data-dsh-maid-atelier][data-maid-shell='foreign'] {
+  --dsw-specific-menu: var(--dsw-alias-bg-layer-1);
+}
+
 /* macOS desktop clears SidebarRoot's fill and swaps the column's for a
    translucent vibrancy tint. The maid sidebar is an opaque navy panel, and
    the root fill is what veils the sidebar mascot into a watermark; without
@@ -1152,6 +1162,12 @@ body[data-dsh-maid-atelier] button[class*='newSession'] {
   box-shadow: none;
   filter: drop-shadow(0 5px 9px rgba(2, 8, 28, 0.22));
   transition: filter 150ms ease, transform 150ms ease;
+}
+
+/* RC2 paints windowed macOS glass behind the transparent filigree, including
+   on hover. Only the expanded plate needs clearing; the rail has its own fill. */
+html[data-platform='darwin'] body[data-dsh-maid-atelier] [data-slot='sidebar'] > [class*='root']:not([class*='collapsed']) button[class*='newSession'] {
+  background: transparent;
 }
 
 body[data-dsh-maid-atelier] button[class*='newSession']:hover {
