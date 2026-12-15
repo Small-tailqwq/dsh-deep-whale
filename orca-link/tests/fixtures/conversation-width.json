@@ -3,8 +3,8 @@
   "contract": "ui.conversation.body-wrapper",
   "variants": [
     {
-      "label": "dsh-v0.3.0-rc.1",
-      "hostCommit": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+      "label": "dsh-v0.3.0-rc.2",
+      "hostCommit": "3c8592f5417a5cb74e52832ac656260f3a3b58ee",
       "sources": {
         "packages/client/ui-conversation/src/client/skeleton/ConversationMainPanel.tsx": "ef0f2ad5838f93de29077ad07eb9140e1270742c",
         "packages/client/ui-conversation/src/client/skeleton/ConversationContent.tsx": "9ba7c151c08efa14118a35b9ddb11f326df0f6ca",
