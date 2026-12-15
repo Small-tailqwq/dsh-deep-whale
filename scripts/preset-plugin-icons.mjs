@@ -7,6 +7,7 @@ export const PRESET_PLUGIN_ICONS = [
   { item: 'agent-loop', art: 'loop' },
   { item: 'subagent', art: 'subagent' },
   { item: 'web-search', art: 'search' },
+  { item: 'ui-cua', art: 'computer-use' },
   { package: '@deepseek-ai/dsh-experimental-voice-input-bundle', art: 'voice-input' },
   { package: '@deepseek-ai/dsh-experimental-plugin-market-bundle', art: 'plugin-market' },
   { package: '@deepseek-ai/dsh-experimental-auto-review', art: 'auto-review' },
