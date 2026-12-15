@@ -1739,13 +1739,13 @@ body[data-dsh-maid-atelier]
 }
 
 /* Expanded foreign-layout sidebars and native navy chrome share one palette.
-   The collapsed foreign rail keeps the page palette. Extension controls receive
-   matching surface and label tokens.
+   The collapsed foreign rail keeps the page palette. So do the leading
+   controls when a panel page retracts the navy top trim behind them.
    Menus and dialogs establish their own theme palette at the overlay root. */
 body[data-dsh-maid-atelier] [class*='sidebarCol'],
 body[data-dsh-maid-atelier][data-maid-shell='foreign'] [data-slot='sidebar'] > [class*='root']:not([class*='collapsed']),
 body[data-dsh-maid-atelier] [data-slot='conversation.header'] > header,
-body[data-dsh-maid-atelier] [data-shell-leading],
+body[data-dsh-maid-atelier]:not([data-maid-panel-page]) [data-shell-leading],
 body[data-dsh-maid-atelier] [data-slot='sidebar.footer.action'] {
   --dsw-alias-bg-base: rgba(5, 14, 43, 0.96);
   --dsw-alias-bg-layer-1: rgba(16, 36, 86, 0.94);

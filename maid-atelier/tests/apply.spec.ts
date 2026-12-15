@@ -3196,6 +3196,7 @@ describe('Maid Atelier skin apply', () => {
     // The client projects this from the `main` outlet; the column rules key on it.
     document.body.setAttribute('data-maid-panel-page', '')
     document.body.innerHTML = `
+      <div data-shell-leading><button></button></div>
       <div class="fixture_centerCol">
         <div data-skin-chrome="character-stage"></div>
         <div data-slot="main" style="display: contents">
@@ -3211,6 +3212,9 @@ describe('Maid Atelier skin apply', () => {
     `
     const panel = document.querySelector<HTMLElement>('[data-plugin-panel]')!
     const column = document.querySelector<HTMLElement>('.fixture_centerCol')!
+    const leading = document.querySelector<HTMLElement>('[data-shell-leading]')!
+    // The sidebar opener and New Session inherit the page ink while the trim is hidden.
+    expect(declarations(leading, false)).not.toContain('--dsw-alias-label-secondary:')
     const pageLight = declarations(panel, false)
     expect(pageLight).toContain('position: relative;')
     // Above the character stage (z 0), the sheet (z 1) and the top curtain
@@ -3257,6 +3261,7 @@ describe('Maid Atelier skin apply', () => {
       '<div data-slot="main.conversation" style="display: contents"><div data-phase="active"><header data-slot="conversation.header"></header></div></div>'
     document.body.removeAttribute('data-maid-panel-page')
     expect(declarations(column, false)).not.toContain('--maid-reading-surface')
+    expect(declarations(leading, false)).toContain('--dsw-alias-label-secondary: #d7def0;')
     document.body.removeAttribute('data-ds-dark-theme')
     document.body.removeAttribute('data-maid-panel-page')
     document.body.removeAttribute('data-dsh-maid-atelier')
