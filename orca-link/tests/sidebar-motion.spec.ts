@@ -8,21 +8,17 @@ const css = readFileSync(
 ).replaceAll('\r\n', '\n')
 
 describe('ORCA LINK sidebar motion', () => {
-  it('moves the wordmark in a stable sidebar coordinate system', () => {
+  it('fits the host rail toggle and the wide brand without positioning a second logo', () => {
     const rule = css.match(/body\[data-dsh-orca-link\] \.dshWordmark\s*\{([^}]*)\}/s)?.[1] ?? ''
-    expect(rule).toContain('top: calc(21px + var(--orca-stage-top, 0px));')
-    expect(rule).toContain('left: 0;')
-    expect(rule).toContain('transform-origin: center;')
-    expect(rule).not.toMatch(/(?:top|left) 260ms/)
-  })
-
-  it('centers the collapsed wordmark using the final sidebar track width', () => {
-    expect(css).toContain('translateX(calc((var(--orca-sidebar-width, 56px) - 118px) / 2)) scale(0.28)')
-    expect(css).toContain('transform: translateX(16px) scale(1);')
+    expect(rule).toContain('width: 33px;')
+    expect(rule).toContain('height: 30px;')
+    expect(rule).not.toContain('position: absolute')
+    expect(css).toContain("[data-slot='sidebar'][data-orca-sidebar-wide] .dshWordmark {\n  width: 118px;")
+    expect(css).not.toContain('[data-orca-link-brand]')
   })
 
   it('keeps the character stage width stable and lets the pane edge wipe it', () => {
-    const rule = css.match(/:first-child > .statusCharacter {([^}]*)}/s)?.[1] ?? ''
+    const rule = css.match(/\[data-orca-stage-anchor\] > \.statusCharacter {([^}]*)}/s)?.[1] ?? ''
     expect(rule).toContain('width: calc(var(--orca-sidebar-art-width, 280px) - 30px);')
     // No private clip or slide: a 180ms wipe outran the 300ms track and emptied the stage early.
     expect(rule).not.toContain('clip-path')
@@ -96,7 +92,7 @@ describe('ORCA LINK sidebar motion', () => {
     const button = "html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] > :first-child:not([class*='collapsed']) > [class*='logoRow'] + [class*='newSessionRow'] > [data-slot='sidebar.session.action'] button[class*='newSession']"
     const esc = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     const block = (selector: string): string => css.match(new RegExp(`${esc(selector)}\\s*\\{([^}]*)\\}`))?.[1] ?? ''
-    const character = block("body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > .statusCharacter")
+    const character = block("body[data-dsh-orca-link] [data-slot='sidebar'] [data-orca-stage-anchor] > .statusCharacter")
     const plane = block(`${button}::before`)
     for (const declaration of [
       'top: calc(58px + var(--orca-stage-top, 0px));',
@@ -122,7 +118,7 @@ describe('ORCA LINK sidebar motion', () => {
     expect(css).toContain("html[data-platform='darwin'] body[data-dsh-orca-link] {\n  --orca-stage-top: 34px;\n}")
     expect(css).toMatch(/:is\(\[data-slot='sidebar'\] > :first-child\)::before \{\s*position: absolute;\s*inset: var\(--orca-stage-top, 0px\) auto 0 0;/)
     expect(css).toContain('top: calc(46px + var(--orca-stage-top, 0px));')
-    expect(css).toContain("[class*='logoRow'] > [class*='brand'] {\n  visibility: hidden;\n}")
+    expect(css).not.toContain("[class*='logoRow'] > [class*='brand'] {\n  visibility: hidden;\n}")
   })
 
   it('reserves the stage once in the native seat only while the portrait is shown', () => {

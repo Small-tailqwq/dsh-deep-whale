@@ -7,6 +7,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
+import { createElement, type ReactElement } from 'react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { apply } from '../src/client/index.ts'
@@ -111,8 +112,9 @@ function selectPanel(id: string | null): void {
 }
 let fiber: Fiber | undefined
 
-async function mount(): Promise<Fiber> {
+async function mount(slots: object = { inject: () => () => {} }): Promise<Fiber> {
   const ctx = new Context()
+  ctx.reflect.provide('slots', slots)
   ctx.reflect.provide('layout', { panelInfo: {
     getSnapshot: () => ({ activePanelId }),
     subscribe: (listener: () => void) => { panelListeners.add(listener); return () => { panelListeners.delete(listener) } },
@@ -310,6 +312,7 @@ describe('Maid Atelier skin apply', () => {
       effect(factory: () => () => void): void {
         disposers.push(factory())
       },
+      slots: { inject: () => () => {} },
       layout: { panelInfo: {
         getSnapshot: () => ({ activePanelId: null }),
         subscribe: () => () => {},
@@ -1187,6 +1190,35 @@ describe('Maid Atelier skin apply', () => {
     }
   })
 
+  it('lets the input overlay own the lace and hands off when the session changes', async () => {
+    document.body.innerHTML = '<div data-composer-card></div>'
+    const card = document.querySelector('[data-composer-card]')!
+    let render!: () => ReactElement
+    const register = vi.fn((options: { name: string }, component: () => ReactElement) => {
+      if (options.name === 'conversation.input.overlay') render = component
+      return () => {}
+    })
+    fiber = await mount({ inject: (_: string, setup: () => () => void) => setup(), register })
+    expect(register).toHaveBeenCalledWith(
+      { name: 'conversation.input.overlay', id: 'maid-atelier-lace', order: -100 }, expect.any(Function),
+    )
+    const rail = render()
+    expect(rail.props['data-skin-chrome']).toBe('composer-lace')
+    expect(rail.props.children.props['data-maid-composer-lace-center']).toBe('')
+    const direct = () => card.querySelector(":scope > [data-skin-chrome='composer-lace']")
+    expect(direct()).not.toBeNull()
+    const overlay = document.createElement('div')
+    overlay.dataset.composerOverlay = ''
+    overlay.innerHTML = '<div data-slot="conversation.input.overlay"><div data-slot-item><button>Plugin</button></div></div>'
+    card.prepend(overlay)
+    await flushMutations()
+    expect(direct()).toBeNull()
+    expect(overlay.querySelector('button')?.textContent).toBe('Plugin')
+    overlay.remove()
+    await flushMutations()
+    expect(direct()).not.toBeNull()
+  })
+
   it('gives every composer card its own lace rail, embedded conversations included', async () => {
     // The main conversation mounts its card under the phase root; the Forge
     // review pane (0.2.3-alpha.2) mounts an embedded conversation without one.
@@ -1322,7 +1354,7 @@ describe('Maid Atelier skin apply', () => {
       /\[data-composer-card\]\s*> \[data-slot='conversation\.input\.attachments'\]\s*> :not\(\[class\*='mask'\]\)\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const childLiftRule = CSS.match(
-      /\[data-composer-card\] > \*\s*\{([^}]*)\}/s,
+      /\[data-composer-card\] > :not\(\[data-composer-overlay\]\)\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     expect(childLiftRule).toContain('z-index: 2')
     // The slot emits no box (display: contents), so its rail must be lifted
@@ -1352,10 +1384,12 @@ describe('Maid Atelier skin apply', () => {
   })
 
   it('recolors the native vector wordmark without replacing it with raster art', () => {
-    expect(CSS).toMatch(/button\[class\*='brand'\]\s*\{[^}]*color: #f3e3c0/s)
-    expect(CSS).toMatch(/button\[class\*='brand'\]\s*\{[^}]*--dsw-alias-label-primary-inverted: #10204d/s)
-    expect(CSS).toMatch(/button\[class\*='brand'\] > svg\s*\{[^}]*width: min\(182px, 100%\)/s)
-    expect(CSS).toMatch(/button\[class\*='brand'\] > svg > rect\s*\{[^}]*fill: #d7b46a/s)
+    const rules = flatCssRules(CSS)
+    const ink = rules.find(rule => rule.selector.includes("[data-slot='sidebar.brand.mark']") && rule.body.includes('#f3e3c0'))
+    expect(ink?.selector).toContain("[data-slot='sidebar.brand.name']")
+    expect(ink?.body).toContain('--dsw-alias-label-primary-inverted: #10204d')
+    const plate = rules.find(rule => rule.selector.endsWith("[data-slot='sidebar.brand.name'] > svg > rect"))
+    expect(plate?.body).toContain('fill: #d7b46a')
     expect(CSS).not.toContain("[data-skin-chrome='brand-lockup']")
   })
 
@@ -1529,7 +1563,7 @@ describe('Maid Atelier skin apply', () => {
       /body\[data-dsh-maid-atelier\]\[data-maid-sidebar-size='rail'\][^{]+:is\(\[class\*='iconButton'\], \[class\*='searchButton'\]\)[^{]+\{/g,
     )].map(match => match[0] ?? '')
     const centeredSettingsContentRule = CSS.match(
-      /:not\(\[data-maid-sidebar-size='rail'\]\)[\s\S]*?\[data-slot='sidebar\.settings'\][\s\S]*?button\[aria-haspopup='dialog'\]\[data-maid-settings-trigger\]\s*\{([^}]*)\}/s,
+      /:not\(\[data-maid-sidebar-size='rail'\]\)[^{}]*?\[data-slot='sidebar\.settings'\][^{}]*?button\[aria-haspopup='dialog'\]\[data-maid-settings-trigger\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const centeredSettingsLabelRule = CSS.match(
       /\[data-slot='settings\.trigger'\]\s*\{([^}]*)\}/s,
@@ -1664,6 +1698,24 @@ describe('Maid Atelier skin apply', () => {
     expect(frameRule).toContain('z-index: 4')
   })
 
+  it('lifts only completed reply tooltips while a later turn streams', async () => {
+    document.body.innerHTML = '<div data-turn-tail><div data-clock="end"></div></div><div data-chat-flow-kind="assistant-step"></div>'
+    fiber = await mount()
+    const tip = document.createElement('span')
+    tip.setAttribute('role', 'tooltip')
+    tip.dataset.side = 'bottom'
+    tip.showPopover = vi.fn()
+    const other = tip.cloneNode() as HTMLElement
+    other.showPopover = vi.fn()
+    document.querySelector('[data-clock]')!.append(tip)
+    document.querySelector('[data-chat-flow-kind]')!.append(other)
+    await flushMutations()
+    expect(tip.showPopover).toHaveBeenCalledOnce()
+    expect(other.showPopover).not.toHaveBeenCalled()
+    await fiber.dispose()
+    expect(tip.hasAttribute('popover')).toBe(false)
+  })
+
   it('keeps the host tooltip pair readable inside decorated message rows', () => {
     // The host tooltip is not portalled: it mounts inside the user row, and its
     // class name shares the `bubble` substring with the user bubble. Every
@@ -1763,6 +1815,28 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS.match(/max-width: 360px/g) ?? []).toHaveLength(2)
   })
 
+  it('centres the host headline and forwards its account layer intact', async () => {
+    const register = vi.fn((_options: unknown, _component: unknown) => () => {})
+    const inject = vi.fn((_: string, setup: () => () => void) => setup())
+    fiber = await mount({ inject, register })
+    expect(inject).toHaveBeenCalledWith('conversation.hero.headline', expect.any(Function))
+    expect(register).toHaveBeenCalledWith(
+      { name: 'conversation.hero.headline', id: 'maid-atelier-headline', order: -100 }, expect.any(Function),
+    )
+    const layer = register.mock.calls[0]![1] as (props: { children: ReactElement }) => ReactElement
+    const greeting = createElement('span', {}, '晚上好')
+    const title = layer({ children: greeting })
+    expect(title.type).toBe('span')
+    expect(title.props.children).toBe(greeting)
+    expect(title.props['data-maid-hero-title']).toBe('')
+    const el = document.createElement('span')
+    el.dataset.maidHeroTitle = ''
+    document.body.append(el)
+    const grid = flatCssRules(CSS).find(rule => rule.selector.includes('[data-maid-hero-title]') && el.matches(rule.selector))
+    expect(grid?.body).toContain('grid-column: 2')
+    expect(grid?.body).toContain('grid-row: 2')
+  })
+
   it('rebuilds the hero logo surround, caption rule, and embedded circular controls', () => {
     const headlineRule = CSS.match(
       /\[class\*='headline'\]\[data-maid-hero-headline\]\s*\{([^}]*)\}/s,
@@ -1783,7 +1857,7 @@ describe('Maid Atelier skin apply', () => {
       /\[class\*='headline'\]\[data-maid-hero-headline\] > \[class\*='titleGroup'\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const titleRule = CSS.match(
-      /body\[data-dsh-maid-atelier\]\s*\[data-phase='hero'\]\s*\[class\*='titleGroup'\] > span:not\(\[class\*='previewBadge'\]\)\s*\{([^}]*)\}/s,
+      /body\[data-dsh-maid-atelier\]\s*\[data-phase='hero'\]\s*\[class\*='titleGroup'\] > span:not\(\[data-slot\], \[class\*='previewBadge'\]\)\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const previewRule = CSS.match(
       /\[data-phase='hero'\] \[class\*='previewBadge'\]\s*\{([^}]*)\}/s,
@@ -1809,7 +1883,7 @@ describe('Maid Atelier skin apply', () => {
 
   it('keeps the dark hero title and preview badge legible over the night palace', () => {
     const titleRule = CSS.match(
-      /body\[data-dsh-maid-atelier\]\[data-ds-dark-theme\]\s*\[data-phase='hero'\] \[class\*='titleGroup'\] > span:not\(\[class\*='previewBadge'\]\)\s*\{([^}]*)\}/s,
+      /body\[data-dsh-maid-atelier\]\[data-ds-dark-theme\]\s*\[data-phase='hero'\] \[class\*='titleGroup'\] > span:not\(\[data-slot\], \[class\*='previewBadge'\]\)\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const badgeRule = CSS.match(
       /body\[data-dsh-maid-atelier\]\[data-ds-dark-theme\]\s*\[data-phase='hero'\] \[class\*='previewBadge'\]\s*\{([^}]*)\}/s,
@@ -2480,14 +2554,10 @@ describe('Maid Atelier skin apply', () => {
     // One variable carries every Workspace surface, so the manager needs a single
     // arm per mode; serif is the variable's own default and needs no rule.
     expect(CSS).toContain("--maid-workspace-font: Georgia, 'Times New Roman', serif")
-    for (const surface of [
-      /\[class\*='sectionHeader'\]:not\(:where\([^{}]*?\)\)\s*\{[^}]*font-family: var\(--maid-workspace-font\)/s,
-      /\[class\*='searchInput'\]:not\(:where\([^{}]*?\)\)\s*\{[^}]*font-family: var\(--maid-workspace-font\)/s,
-      /\[data-maid-workspace-row\]\s*\{[^}]*font-family: var\(--maid-workspace-font\)/s,
-      /\[data-maid-session-row\]\s*\{[^}]*font-family: var\(--maid-workspace-font\)/s,
-    ]) {
-      expect(CSS).toMatch(surface)
-    }
+    const workspaceRule = flatCssRules(CSS).find(rule => rule.body.includes('font-family: var(--maid-workspace-font)'))
+    expect(workspaceRule?.selector).toContain("[data-slot='sidebar.workspaces']")
+    expect(workspaceRule?.selector).toContain('[data-sidebar-workspace-header]')
+    expect(workspaceRule?.selector).toContain("[role='treeitem'][data-row-key]")
     expect(CSS).toMatch(
       /html\[data-dsh-whale-maid-workspace-font='system'\][\s\S]*?--maid-workspace-font: var\(--dsw-font-family, system-ui, sans-serif\)/,
     )

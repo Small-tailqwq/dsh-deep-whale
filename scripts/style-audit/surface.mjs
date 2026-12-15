@@ -70,12 +70,33 @@ function scanScript(path, text, names, elements, exports, uses, emitted, slots) 
         elements.get(signature).add(path)
       }
     }
+    // Record runtime declarations separately from types and references. An
+    // obsolete type or a plugin still injecting the key does not create a slot.
+    if (ts.isPropertyAssignment(node) && ts.isStringLiteral(node.name) && SLOT_KEY.test(node.name.text)
+      && ts.isObjectLiteralExpression(node.initializer)) {
+      const fields = node.initializer.properties
+      const field = name => fields.find(prop => prop.name?.text === name)?.initializer
+      const kind = literal(field('kind'))
+      const scope = literal(field('scope'))
+      const inline = field('inline')
+      if (kind && scope) slots.declarations.set(node.name.text, {
+        kind, scope, inline: !inline || inline.kind === ts.SyntaxKind.FalseKeyword ? false
+          : inline.kind === ts.SyntaxKind.TrueKeyword ? true : DYNAMIC,
+      })
+    }
     // Slot keys reach the DOM through a computed data-slot; read them where they are declared.
     if (ts.isCallExpression(node) && node.arguments[0] && ts.isStringLiteralLike(node.arguments[0]) && SLOT_KEY.test(node.arguments[0].text)) {
       const callee = node.expression
       const fn = ts.isPropertyAccessExpression(callee) ? callee.name.text : ts.isIdentifier(callee) ? callee.text : ''
       const owner = ts.isPropertyAccessExpression(callee) ? callee.expression.getText(source) : ''
-      if (/^render\w*Slot$/.test(fn) || fn === 'inject' && /(?:^|\.)slots$/.test(owner)) {
+      const renders = /^render\w*Slot$/.test(fn)
+      if (renders) {
+        const props = node.arguments[1]
+        const options = node.arguments[2]
+        const has = (obj, key) => !!obj && ts.isObjectLiteralExpression(obj) && obj.properties.some(p => p.name?.text === key)
+        slots.renders.set(node.arguments[0].text, { children: has(options, 'children'), hero: has(props, 'hero') })
+      }
+      if (renders || fn === 'inject' && /(?:^|\.)slots$/.test(owner)) {
         record(names, 'data-slot', node.arguments[0].text, path)
         slots.keys.add(node.arguments[0].text)
       }
@@ -122,7 +143,7 @@ function scanScript(path, text, names, elements, exports, uses, emitted, slots) 
 // One structured pass over the production sources hostSources() returned.
 export function surfaceInventory(host) {
   const names = new Map(), elements = new Map(), components = new Map(), consumers = new Map()
-  const emitted = new Map(), slots = { keys: new Set(), lists: new Set() }
+  const emitted = new Map(), slots = { keys: new Set(), lists: new Set(), declarations: new Map(), renders: new Map() }
   for (const [path, entry] of host.sources) {
     if (path.endsWith('.css')) { scanSelectors(entry.text, names, path); continue }
     const exports = new Set(), uses = new Set()

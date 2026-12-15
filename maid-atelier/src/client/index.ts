@@ -4,7 +4,9 @@
  * independent layers. The sidebar keeps the product's native vector
  * wordmark; every skin-owned write is restored by the Cordis effect disposer.
  */
+import { createElement, type ReactNode } from 'react'
 import { installPanelPageState, type PanelContext } from '../../../shared/panel-page-state.ts'
+import { HEADLINE_SLOT, INPUT_OVERLAY_SLOT, type SkinSlots } from '../../../shared/skin-slots.mts'
 import {
   MAID_ATELIER_BOW_CLEAN,
   MAID_ATELIER_CHIBI,
@@ -307,34 +309,31 @@ function ensureChatAreaChrome(...chrome: HTMLElement[]): boolean {
   return true
 }
 
-function createComposerLaceRail(): HTMLDivElement {
-  const rail = document.createElement('div')
-  const center = document.createElement('span')
-  rail.dataset.skinChrome = 'composer-lace'
-  rail.dataset.skinOwner = SKIN_OWNER
-  rail.setAttribute('aria-hidden', 'true')
-  center.dataset.maidComposerLaceCenter = ''
-  rail.append(center)
-  return rail
+const laceAttributes = { 'data-skin-chrome': 'composer-lace', 'data-skin-owner': SKIN_OWNER, 'aria-hidden': 'true' } as const
+
+function ComposerLace() {
+  return createElement('div', laceAttributes, createElement('span', { 'data-maid-composer-lace-center': '' }))
 }
 
-/**
- * Every composer card carries its own lace rail. The main conversation mounts
- * its card under the phase root, but embedded conversations (the Forge review
- * pane since 0.2.3-alpha.2) mount theirs without one, and several cards can be
- * on screen at once. Rails whose card left the document, or that the card's
- * own render dropped, are released before the missing ones are added.
- */
-function syncComposerLaceRails(rails: Map<HTMLElement, HTMLElement>, ownedNodes: Set<Element>): void {
+// InputBar omits its session-scoped overlay while choosing a workspace.
+// Only those cards (including embedded ones) need a local fallback.
+function syncUnslottedLace(rails: Map<HTMLElement, HTMLElement>, ownedNodes: Set<Element>): void {
+  const unslotted = new Set(document.querySelectorAll<HTMLElement>(
+    '[data-composer-card]:not(:has(> [data-composer-overlay]))',
+  ))
   for (const [card, rail] of rails) {
-    if (card.isConnected && rail.parentElement === card) continue
+    if (unslotted.has(card) && rail.parentElement === card) continue
     rail.remove()
     ownedNodes.delete(rail)
     rails.delete(card)
   }
-  for (const card of document.querySelectorAll<HTMLElement>('[data-composer-card]')) {
+  for (const card of unslotted) {
     if (rails.has(card)) continue
-    const rail = createComposerLaceRail()
+    const rail = document.createElement('div')
+    for (const [name, value] of Object.entries(laceAttributes)) rail.setAttribute(name, value)
+    const center = document.createElement('span')
+    center.dataset.maidComposerLaceCenter = ''
+    rail.append(center)
     rails.set(card, rail)
     ownedNodes.add(rail)
     card.prepend(rail)
@@ -544,14 +543,26 @@ function decorateWorkspaceTree(decoratedElements: Set<HTMLElement>): void {
   }
 }
 
-export const inject = ['layout']
+export const inject = ['layout', 'slots']
+
+// The inline outlet and any forwarding layers are display:contents. Give the
+// title its own grid item and preserve the account layer's localized children.
+function MaidHeadline({ children }: { children: ReactNode }) {
+  return createElement('span', { 'data-maid-hero-title': '' }, children)
+}
 
 /**
  * Apply the skin-owned background and independently retractable chrome.
  * @param ctx - owning context whose effect retracts every DOM and CSS write.
  */
-export function apply(ctx: PanelContext): void {
+export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   const body = document.body
+  ctx.slots.inject(HEADLINE_SLOT, () => ctx.slots.register({
+    name: HEADLINE_SLOT, id: 'maid-atelier-headline', order: -100,
+  }, MaidHeadline))
+  ctx.slots.inject(INPUT_OVERLAY_SLOT, () => ctx.slots.register({
+    name: INPUT_OVERLAY_SLOT, id: 'maid-atelier-lace', order: -100,
+  }, ComposerLace))
   installPanelPageState(ctx, body, 'data-maid-panel-page')
   installMaidRelationalMarkers(ctx)
   ctx.effect(() => installMaidCustomization(), 'ui-skin-maid-atelier: customization declaration')
@@ -619,6 +630,10 @@ export function apply(ctx: PanelContext): void {
       document.removeEventListener('click', recoverRailSearchFocus)
     }
     observer?.disconnect()
+    for (const tip of body.querySelectorAll('[data-maid-action-tip]')) {
+      tip.removeAttribute('popover')
+      tip.removeAttribute('data-maid-action-tip')
+    }
     clearSidebarCarriers()
     taggedSettingsOverlay?.removeAttribute(SETTINGS_OVERLAY_ATTRIBUTE)
     taggedSettingsOverlay = null
@@ -1031,7 +1046,7 @@ export function apply(ctx: PanelContext): void {
   syncShellKind()
   ensureChatAreaStage(characterStage)
   ensureChatAreaChrome(topTrim, bottomTrim)
-  syncComposerLaceRails(composerLaceRails, ownedNodes)
+  syncUnslottedLace(composerLaceRails, ownedNodes)
   ensureResizeObserved()
   const initialSidebar = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
   if (initialSidebar) applySidebarWidth(initialSidebar.getBoundingClientRect().width)
@@ -1111,6 +1126,17 @@ export function apply(ctx: PanelContext): void {
         }
         continue
       }
+      // Keep the host's viewport coordinates and React ownership even when
+      // a streaming transcript creates a containing block or clips the row.
+      for (const tip of record.addedNodes) {
+        if (tip instanceof HTMLElement && tip.getAttribute('role') === 'tooltip'
+          && tip.isConnected && typeof tip.showPopover === 'function'
+          && tip.matches("[data-turn-tail] > [data-clock='end'] [data-side]:not([popover])")) {
+          tip.setAttribute('data-maid-action-tip', '')
+          tip.popover = 'manual'
+          tip.showPopover()
+        }
+      }
       const appNodes = [...record.addedNodes, ...record.removedNodes]
         .filter(node => node instanceof Element && !isSkinChrome(node))
       // Only the root slot's own children decide which layout owns the page.
@@ -1161,7 +1187,11 @@ export function apply(ctx: PanelContext): void {
     }
     if (backdropChanged) syncBackdrop()
     if (composerChanged) {
-      syncComposerLaceRails(composerLaceRails, ownedNodes)
+      // Typing and re-rendering a menu leave the card and its anchor intact.
+      if (records.some(record => record.type === 'childList' && (
+        record.target instanceof Element && record.target.hasAttribute('data-composer-card')
+        || [...record.addedNodes, ...record.removedNodes].some(node => nodeTouches(node, '[data-composer-card]'))
+      ))) syncUnslottedLace(composerLaceRails, ownedNodes)
       syncComposerMotion()
     }
     if (settingsStateChanged || projectedStateChanged) syncSettingsBackdropFrame()

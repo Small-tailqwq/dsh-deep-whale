@@ -7,6 +7,9 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
+import { createElement, type ComponentType } from 'react'
+import { flushSync } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { apply } from '../src/client/index.ts'
@@ -44,11 +47,29 @@ let fiber: Fiber | undefined
 
 async function mount(): Promise<Fiber> {
   const ctx = new Context()
+  // Render only the outlets requested by the fixture. Existing markup in
+  // conversationSurface is managed by the fake host, not the React test root.
+  let owner: Context
+  ctx.reflect.provide('slots', {
+    inject(name: string, setup: () => () => void) {
+      if (!document.querySelector(`[data-slot="${name}"][data-test-outlet]`)) return () => {}
+      return owner.effect(setup)
+    },
+    register({ name }: { name: string }, component: ComponentType<any>) {
+      const root = createRoot(document.querySelector(`[data-slot="${name}"][data-test-outlet]`)!)
+      const child = name === 'sidebar.session.action' ? createElement('button', { 'data-native-action': '' }) : null
+      flushSync(() => root.render(createElement(component, { hero: true }, child)))
+      return () => root.unmount()
+    },
+  })
   ctx.reflect.provide('layout', { panelInfo: {
     getSnapshot: () => ({ activePanelId }),
     subscribe: (listener: () => void) => { panelListeners.add(listener); return () => { panelListeners.delete(listener) } },
   } })
-  const f = ctx.plugin({ apply })
+  const f = ctx.plugin({ apply(inner: Parameters<typeof apply>[0]) {
+    owner = inner
+    apply(inner)
+  } })
   await f.await()
   return f
 }
@@ -175,6 +196,7 @@ describe('Orca Link skin apply', () => {
   })
 
   it('injects chrome and retracts every element on dispose', async () => {
+    document.body.innerHTML = '<div data-slot="conversation.hero.frame" data-test-outlet></div>'
     fiber = await mount()
     expect(document.body.querySelectorAll('[data-skin-chrome]')).toHaveLength(4)
     expect(document.body.querySelectorAll('[data-skin-chrome="light-scene"] > div')).toHaveLength(2)
@@ -311,7 +333,11 @@ describe('Orca Link skin apply', () => {
   it('replaces the production sidebar wordmark with DSH vector paths', async () => {
     document.body.innerHTML = `
       <div data-slot="sidebar">
-        <div><div><button type="button"><svg data-original-wordmark></svg></button></div></div>
+        <div><div><button type="button">
+          <span data-slot="sidebar.brand.mark" data-test-outlet></span>
+          <span data-slot="sidebar.brand.name" data-test-outlet></span>
+        </button></div>
+        <div data-slot="sidebar.session.action" data-test-outlet></div></div>
       </div>
     `
     const pane = document.querySelector("[data-slot='sidebar'] > :first-child") as HTMLElement
@@ -320,12 +346,13 @@ describe('Orca Link skin apply', () => {
     const replacement = document.querySelector('[data-orca-link-wordmark]')
     expect(replacement).toBeInstanceOf(SVGElement)
     expect(replacement?.querySelectorAll('path')).toHaveLength(3)
-    expect(replacement?.parentElement === pane).toBe(true)
+    expect(replacement?.parentElement?.getAttribute('data-slot')).toBe('sidebar.brand.mark')
     const chip = document.querySelector('[data-orca-link-signal]')
     expect(chip?.textContent).toContain('LINK ACTIVE')
-    expect(chip?.parentElement).toBe(document.querySelector("[data-slot='sidebar'] > :first-child > :first-child"))
+    expect(chip?.parentElement?.getAttribute('data-slot')).toBe('sidebar.brand.name')
     const character = document.querySelector<HTMLElement>('[data-orca-link-character]')
-    expect(character?.parentElement).toBe(pane)
+    expect(character?.closest('[data-slot]')?.getAttribute('data-slot')).toBe('sidebar.session.action')
+    expect(document.querySelectorAll('[data-native-action]')).toHaveLength(1)
     expect(character?.dataset.orcaLinkStatus).toBe('standby')
     expect(character?.querySelector<HTMLElement>('[data-orca-link-character-sprite]')?.style.getPropertyValue('--orca-link-status-atlas'))
       .toContain('/skin-assets/orca-link/')
@@ -338,7 +365,7 @@ describe('Orca Link skin apply', () => {
     expect(document.querySelector('[data-orca-link-wordmark]')).toBeNull()
     expect(document.querySelector('[data-orca-link-signal]')).toBeNull()
     expect(document.querySelector('[data-orca-link-character]')).toBeNull()
-    expect(document.querySelector('[data-original-wordmark]')).not.toBeNull()
+    expect(document.querySelector("[data-slot='sidebar.brand.mark']")).not.toBeNull()
     expect(pane.parentElement!.style.getPropertyValue('--orca-sidebar-width')).toBe('')
     expect(pane.style.getPropertyValue('--orca-sidebar-art-width')).toBe('')
     expect(pane.parentElement!.hasAttribute('data-orca-sidebar-wide')).toBe(false)
@@ -349,7 +376,7 @@ describe('Orca Link skin apply', () => {
       <div data-slot="sidebar">
         <div class="root">
           <div class="x_topStrip"><button type="button" aria-label="Collapse sidebar"></button></div>
-          <div class="x_logoRow"><span class="x_brand"></span></div>
+          <div class="x_logoRow"><span class="x_brand"><span data-slot="sidebar.brand.name" data-test-outlet></span></span></div>
         </div>
       </div>
     `
@@ -358,10 +385,10 @@ describe('Orca Link skin apply', () => {
     fiber = await mount()
     const chips = document.querySelectorAll('[data-orca-link-signal]')
     expect(chips).toHaveLength(1)
-    expect(chips[0]!.parentElement).toBe(document.querySelector('.x_logoRow'))
+    expect(chips[0]!.closest('.x_logoRow')).toBe(document.querySelector('.x_logoRow'))
     // The window-button strip keeps only its own toggle.
     expect(document.querySelector('.x_topStrip [data-orca-link-signal]')).toBeNull()
-    expect(document.querySelector('[data-orca-link-brand]')).toBeNull()
+    expect(document.querySelector('[data-orca-link-character]')).toBeNull()
     await fiber.dispose()
     expect(document.querySelector('[data-orca-link-signal]')).toBeNull()
   })
@@ -515,7 +542,7 @@ describe('Orca Link skin apply', () => {
     document.body.innerHTML = `
       <div data-slot="sidebar">
         <div>
-          <div><button type="button"><svg></svg></button></div>
+          <div><button type="button"><span data-slot="sidebar.brand.name" data-test-outlet></span></button></div>
           <div role="tree">
             <div role="treeitem" aria-selected="true">current</div>
             <div role="treeitem" aria-selected="false"><span data-state="running">background</span></div>

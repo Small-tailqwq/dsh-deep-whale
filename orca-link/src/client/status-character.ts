@@ -1,14 +1,10 @@
 import { ORCA_LINK_STATUS_ATLAS } from './art.ts'
 import type { LinkStatus } from './link-status.ts'
-import { hasMutationOutsideTranscript } from './mutation-filter.ts'
 import { createOrcaWorkLight } from './work-light.ts'
 
-const CHARACTER_SELECTOR = '[data-orca-link-character]'
 const SIDEBAR_PANE_SELECTOR = "[data-slot='sidebar'] > :first-child"
-// A layer on this hoc slot (the chat import plugin) moves the New-session button
-// into the slot's children outlet and appends its own upload button beside it.
-const STAGE_ACTION = "[data-slot='sidebar.session.action'] > :is(button[class*='newSession'], button:has(> svg[data-icon^='dsw-icon-upload-outline-'])), "
-  + "[data-slot='sidebar.session.action'] > [data-slot-children='sidebar.session.action'] > button[class*='newSession']"
+// Host layers can wrap the native button in multiple children outlets.
+const STAGE_ACTION = "[data-slot='sidebar.session.action'] :is(button[class*='newSession'], button:has(> svg[data-icon^='dsw-icon-upload-outline-']))"
 const FRAME_OFFSET = '--orca-frame-offset'
 /** Projected by customization.ts from the character switch and the SFW schedule. */
 const CHARACTER_VISIBILITY_ATTRIBUTE = 'data-dsh-whale-orca-character'
@@ -96,6 +92,11 @@ export function isLinkStatus(value: string | undefined): value is LinkStatus {
   return value !== undefined && Object.hasOwn(STATUS_ROWS, value)
 }
 
+export function readLinkStatus(body: HTMLElement): LinkStatus {
+  const value = body.dataset.orcaLinkStatus
+  return isLinkStatus(value) ? value : 'standby'
+}
+
 export function statusFrame(status: LinkStatus, sequenceIndex: number): { frame: number, row: number } {
   const sequence = FRAME_SEQUENCES[status]
   return {
@@ -129,12 +130,14 @@ function createBubble(className: string): HTMLElement {
   return bubble
 }
 
-function createCharacter(classes: {
+type CharacterClasses = {
   character: string
   characterBubble: string
   characterFrame: string
   characterSprite: string
-}): HTMLElement {
+}
+
+function createCharacter(classes: CharacterClasses) {
   const character = document.createElement('div')
   character.className = classes.character
   character.dataset.orcaLinkCharacter = ''
@@ -150,7 +153,7 @@ function createCharacter(classes: {
   sprite.style.setProperty('--orca-link-status-atlas', `url("${ORCA_LINK_STATUS_ATLAS}")`)
   frame.append(sprite)
   character.append(frame, createOrcaWorkLight('sidebar'), createBubble(classes.characterBubble))
-  return character
+  return { character, sprite }
 }
 
 function followStagePointer(pane: HTMLElement, character: HTMLElement, signal: AbortSignal): void {
@@ -201,60 +204,32 @@ function followStagePointer(pane: HTMLElement, character: HTMLElement, signal: A
 }
 
 /** Mount the ORCA-specific state actor in the sidebar's existing art stage. */
-export function installOrcaStatusCharacter(body: HTMLElement, classes: {
-  character: string
-  characterBubble: string
-  characterFrame: string
-  characterSprite: string
-}): () => void {
-  const doc = body.ownerDocument
+export function installOrcaStatusCharacter(anchor: HTMLElement, classes: CharacterClasses): () => void {
+  const doc = anchor.ownerDocument
+  const body = doc.body
   const view = doc.defaultView ?? window
   const prefersReducedMotion = view.matchMedia?.('(prefers-reduced-motion: reduce)')
-  const readStatus = (): LinkStatus => isLinkStatus(body.dataset.orcaLinkStatus) ? body.dataset.orcaLinkStatus : 'standby'
-  let character: HTMLElement | null = null
-  let sprite: HTMLElement | null = null
-  let pointerEvents: AbortController | undefined
-  let status = readStatus()
+  const { character, sprite } = createCharacter(classes)
+  const pointerEvents = new view.AbortController()
+  let status = readLinkStatus(body)
   let targetStatus = status
   let sequenceIndex = 0
   let returningFrame: number | null = null
   let returnPath: number[] = []
   let timeout: number | undefined
 
-  const mount = (): void => {
-    const pane = body.querySelector<HTMLElement>(SIDEBAR_PANE_SELECTOR)
-    if (character !== null && character.parentElement === pane && character.isConnected) return
-    pointerEvents?.abort()
-    pointerEvents = undefined
-    character?.remove()
-    character = null
-    sprite = null
-    if (pane === null) return
-    // A different activation retains ownership of its node and animation clock.
-    if (pane.querySelector(CHARACTER_SELECTOR) !== null) return
-    character = createCharacter(classes)
-    sprite = character.querySelector<HTMLElement>('[data-orca-link-character-sprite]')
-    pane.append(character)
-    pointerEvents = new view.AbortController()
-    followStagePointer(pane, character, pointerEvents.signal)
-  }
-
   const currentFrame = (): { frame: number, row: number } => returningFrame === null
     ? statusFrame(status, sequenceIndex)
     : { frame: returningFrame, row: STATUS_ROWS[status] }
 
   const render = (): void => {
-    mount()
     const current = currentFrame()
-    if (character !== null) {
-      // Signals follow the host immediately, even while the arm is returning.
-      if (character.dataset.orcaLinkStatus !== targetStatus) character.dataset.orcaLinkStatus = targetStatus
-      if (character.dataset.orcaLinkFrame !== String(current.frame)) {
-        character.dataset.orcaLinkFrame = String(current.frame)
-      }
+    // Signals follow the host immediately, even while the arm is returning.
+    if (character.dataset.orcaLinkStatus !== targetStatus) character.dataset.orcaLinkStatus = targetStatus
+    if (character.dataset.orcaLinkFrame !== String(current.frame)) {
+      character.dataset.orcaLinkFrame = String(current.frame)
     }
     for (const layer of [character, sprite]) {
-      if (layer === null) continue
       layer.style.setProperty('--orca-status-column', String(current.frame))
       layer.style.setProperty('--orca-status-row', String(current.row))
       layer.style.setProperty('--orca-status-x', `${(current.frame / 7) * 100}%`)
@@ -274,8 +249,7 @@ export function installOrcaStatusCharacter(body: HTMLElement, classes: {
   }
 
   const animating = (): boolean => (
-    character !== null
-    && visible()
+    visible()
     && prefersReducedMotion?.matches !== true
     && (returningFrame !== null || !(ONE_SHOT_STATUSES.has(status) && sequenceIndex >= FRAME_SEQUENCES[status].length - 1))
   )
@@ -302,7 +276,7 @@ export function installOrcaStatusCharacter(body: HTMLElement, classes: {
   }
 
   const synchronize = (): void => {
-    const nextStatus = readStatus()
+    const nextStatus = readLinkStatus(body)
     const changed = nextStatus !== targetStatus
     if (changed) {
       targetStatus = nextStatus
@@ -340,10 +314,7 @@ export function installOrcaStatusCharacter(body: HTMLElement, classes: {
     scheduleTick()
   }
   const visibilityObserver = new MutationObserver(resume)
-  const observer = new MutationObserver((records) => {
-    if (!hasMutationOutsideTranscript(records)) return
-    synchronize()
-  })
+  const observer = new MutationObserver(synchronize)
 
   const dispose = (): void => {
     if (timeout !== undefined) view.clearTimeout(timeout)
@@ -351,20 +322,19 @@ export function installOrcaStatusCharacter(body: HTMLElement, classes: {
     visibilityObserver.disconnect()
     doc.removeEventListener('visibilitychange', resume)
     prefersReducedMotion?.removeEventListener?.('change', resume)
-    pointerEvents?.abort()
-    character?.remove()
-    character = null
-    sprite = null
+    pointerEvents.abort()
+    character.remove()
   }
   try {
+    anchor.append(character)
+    const pane = anchor.closest<HTMLElement>(SIDEBAR_PANE_SELECTOR)
+    if (pane) followStagePointer(pane, character, pointerEvents.signal)
     visibilityObserver.observe(doc.documentElement, { attributes: true, attributeFilter: [CHARACTER_VISIBILITY_ATTRIBUTE] })
     doc.addEventListener('visibilitychange', resume)
     prefersReducedMotion?.addEventListener?.('change', resume)
     observer.observe(body, {
       attributes: true,
       attributeFilter: ['data-orca-link-status'],
-      childList: true,
-      subtree: true,
     })
     enterTarget()
     render()

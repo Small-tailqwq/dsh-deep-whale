@@ -50,8 +50,10 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
+    "@types/react": "18.3.32",
     "jsdom": "29.1.1",
     "lightningcss": "^1.32.0",
+    "react": "18.3.1",
     "tsdown": "0.22.14",
     "vitest": "4.1.10"
   },

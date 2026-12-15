@@ -1,10 +1,6 @@
 import { HEADLINE_TYPEWRITER_ATTRIBUTE, observeOrcaFeature, orcaFeatureEnabled } from './customization.ts'
 import { hasMutationOutsideTranscript } from './mutation-filter.ts'
 
-// 0.1.5-alpha.1 replaced the hero's `.headlineText` span with a `.titleGroup`
-// flex unit holding the title text plus the preview badge; the typewriter owns
-// only the text span, so it is picked out by the badge it must not overwrite.
-const HEADLINE_SELECTOR = "[data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge'])"
 const TYPE_DELAY_MS = 105
 const DELETE_DELAY_MS = 55
 const OPEN_DELAY_MS = 320
@@ -39,34 +35,22 @@ function shuffledGroupOrder(previousGroup: number, groupCount: number): number[]
   return order
 }
 
-export function installOrcaHeadlineTypewriter(body: HTMLElement): () => void {
-  const timers = new Set<Timer>()
-  const reducedMotion = body.ownerDocument.defaultView
-    ?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-  let headline: HTMLElement | null = null
-  let originalText = ''
+/** Shared playback for the slot component and pre-slot clients. */
+export function playHeadline(doc: Document, originalText: string, write: (text: string) => void): () => void {
+  const reducedMotion = doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  const headlineGroups = originalText === '' ? HEADLINE_GROUPS : [[originalText], ...HEADLINE_GROUPS]
   let renderedText = ''
-  let generation = 0
-  let headlineGroups: readonly (readonly string[])[] = HEADLINE_GROUPS
   let groupOrder: number[] = []
   let previousGroup = -1
+  let timer: Timer | undefined
 
-  const clearTimers = (): void => {
-    timers.forEach(timer => clearTimeout(timer))
-    timers.clear()
-  }
-
-  const schedule = (callback: () => void, delay: number, token = generation): void => {
-    const timer = setTimeout(() => {
-      timers.delete(timer)
-      if (token === generation && headline?.isConnected) callback()
-    }, delay)
-    timers.add(timer)
+  const schedule = (callback: () => void, delay: number): void => {
+    timer = setTimeout(callback, delay)
   }
 
   const render = (value: string): void => {
     renderedText = value
-    if (headline) headline.textContent = value
+    write(value)
   }
 
   const typeText = (value: string, complete: () => void): void => {
@@ -131,50 +115,41 @@ export function installOrcaHeadlineTypewriter(body: HTMLElement): () => void {
     playSegment(0)
   }
 
-  const start = (element: HTMLElement): void => {
-    clearTimers()
-    generation += 1
-    headline = element
-    originalText = element.textContent ?? ''
-    headlineGroups = originalText === '' ? HEADLINE_GROUPS : [[originalText], ...HEADLINE_GROUPS]
-    groupOrder = []
-    previousGroup = -1
-    element.dataset.orcaHeadlineTypewriter = ''
-    render('')
-    schedule(playNextGroup, OPEN_DELAY_MS)
-  }
+  render('')
+  schedule(playNextGroup, OPEN_DELAY_MS)
+  return () => clearTimeout(timer)
+}
 
-  const stop = (restore: boolean): void => {
-    clearTimers()
-    generation += 1
+/** Older hosts render a plain title without a headline slot. */
+export function installOrcaHeadlineTypewriter(body: HTMLElement): () => void {
+  let headline: HTMLElement | null = null
+  let originalText = ''
+  let renderedText = ''
+  let cancel: (() => void) | undefined
+
+  const stop = (): void => {
+    cancel?.()
     if (headline) {
       headline.removeAttribute('data-orca-headline-typewriter')
-      if (restore && headline.isConnected) headline.textContent = originalText
+      if (headline.isConnected && headline.textContent === renderedText) headline.textContent = originalText
     }
     headline = null
-    renderedText = ''
   }
 
   const sync = (): void => {
     const found = orcaFeatureEnabled(body.ownerDocument, HEADLINE_TYPEWRITER_ATTRIBUTE)
-      ? body.querySelector<HTMLElement>(HEADLINE_SELECTOR)
+      ? body.querySelector<HTMLElement>("[data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge'], [data-slot])")
       : null
-    if (found !== headline) {
-      stop(true)
-      if (found) start(found)
-      return
-    }
-    if (headline && headline.textContent !== renderedText) {
-      const externalText = headline.textContent ?? ''
-      if (externalText !== '') {
-        originalText = externalText
-        headlineGroups = [[originalText], ...HEADLINE_GROUPS]
-      }
-      clearTimers()
-      generation += 1
-      render('')
-      schedule(playNextGroup, OPEN_DELAY_MS)
-    }
+    if (found === headline && (!found || found.textContent === renderedText)) return
+    stop()
+    if (!found || found.childElementCount) return
+    headline = found
+    originalText = found.textContent ?? ''
+    found.dataset.orcaHeadlineTypewriter = ''
+    cancel = playHeadline(body.ownerDocument, originalText, text => {
+      renderedText = text
+      found.textContent = text
+    })
   }
 
   const observer = new MutationObserver((records) => {
@@ -187,6 +162,6 @@ export function installOrcaHeadlineTypewriter(body: HTMLElement): () => void {
   return () => {
     observer.disconnect()
     disposeSwitch()
-    stop(true)
+    stop()
   }
 }

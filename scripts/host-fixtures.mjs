@@ -10,7 +10,7 @@ import { hostRelease } from './host-release.mts'
 import { hostSources, repository, skins } from './style-audit/inventory.mjs'
 import { surfaceInventory } from './style-audit/surface.mjs'
 import { fixtureInputs, scanTestFixtures } from './style-audit/test-fixtures.mjs'
-import { bindingChanges, managerContracts, widthCandidate } from './style-audit/host-contracts.mjs'
+import { bindingChanges, managerContracts, skinSlotContracts, widthCandidate } from './style-audit/host-contracts.mjs'
 
 const official = 'https://github.com/deepseek-ai/deepseek-harness.git'
 const bridgeFile = '.agents/dsh-scaffold.json'
@@ -111,6 +111,8 @@ export function run(options) {
       if (!options.base && base.commit !== fixture.hostCommit) throw new Error('Previous release tag no longer matches the icon baseline')
       report.base = { version: base.version, commit: base.commit }
     }
+    report.slots = skinSlotContracts(target, base)
+    issues.push(...report.slots.issues)
     report.tests = scanTestFixtures(fixtureInputs(), target, base)
     for (const item of report.tests.findings.filter(f => f.level === 'review')) {
       issues.push(item.file + ':' + item.line + ' ' + item.code + ' ' + item.key)
@@ -165,6 +167,7 @@ export function run(options) {
   }
   for (const issue of issues) console.error(issue)
   console.log(JSON.stringify({ ...report.target, status: report.status, tests: report.tests?.files, sites: report.tests?.sites,
+    slots: report.slots?.checked.length, fallback: report.slots?.fallback,
     hints: report.tests?.findings.filter(f => f.level === 'hint').length, pending: report.pending, written: report.written }))
   return report.status === 'ok' ? 0 : report.status === 'error' ? 2 : 1
 }

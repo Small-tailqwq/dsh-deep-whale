@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
+    "@types/react": "18.3.32",
     "css-tree": "3.2.1",
     "jsdom": "29.1.1",
     "lightningcss": "^1.32.0",

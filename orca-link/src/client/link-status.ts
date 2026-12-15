@@ -12,7 +12,7 @@ export type LinkStatus =
   | 'offline'
   | 'ready'
 
-const STATUS_LABELS: Record<LinkStatus, string> = {
+export const STATUS_LABELS: Record<LinkStatus, string> = {
   standby: 'LINK ACTIVE',
   syncing: 'LINK SYNC',
   working: 'TASK RUNNING',
@@ -25,9 +25,7 @@ const STATUS_LABELS: Record<LinkStatus, string> = {
   ready: 'SESSION READY',
 }
 
-const SIGNAL_SELECTOR = '[data-orca-link-signal]'
 const TRANSCRIPT_COALESCE_MS = 120
-const SIGNAL_LABEL_SELECTOR = '[data-orca-link-signal-label]'
 
 function conversationRoot(body: HTMLElement): HTMLElement | null {
   for (const candidate of body.querySelectorAll<HTMLElement>('[data-phase]')) {
@@ -113,11 +111,6 @@ export function installOrcaLinkStatus(body: HTMLElement): () => void {
   const synchronize = (): void => {
     const status = resolveStatus(body, conversationRoot(body))
     if (body.dataset.orcaLinkStatus !== status) body.dataset.orcaLinkStatus = status
-    const chip = body.querySelector<HTMLElement>(SIGNAL_SELECTOR)
-    if (chip === null) return
-    const label = chip.querySelector<HTMLElement>(SIGNAL_LABEL_SELECTOR)
-    if (chip.dataset.orcaLinkStatus !== status) chip.dataset.orcaLinkStatus = status
-    if (label !== null && label.textContent !== STATUS_LABELS[status]) label.textContent = STATUS_LABELS[status]
   }
 
   // resolveStatus reads the transcript (running rows, the turn tail, errors)
@@ -161,9 +154,5 @@ export function installOrcaLinkStatus(body: HTMLElement): () => void {
     if (transcriptTimer !== undefined) clearTimeout(transcriptTimer)
     if (originalBodyStatus === null) body.removeAttribute('data-orca-link-status')
     else body.setAttribute('data-orca-link-status', originalBodyStatus)
-    const chip = body.querySelector<HTMLElement>(SIGNAL_SELECTOR)
-    chip?.removeAttribute('data-orca-link-status')
-    const label = chip?.querySelector<HTMLElement>(SIGNAL_LABEL_SELECTOR)
-    if (label !== null && label !== undefined) label.textContent = STATUS_LABELS.standby
   }
 }

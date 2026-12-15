@@ -12,7 +12,7 @@ export function installMaidRelationalMarkers(ctx: Context): void {
     },
     {
       scope: "[data-phase='hero']",
-      rules: [{ selector: "[class*='headline']:has(> [class*='fish'])", attribute: 'data-maid-hero-headline' }],
+      rules: [{ selector: "div:has(> span > [data-slot='conversation.hero.brand.mark'])", attribute: 'data-maid-hero-headline' }],
     },
     {
       scope: '[data-composer-card]',

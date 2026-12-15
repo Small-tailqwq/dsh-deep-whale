@@ -106,7 +106,7 @@ body[data-dsh-orca-link] {
    passive chrome; native and skin-owned controls keep their no-drag regions.
    !important outranks the host rule's :not(#root) specificity. */
 html[data-platform='darwin'] body[data-dsh-orca-link]
-  > :is([data-skin-chrome='light-scene'], [data-skin-chrome='dark-scene'], [data-skin-chrome='spine'], [data-skin-chrome='standby']) {
+  > :is([data-skin-chrome='light-scene'], [data-skin-chrome='dark-scene'], [data-skin-chrome='spine']) {
   -webkit-app-region: initial !important;
 }
 
@@ -1607,20 +1607,7 @@ body[data-dsh-orca-link]
   background: color-mix(in srgb, var(--orca-blue) 7%, transparent);
 }
 
-/* Replace the production shell wordmark while preserving its new-session button.
-   The official mark and name sit inside slot divs below the brand button; the
-   flat `> svg` rule also covers a mark rendered directly under it. */
-body[data-dsh-orca-link] [data-orca-link-brand] > svg,
-body[data-dsh-orca-link] [data-orca-link-brand] [data-slot='sidebar.brand.mark'] svg {
-  display: none;
-}
-body[data-dsh-orca-link] [data-orca-link-brand] [data-slot='sidebar.brand.name'] {
-  display: none !important;
-}
-body[data-dsh-orca-link] [data-orca-link-brand] {
-  align-self: center;
-  height: 30px;
-}
+/* The host owns the brand button, the macOS drag region and the rail toggle. */
 body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > :first-child {
   position: relative;
 }
@@ -1642,35 +1629,21 @@ body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > :first-child::af
 }
 body[data-dsh-orca-link] .dshWordmark {
   display: block;
-  position: absolute;
-  z-index: 1;
-  top: calc(21px + var(--orca-stage-top, 0px));
-  left: 0;
-  width: 118px;
+  flex: none;
+  width: 33px;
   height: 30px;
-  min-width: 118px;
   max-width: none;
   color: #11151b;
   opacity: 0.82;
   pointer-events: none;
-  /* The rail and wide logo share a 36px vertical center. Use the final
-     track width, independent of the host logo row's delayed layout switch. */
-  transform: translateX(calc((var(--orca-sidebar-width, 56px) - 118px) / 2)) scale(0.28);
-  transform-origin: center;
-  transition:
-    opacity 150ms ease,
-    transform var(--orca-track-duration) var(--orca-track-ease);
+  transition: opacity 150ms ease;
 }
 body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] .dshWordmark {
+  width: 118px;
   opacity: 1;
-  transform: translateX(16px) scale(1);
 }
 body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] > :first-child > :first-child::after {
   animation: orcaWordmarkScan 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-body[data-dsh-orca-link] [data-slot='sidebar']:not([data-orca-sidebar-wide]) > :first-child > :first-child > button:first-of-type > svg,
-body[data-dsh-orca-link] [data-slot='sidebar']:not([data-orca-sidebar-wide]) > :first-child > :first-child > button:first-of-type [data-slot='sidebar.brand.mark'] svg {
-  opacity: 0;
 }
 body[data-dsh-orca-link][data-ds-dark-theme] .dshWordmark { color: #eef4ff; }
 
@@ -1777,7 +1750,7 @@ body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] :is([data
   opacity: 1;
 }
 
-body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > .statusCharacter {
+body[data-dsh-orca-link] [data-slot='sidebar'] [data-orca-stage-anchor] > .statusCharacter {
   --orca-character-signal: var(--orca-cyan);
   position: absolute;
   z-index: 1;
@@ -1799,7 +1772,7 @@ body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > .statusCharacter
   will-change: opacity;
 }
 
-body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] > :first-child > .statusCharacter {
+body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] [data-orca-stage-anchor] > .statusCharacter {
   opacity: 1;
   transition: opacity 120ms ease-out;
 }
@@ -1944,13 +1917,6 @@ body[data-dsh-orca-link] .statusCharacter[data-orca-link-status='review'] [data-
     linear-gradient(currentColor, currentColor) 3px 9px / 7px 1px no-repeat;
 }
 
-/* The native New Session control keeps its handler and reserves the portrait
-   stage in normal flow. Its hit plane shares the portrait's sidebar-root
-   coordinates, including the desktop top-strip offset. */
-html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] [data-orca-link-brand] {
-  pointer-events: none;
-}
-
 /* Only the native New Session seat owns the portrait's space and hit plane.
    The host's collapsed class also gates zero-width Windows caption mode. */
 @media (min-width: 901px) {
@@ -2035,12 +2001,12 @@ html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [dat
     }
 
     &:has(button[class*='newSession']:is(:hover, :focus-visible), button:is(:hover, :focus-visible) > svg[data-icon^='dsw-icon-upload-outline-']) {
-      & ~ .statusCharacter::before { opacity: 0.72; }
+      & .statusCharacter::before { opacity: 0.72; }
       & > [data-slot='sidebar.session.action'] > button:has(> svg[data-icon^='dsw-icon-upload-outline-']) {
         opacity: 1;
       }
       @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-        & ~ .statusCharacter::before,
+        & .statusCharacter::before,
         & > [data-slot='sidebar.session.action'] > button:has(> svg[data-icon^='dsw-icon-upload-outline-']) {
           animation: stageImportSignal 280ms linear;
         }
@@ -2048,7 +2014,7 @@ html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [dat
     }
   }
 
-  html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] > :first-child:not([class*='collapsed']) > [class*='logoRow'] + [class*='newSessionRow'] > [data-slot='sidebar.session.action'] > :not(button[class*='newSession'], [role='tooltip'], :has(button[class*='newSession']), button:has(> svg[data-icon^='dsw-icon-upload-outline-'])) {
+  html:not([data-dsh-whale-orca-character='hidden']) body[data-dsh-orca-link] [data-slot='sidebar'][data-orca-sidebar-wide] > :first-child:not([class*='collapsed']) > [class*='logoRow'] + [class*='newSessionRow'] > [data-slot='sidebar.session.action'] > :not([data-orca-stage-anchor], button[class*='newSession'], [role='tooltip'], :has(button[class*='newSession']), button:has(> svg[data-icon^='dsw-icon-upload-outline-'])) {
     position: relative;
     z-index: 3;
   }
@@ -2255,14 +2221,6 @@ html[data-platform='darwin'] body[data-dsh-orca-link] {
 html[data-platform='darwin'] body[data-dsh-orca-link]
     [data-slot='sidebar'] > :first-child > [class*='topStrip']:first-child::after {
   top: calc(21px + var(--orca-stage-top));
-}
-
-/* On macOS the host brand is a plain span in the logo row, not the tagged
-   brand button of the web shell, so ORCA's replacement wordmark would print
-   over "deepseek HARNESS". It has no action there; hide it in place. */
-html[data-platform='darwin'] body[data-dsh-orca-link]
-    [data-slot='sidebar'] > :first-child > [class*='logoRow'] > [class*='brand'] {
-  visibility: hidden;
 }
 
 /* Official rail tooltips are rendered beside their anchors instead of through
@@ -2990,12 +2948,12 @@ body[data-dsh-orca-link] ::-webkit-scrollbar-thumb {
 }
 body[data-dsh-orca-link] ::-webkit-scrollbar-thumb:hover { background-color: var(--orca-blue); }
 
-/* Signal chip riding the sidebar logo row, right of the replacement wordmark. */
+/* The host separates the two brand slots by 5px. */
 body[data-dsh-orca-link] .signalChip {
   --orca-signal-color: var(--orca-cyan);
   --orca-signal-wash: color-mix(in srgb, var(--orca-signal-color) 8%, transparent);
-  position: absolute; z-index: 1; top: 50%; left: 136px;
-  transform: translateY(-50%);
+  flex: none;
+  margin-left: 5px;
   display: flex; align-items: center; gap: 7px;
   box-sizing: border-box;
   min-height: 18px;
@@ -3325,8 +3283,10 @@ body[data-dsh-orca-link][data-orca-sidebar-dragging] .spine { transition: none; 
 
 /* ---- Hero橱窗：空态是皮肤的展示窗口 -------------------------------------- */
 
-body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge']) {
-  display: inline-block;
+body[data-dsh-orca-link] [data-slot='conversation.hero.headline'],
+body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([data-slot], [class*='previewBadge']) {
+  /* Keep the caret in the same flex item as the display:contents title slot. */
+  display: inline-block !important;
   min-width: 8.2em;
   color: var(--orca-ink);
   font-size: 30px;
@@ -3335,7 +3295,8 @@ body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([c
   text-align: left;
   white-space: nowrap;
 }
-body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge'])::after {
+body[data-dsh-orca-link] [data-slot='conversation.hero.headline']::after,
+body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([data-slot], [class*='previewBadge'])::after {
   content: '';
   display: inline-block;
   width: 9px; height: 9px; margin-left: 10px;
@@ -3700,7 +3661,7 @@ body[data-dsh-orca-link] .standby {
   font: 500 8px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
   letter-spacing: 0.2em; pointer-events: none;
 }
-body[data-dsh-orca-link][data-orca-scene='hero'] .standby { display: flex; }
+body[data-dsh-orca-link][data-orca-scene='hero'] .standby:not([hidden]) { display: flex; }
 body[data-dsh-orca-link] .standbyLine {
   flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--orca-line));
 }
@@ -3852,7 +3813,7 @@ body[data-dsh-orca-link] {
   /* Match the light's base selector specificity so this also hides its fixed
      Windows caption placement at narrow widths. */
   body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > .pricingLight { display: none; }
-  body[data-dsh-orca-link][data-orca-scene='hero'] .standby { display: none; }
+  body[data-dsh-orca-link][data-orca-scene='hero'] .standby:not([hidden]) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3884,7 +3845,8 @@ body[data-dsh-orca-link] {
   body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog'],
   body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::before,
   body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > [role='dialog']::after,
-  body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge'])::after,
+  body[data-dsh-orca-link] [data-slot='conversation.hero.headline']::after,
+  body[data-dsh-orca-link] [data-phase='hero'] [class*='titleGroup'] > span:not([data-slot], [class*='previewBadge'])::after,
   body[data-dsh-orca-link] [data-composer-seat][data-orca-composer-entering] [data-composer-card],
   body[data-dsh-orca-link] [data-orca-composer-ghost],
   body[data-dsh-orca-link] [data-composer-seat][data-orca-composer-restoring] [data-composer-card],

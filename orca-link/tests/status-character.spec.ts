@@ -79,7 +79,7 @@ describe('ORCA LINK status character', () => {
     vi.useFakeTimers()
     document.body.innerHTML = '<div data-slot="sidebar"><div><div></div></div></div>'
     document.body.dataset.orcaLinkStatus = 'standby'
-    const dispose = installOrcaStatusCharacter(document.body, classes)
+    const dispose = installOrcaStatusCharacter(document.querySelector<HTMLElement>("[data-slot='sidebar'] > :first-child")!, classes)
 
     const character = document.querySelector<HTMLElement>('[data-orca-link-character]')!
     const sprite = document.querySelector<HTMLElement>('[data-orca-link-character-sprite]')!
@@ -95,7 +95,7 @@ describe('ORCA LINK status character', () => {
   it('mounts in the sidebar stage, follows body status, and retracts cleanly', async () => {
     document.body.innerHTML = '<div data-slot="sidebar"><div><div></div></div></div>'
     document.body.dataset.orcaLinkStatus = 'working'
-    const dispose = installOrcaStatusCharacter(document.body, classes)
+    const dispose = installOrcaStatusCharacter(document.querySelector<HTMLElement>("[data-slot='sidebar'] > :first-child")!, classes)
 
     const character = document.querySelector<HTMLElement>('[data-orca-link-character]')!
     const sprite = character.querySelector<HTMLElement>('[data-orca-link-character-sprite]')!

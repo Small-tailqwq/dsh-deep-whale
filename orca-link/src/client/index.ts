@@ -12,16 +12,16 @@ import { installOrcaComposerCollapse } from './composer-collapse.ts'
 import { installOrcaComposerDismiss } from './composer-dismiss.ts'
 import { installOrcaComposerMotion } from './composer-motion.ts'
 import { installOrcaCustomization } from './customization.ts'
-import { installOrcaHeadlineTypewriter } from './headline-typewriter.ts'
+import { installHeadlineSlot } from './headline-slot.tsx'
 import { installOrcaIcons } from './icons.ts'
 import { installOrcaLinkStatus } from './link-status.ts'
-import { hasMutationOutsideTranscript } from './mutation-filter.ts'
+import type { SkinSlots } from '../../../shared/skin-slots.mts'
 import { installOrcaPageIcons } from './page-icons.ts'
 import { installOrcaPricingLight } from './pricing-light.ts'
 import { installOrcaRailSearch } from './rail-search.ts'
-import { installOrcaScene } from './scene.ts'
+import { installOrcaScene } from './scene.tsx'
 import { installOrcaSettingsOverlay } from './settings-overlay.ts'
-import { installOrcaStatusCharacter } from './status-character.ts'
+import { installSidebarSlots } from './sidebar-slots.tsx'
 import { installOrcaTerminalPerformance } from './terminal-performance.ts'
 import { installOrcaWindowResume } from './window-resume.ts'
 import { installOrcaWindowsMenu } from './windows-menu.ts'
@@ -46,61 +46,6 @@ const SETTINGS_OPEN_ATTRIBUTE = 'data-orca-settings-open'
 const SIDEBAR_DRAGGING_ATTRIBUTE = 'data-orca-sidebar-dragging'
 const APP_FRAME_SELECTOR = "[id='root'] > div[data-slot='root'] > div"
 const cls = (name: keyof typeof css): string => css[name] ?? ''
-
-const DSH_WORDMARK = [
-  '<path fill-rule="evenodd" clip-rule="evenodd" d="M4 5H44L57 17V28L44 39H4V5ZM16 14V30H40L46 25V20L40 14H16Z" fill="currentColor"/>',
-  '<path d="M70 5H119L110 14H80L76 18H108L118 27L106 39H59L68 30H101L105 26H72L62 17L70 5Z" fill="currentColor"/>',
-  '<path d="M125 5H137V18H163V5H175V39H163V27H137V39H125V5Z" fill="currentColor"/>',
-].join('')
-
-// The logo row is the sidebar root's first child, except on the macOS desktop,
-// where the host puts a draggable top strip (system window buttons and the
-// sidebar toggle) in front of it.
-const SIDEBAR_LOGO_ROW_SELECTOR = "[data-slot='sidebar'] > :first-child > :is([class*='logoRow'], :first-child:not([class*='topStrip']))"
-
-function text(tag: string, className: string, value: string): HTMLElement {
-  const element = document.createElement(tag)
-  element.className = className
-  element.textContent = value
-  return element
-}
-
-function mountDshWordmark(): boolean {
-  const row = document.querySelector(SIDEBAR_LOGO_ROW_SELECTOR)
-  if (!(row instanceof HTMLElement)) return false
-
-  const buttons = Array.from(row.querySelectorAll<HTMLButtonElement>(':scope > button'))
-  const brand = buttons.find((button, index) => {
-    const label = button.getAttribute('aria-label') ?? ''
-    return index === 0 && (buttons.length > 1 || !/sidebar|侧边栏/i.test(label))
-  })
-  if (brand) brand.dataset.orcaLinkBrand = ''
-  const sidebar = row.parentElement!
-  if (!sidebar.querySelector(':scope > [data-orca-link-wordmark]')) {
-    const wordmark = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    wordmark.classList.add(cls('dshWordmark'))
-    wordmark.dataset.orcaLinkWordmark = ''
-    wordmark.dataset.skinChrome = 'wordmark'
-    wordmark.setAttribute('viewBox', '0 0 180 44')
-    wordmark.setAttribute('aria-hidden', 'true')
-    wordmark.innerHTML = DSH_WORDMARK
-    sidebar.append(wordmark)
-  }
-  if (!row.querySelector(':scope > [data-orca-link-signal]')) {
-    const chip = document.createElement('span')
-    chip.className = cls('signalChip')
-    chip.dataset.orcaLinkSignal = ''
-    chip.dataset.skinChrome = 'signal'
-    chip.setAttribute('aria-hidden', 'true')
-    const dot = document.createElement('span')
-    dot.className = cls('signalDot')
-    const label = text('span', cls('signalChipLabel'), 'LINK ACTIVE')
-    label.dataset.orcaLinkSignalLabel = ''
-    chip.append(dot, label)
-    row.append(chip)
-  }
-  return true
-}
 
 // The sidebar slot owns its width and wide state; only the open settings
 // portal needs a body copy. Local writes leave the transcript out of the
@@ -130,9 +75,9 @@ function syncSidebarWidth(body: HTMLElement, pane: Element, dragging: boolean, s
   return width
 }
 
-export const inject = ['layout']
+export const inject = ['layout', 'slots']
 
-export function apply(ctx: PanelContext): void {
+export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   const body = document.body
   installPanelPageState(ctx, body, 'data-orca-panel-page')
   installOrcaRelationalMarkers(ctx)
@@ -154,33 +99,18 @@ export function apply(ctx: PanelContext): void {
   body.style.setProperty(LIGHT_ACTIVE_ART_PROPERTY, `url("${ORCA_LINK_LIGHT_ACTIVE_ART}")`)
   body.style.setProperty(DARK_HERO_ART_PROPERTY, `url("${ORCA_LINK_DARK_HERO_ART}")`)
   body.style.setProperty(DARK_ACTIVE_ART_PROPERTY, `url("${ORCA_LINK_DARK_ACTIVE_ART}")`)
-  const disposeScene = installOrcaScene(body)
+  installOrcaScene(ctx.slots)
   const disposeComposerMotion = installOrcaComposerMotion(body)
   const disposeComposerCollapse = installOrcaComposerCollapse(body)
-  const disposeHeadlineTypewriter = installOrcaHeadlineTypewriter(body)
+  const disposeHeadlineTypewriter = installHeadlineSlot(body, ctx.slots)
   const disposeIcons = installOrcaIcons(body)
   const disposeRailSearch = installOrcaRailSearch(body)
   const disposeWindowResume = installOrcaWindowResume(body)
   const disposeTerminalPerformance = installOrcaTerminalPerformance(body)
   ctx.effect(() => installOrcaSettingsOverlay(body), 'ui-skin-orca-link: settings overlay')
 
-  let wordmarkRow: Element | null = null
-  const wordmarkObserver = new MutationObserver((records) => {
-    if (!hasMutationOutsideTranscript(records)) return
-    // Conversation updates cannot replace chrome inside a connected logo row.
-    if (wordmarkRow?.isConnected && !records.some(record => wordmarkRow!.contains(record.target))) return
-    mountDshWordmark()
-    wordmarkRow = document.querySelector(SIDEBAR_LOGO_ROW_SELECTOR)
-  })
-  mountDshWordmark()
-  wordmarkRow = document.querySelector(SIDEBAR_LOGO_ROW_SELECTOR)
   const disposeLinkStatus = installOrcaLinkStatus(body)
-  const disposeStatusCharacter = installOrcaStatusCharacter(body, {
-    character: cls('statusCharacter'),
-    characterBubble: cls('statusCharacterBubble'),
-    characterFrame: cls('statusCharacterFrame'),
-    characterSprite: cls('statusCharacterSprite'),
-  })
+  installSidebarSlots(ctx.slots)
   const disposePricingLight = installOrcaPricingLight(body, {
     light: cls('pricingLight'),
     housing: cls('pricingHousing'),
@@ -195,7 +125,6 @@ export function apply(ctx: PanelContext): void {
     tooltipKey: cls('pricingTooltipKey'),
     tooltipValue: cls('pricingTooltipValue'),
   })
-  wordmarkObserver.observe(body, { childList: true, subtree: true })
 
   const spine = document.createElement('div')
   spine.className = cls('spine')
@@ -323,21 +252,11 @@ export function apply(ctx: PanelContext): void {
   darkActiveScene.className = `${cls('darkSceneLayer')} ${cls('darkSceneActive')}`
   darkScene.append(darkHeroScene, darkActiveScene)
 
-  const standby = document.createElement('div')
-  standby.className = cls('standby')
-  standby.dataset.skinChrome = 'standby'
-  standby.setAttribute('aria-hidden', 'true')
-  standby.append(text('span', cls('standbyLine'), ''))
-  standby.append(text('span', cls('standbyCopy'), 'ORCA LINK STANDBY'))
-  standby.append(text('span', cls('standbyLine'), ''))
-
   document.title = SKIN_TITLE
-  body.append(lightScene, darkScene, spine, standby)
+  body.append(lightScene, darkScene, spine)
 
   ctx.effect(() => () => {
-    disposeScene()
     disposeLinkStatus()
-    disposeStatusCharacter()
     disposePricingLight()
     disposeHeadlineTypewriter()
     disposeComposerCollapse()
@@ -359,13 +278,6 @@ export function apply(ctx: PanelContext): void {
     lightScene.remove()
     darkScene.remove()
     spine.remove()
-    standby.remove()
-    wordmarkObserver.disconnect()
-    document.querySelectorAll('[data-orca-link-wordmark]').forEach((wordmark) => wordmark.remove())
-    document.querySelectorAll('[data-orca-link-signal]').forEach((chip) => chip.remove())
-    document.querySelectorAll('[data-orca-link-brand]').forEach((brandButton) => {
-      brandButton.removeAttribute('data-orca-link-brand')
-    })
     if (document.title === SKIN_TITLE) document.title = originalTitle
   }, 'ui-skin-orca-link: technical chrome')
 }

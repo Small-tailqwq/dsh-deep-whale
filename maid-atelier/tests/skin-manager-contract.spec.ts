@@ -44,7 +44,7 @@ describe('skin-manager stylesheet contract', () => {
 
   it('applies the optional typeface to the Lexical composer surface', () => {
     const composerTypography = css.match(
-      /\[data-composer-card\]\s+:is\(([\s\S]*?)\)\s*\{\s*font-family: Georgia/,
+      /\[data-slot='conversation\.composer\.bar'\] \[data-composer-card\]\s+:is\(([^{}]*)\)\s*\{\s*font-family: var\(--maid-prose-font\)/,
     )?.[1] ?? ''
     expect(composerTypography).toContain('[data-composer-input]')
     expect(composerTypography).not.toContain('[data-input-backdrop]')
