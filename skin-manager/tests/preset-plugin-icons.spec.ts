@@ -128,10 +128,10 @@ describe('preset plugin icons', () => {
       <div data-plugin-item-detail="ui-cua"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></div></div>`
     const rules = [...style.sheet!.cssRules] as CSSStyleRule[]
     const svg = readFileSync(join(root, 'assets/plugin-icons/computer-use.svg'), 'utf8')
-    const css = readFileSync(join(root, 'src/client/plugin-icons.generated.module.css'), 'utf8')
-    const rawMatch = css.match(/data-plugin-item="ui-cua"[^\n]+url\("data:image\/svg\+xml,([^"\n]+)"\)/)
-    expect(rawMatch).not.toBeNull()
-    expect(decodeURIComponent(rawMatch![1]!)).toBe(svg)
+    const definition = createPresetPluginIcons()
+    cleanups.push(() => definition.apply(null))
+    definition.apply(enabled)
+    expect(getComputedStyle(document.documentElement).getPropertyValue('--dsh-preset-plugin-native')).toBe('hidden')
     const icons = document.querySelectorAll('.x_cardIcon')
     expect(icons).toHaveLength(2)
     for (const icon of icons) {
@@ -140,8 +140,11 @@ describe('preset plugin icons', () => {
       expect(matched).toHaveLength(1)
       const value = matched[0]!.style.getPropertyValue('--dsh-preset-plugin-icon')
       expect(value.replace(/\\([()])/g, '$1')).toContain(encodeURIComponent(svg))
-      expect(rules.some(rule => rule.style.getPropertyValue('visibility') && img.matches(rule.selectorText))).toBe(true)
+      const native = rules.find(rule => rule.style.getPropertyValue('visibility') && img.matches(rule.selectorText))
+      expect(native?.style.getPropertyValue('visibility').replace(/\s/g, '')).toBe('var(--dsh-preset-plugin-native,visible)')
     }
+    definition.apply(null)
+    expect(getComputedStyle(document.documentElement).getPropertyValue('--dsh-preset-plugin-native')).toBe('')
   })
 
   it.each(['maid-atelier', 'orca-link'])('embeds the original %s SVG bytes in the active skin stylesheet', skin => {
