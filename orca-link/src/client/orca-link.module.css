@@ -566,6 +566,14 @@ body[data-dsh-orca-link][data-ds-dark-theme][data-orca-panel-page] [data-slot='m
   --dsw-alias-bg-base: #0c111a;
 }
 
+/* A page may register a nested slot under `main` (skillhub-dsh renders its
+   skillhub.catalog page through one); the extra anchor is display: contents
+   like the main outlet, so the lift has to land on what that anchor renders. */
+body[data-dsh-orca-link][data-orca-panel-page] [data-slot='main'] [data-slot] > * {
+  position: relative;
+  z-index: 2;
+}
+
 /* dshmarket's plugins-tab rows paint the base token even while in flow, which
    reads as a pale block on the sheet. The market marks a row once it sticks
    (`data-dshm-stuck`, its theming hook) and reads `--dshm-stuck-bg` for that
