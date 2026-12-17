@@ -26,7 +26,7 @@ const fixture = JSON.parse(readFileSync(resolve(skin, 'tests/fixtures/dsh-icons.
 const targetCommit = git('rev-parse', '--verify', `${values.ref ?? fixture.hostCommit}^{commit}`)
 const baseCommit = git('rev-parse', '--verify', `${values.base ?? fixture.hostCommit}^{commit}`)
 const hash = text => createHash('sha256').update(text).digest('hex')
-const roots = /^packages\/(client|extensions|experimental)\/[^/]+\/src\/.*\.(tsx?|css)$/
+const roots = /^packages\/(client|computer-use|extensions|experimental)\/[^/]+\/src\/.*\.(tsx?|css)$/
 
 function snapshot(commit) {
   const paths = git('ls-tree', '-r', '--name-only', commit).split('\n').filter(path => roots.test(path))

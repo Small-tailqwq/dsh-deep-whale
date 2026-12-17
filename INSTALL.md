@@ -57,20 +57,16 @@ Restart DSH once after adding packages. With the manager enabled, open **Setting
 
 ## Update
 
-**Desktop** — If your plugin page has no update control, uninstall the plugin you want to update, add it again, enable it and restart DSH.
+**Plugin page (desktop and Web)** — For npm installs, open the plugin under **Plugins**, expand **Versions**, tick **Show prereleases** and update to the version you want. Alternatively, uninstall the plugin, add it again, enable it and restart DSH.
 
-**CLI Web** — Keep only the names of installed packages in this command, then refresh the page.
+**CLI Web, npm** — Rerun the `add` commands above with the new version number, then refresh the page. Prereleases are pinned to the installed version, so `dsh plugin update` does not upgrade them.
+
+**CLI Web, GitHub** — Keep only the names of installed packages in this command, then refresh the page.
 
 ```sh
 dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager' '@smalltailqwq/dsh-client-ui-skin-maid-atelier' '@smalltailqwq/dsh-client-ui-skin-orca-link'
 ```
 
-With its default settings, the bundled pnpm 11.7.0 prefers npm releases at least 24 hours old. To request a new release immediately, use an explicit caret range in **Add plugin**, for example `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2`. The equivalent CLI command is
-
-```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2'
-```
-
-This keeps the caret range for future updates and records an exception in `pnpm-workspace.yaml` under `minimumReleaseAgeExclude`. Omitting the caret pins the version. Other pnpm versions and policies can differ. The npm age check does not apply to GitHub installs.
+Include the version number when installing from npm. Without one, DSH's bundled pnpm only picks releases at least 24 hours old by default. GitHub installs have no such limit.
 
 See the [README](README.en.md) for local installs, switching, troubleshooting and credits. Artwork is licensed under CC BY-NC-SA 4.0 for noncommercial use.

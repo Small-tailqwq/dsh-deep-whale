@@ -56,7 +56,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-在默认配置下，DSH 捆绑的 pnpm 11.7.0 优先选择发布满 24 小时的 npm 版本。想立即安装某个刚发布的新版，可以在同一个「添加插件」框里填入 `包名@^版本号`，例如 `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2`（不加命令前缀）。这次显式 `add` 会安装新版，并把具体版本写入 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`，依赖仍保持 caret 范围。此行为对应捆绑版本及默认配置，其他 pnpm 版本或自定义策略可能不同。GitHub 来源不受这项 npm 包龄检查影响。
+请带上版本号。不写版本号时，DSH 内置的 pnpm 默认只选发布满 24 小时的版本，可能装到旧版；GitHub 来源没有这个限制。
 
 桌面版通过应用管理自己的 `desktop` profile，不需要先配置 `dsh` 命令。下面的 `web` 命令不会给桌面版安装皮肤。
 
@@ -69,7 +69,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 | | npm（推荐） | GitHub |
 |---|---|---|
 | 拿到的版本 | 正式发布的版本，有固定版本号 | `main` 分支上的最新代码 |
-| 什么时候能用上修复 | 通常在发版约 24 小时后（DSH 内置 pnpm 的默认包龄策略） | 修复合并后马上就能装 |
+| 什么时候能用上修复 | 发布新版本后 | 修复合并后马上就能装 |
 | 网络 | 可以配置 npm 镜像源，国内一般更稳 | 需要能访问 GitHub |
 
 拿不准就选 npm。复制对应系统的命令运行即可，不需要 clone 仓库。
@@ -108,9 +108,17 @@ dsh plugin --profile web add 'github:Small-tailqwq/dsh-deep-whale#main&path:/ski
 
 ## 更新
 
-**桌面版：**截至 DSH 0.2.0-rc.2，插件页没有升级入口，也不会自动更新第三方插件。在「插件」列表卸载要更新的插件，再按上面的步骤重新安装并启用，完成后重启 DSH。
+**在插件页更新（桌面版、Web 版通用）：**从 npm 安装的皮肤，在侧栏「插件」里打开它的详情，展开「版本」，勾选「显示预发布版本」，再点目标版本的「更新到」。DSH 不会主动提示预发布版的更新。也可以卸载后按上面的步骤重新安装，完成后重启 DSH。
 
-**CLI Web 版：**只保留你实际安装的包名。
+**npm 来源，用命令行：**把上面安装命令里的版本号换成新版本，重新运行即可。版本号见各包的 npm 页面，例如：
+
+```sh
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+```
+
+预发布版安装后会固定在该版本，`dsh plugin update` 不会升级它。
+
+**GitHub 来源，用命令行：**只保留你实际安装的包名，会拉取 `main` 上的最新代码。
 
 ```sh
 # Linux / macOS / WSL
@@ -122,15 +130,7 @@ dsh plugin --profile web update @smalltailqwq/dsh-client-ui-skin-deep-whale-mana
 dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager' '@smalltailqwq/dsh-client-ui-skin-maid-atelier' '@smalltailqwq/dsh-client-ui-skin-orca-link'
 ```
 
-这条命令对 npm 和 GitHub 两种来源都适用：npm 来源会更新到最新发布的版本，GitHub 来源会拉取 `main` 上的最新代码。更新后刷新页面即可，不需要重启 DSH。如果这个 profile 里只装了本仓库的皮肤，也可以直接运行 `dsh plugin --profile web update` 更新全部插件。
-
-在默认配置下，DSH 内置的 pnpm 11.7.0 优先选择发布满 24 小时的 npm 版本，所以 `update` 可能仍停在旧版。要立即安装某个新版，可以显式 `add` 包名加 `@^版本号`：pnpm 会安装新版，并把具体版本写入 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`，依赖仍保持 caret 范围。其他 pnpm 版本或自定义策略可能不同。版本号见 [Releases](https://github.com/Small-tailqwq/dsh-deep-whale/releases)：
-
-```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2'
-```
-
-版本号前的 `^` 不要省：省掉后会固定在这个版本，以后的 `update` 就不会再升级了。
+更新后刷新页面即可，不需要重启 DSH。
 
 ## 遇到问题
 

@@ -562,6 +562,11 @@ describe('Orca Link skin apply', () => {
     expect(label.textContent).toBe('INPUT REQUIRED')
 
     scroll.querySelector('[data-question-key]')?.parentElement?.remove()
+    scroll.append(Object.assign(document.createElement('div'), { innerHTML: '<div data-cua-first-use="notice"></div>' }))
+    await settleLinkStatus()
+    expect(label.textContent).toBe('INPUT REQUIRED')
+
+    scroll.querySelector('[data-cua-first-use]')?.parentElement?.remove()
     scroll.append(Object.assign(document.createElement('div'), { innerHTML: '<div data-plan-review-key="review"></div>' }))
     await settleLinkStatus()
     expect(label.textContent).toBe('PLAN REVIEW')

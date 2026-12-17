@@ -56,7 +56,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-Với cấu hình mặc định, pnpm 11.7.0 đi kèm DSH ưu tiên các phiên bản npm đã phát hành ít nhất 24 giờ. Để cài ngay một bản mới cụ thể, nhập `tên-package@^phiên-bản` vào cùng ô **Add plugin**, ví dụ `@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2` (không thêm tiền tố lệnh). Thao tác `add` chỉ định phiên bản này sẽ cài bản mới và ghi phiên bản chính xác vào `minimumReleaseAgeExclude` trong `pnpm-workspace.yaml`, đồng thời giữ dependency ở dạng khoảng phiên bản caret. Hành vi này áp dụng cho phiên bản đi kèm và cấu hình mặc định; phiên bản pnpm khác hoặc chính sách tùy chỉnh có thể khác. Nguồn GitHub không chịu kiểm tra tuổi package npm này.
+Hãy ghi kèm số phiên bản. Nếu không, pnpm đi kèm DSH mặc định chỉ chọn các phiên bản npm đã phát hành ít nhất 24 giờ, nên có thể cài phải bản cũ. Nguồn GitHub không có giới hạn này.
 
 Ứng dụng desktop tự quản lý profile `desktop`; bạn không cần thiết lập lệnh `dsh`. Các lệnh dùng `web` bên dưới không cài giao diện vào ứng dụng desktop.
 
@@ -108,9 +108,17 @@ Sau đó **khởi động lại DSH một lần**. Nếu đã cài trình quản
 
 ## Cập nhật
 
-**Desktop:** tính đến DSH 0.2.0-rc.2, trang plugin chưa có nút nâng cấp và plugin bên thứ ba không tự cập nhật. Gỡ plugin cần cập nhật trong **Plugins**, rồi làm theo các bước trên để cài lại và bật nó. Sau đó khởi động lại DSH.
+**Từ trang plugin (desktop và Web):** với giao diện cài từ npm, mở nó trong **Plugins**, mở rộng **Versions**, chọn **Show prereleases**, rồi bấm nút cập nhật ở phiên bản cần dùng. DSH không tự thông báo bản cập nhật prerelease. Bạn cũng có thể gỡ giao diện, cài lại theo các bước trên rồi khởi động lại DSH.
 
-**Bản Web qua CLI:** chỉ giữ tên các package bạn đã cài.
+**Nguồn npm, bằng dòng lệnh:** chạy lại lệnh cài đặt ở trên với số phiên bản mới (xem trên trang npm của từng package). Ví dụ:
+
+```sh
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+```
+
+Bản prerelease được cố định đúng phiên bản đã cài, nên `dsh plugin update` không nâng cấp nó.
+
+**Nguồn GitHub, bằng dòng lệnh:** chỉ giữ tên các package bạn đã cài; lệnh sẽ kéo code mới nhất trên `main`.
 
 ```sh
 # Linux / macOS / WSL
@@ -122,15 +130,7 @@ dsh plugin --profile web update @smalltailqwq/dsh-client-ui-skin-deep-whale-mana
 dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager' '@smalltailqwq/dsh-client-ui-skin-maid-atelier' '@smalltailqwq/dsh-client-ui-skin-orca-link'
 ```
 
-Lệnh này dùng được cho cả hai nguồn: nguồn npm sẽ lên bản phát hành mới nhất, nguồn GitHub sẽ kéo code mới nhất trên `main`. Cập nhật xong chỉ cần tải lại trang, không cần khởi động lại DSH. Nếu profile này chỉ có các giao diện của kho, có thể chạy `dsh plugin --profile web update` để cập nhật tất cả.
-
-Với cấu hình mặc định, pnpm 11.7.0 đi kèm DSH ưu tiên các phiên bản npm đã phát hành ít nhất 24 giờ, nên `update` có thể vẫn giữ bản cũ. Để cài ngay một bản mới cụ thể, hãy dùng `add` với `@^<phiên bản>` sau tên package: pnpm sẽ cài bản đó và ghi phiên bản chính xác vào `minimumReleaseAgeExclude` trong `pnpm-workspace.yaml`, đồng thời giữ dependency ở dạng khoảng phiên bản caret. Phiên bản pnpm khác hoặc chính sách tùy chỉnh có thể khác. Số phiên bản có tại [Releases](https://github.com/Small-tailqwq/dsh-deep-whale/releases):
-
-```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@^0.3.0-rc.2'
-```
-
-Đừng bỏ dấu `^`: thiếu nó, package sẽ bị cố định ở đúng phiên bản đó và các lần `update` sau sẽ không nâng cấp nữa.
+Cập nhật xong chỉ cần tải lại trang, không cần khởi động lại DSH.
 
 ## Khi gặp sự cố
 

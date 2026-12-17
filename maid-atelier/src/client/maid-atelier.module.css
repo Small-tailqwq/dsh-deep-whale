@@ -3012,7 +3012,7 @@ body[data-dsh-maid-atelier] [data-phase='hero'] {
 }
 
 /* Empty-state headline and workspace chip establish the atelier identity. */
-body[data-dsh-maid-atelier] [class*='headline'] {
+body[data-dsh-maid-atelier] [class*='headline']:not(:where([data-approval-key] *)) {
   color: var(--maid-ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 600;
@@ -3137,7 +3137,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='hero']
   background: rgba(238, 242, 251, 0.76);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline']:not(:where([data-approval-key] *)) {
   color: #f6eedf;
   text-shadow: 0 2px 5px rgba(3, 9, 28, 0.82), 0 0 20px rgba(116, 142, 205, 0.26);
 }
@@ -5437,9 +5437,10 @@ body[data-dsh-maid-atelier] [data-terminal] [class*='runState'][data-state='ongo
   filter: drop-shadow(0 0 6px rgba(197, 164, 104, 0.7));
 }
 
-/* Questions and plan reviews share the composer takeover surface. Pair each card surface with its own readable
-   copy instead of inheriting unrelated composer descendants' colors. */
+/* Questions, plan reviews and the Computer Use introduction share the composer takeover surface. Pair each
+   card surface with its own readable copy instead of inheriting unrelated composer descendants' colors. */
 body[data-dsh-maid-atelier] [data-plan-review-key],
+body[data-dsh-maid-atelier] [data-cua-first-use],
 body[data-dsh-maid-atelier] [data-question-key] {
   --dsw-alias-label-primary: #142044;
   --dsw-alias-label-primary-bluish: #233663;
@@ -5464,6 +5465,7 @@ body[data-dsh-maid-atelier] [data-question-key] {
 }
 
 body[data-dsh-maid-atelier] [data-plan-review-key] > section,
+body[data-dsh-maid-atelier] [data-cua-first-use] > section,
 body[data-dsh-maid-atelier] [data-question-key] > section {
   border-color: rgba(190, 153, 82, 0.66);
   background:
@@ -5526,6 +5528,7 @@ body[data-dsh-maid-atelier] [data-question-key] footer > :last-child button:firs
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plan-review-key],
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-cua-first-use],
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] {
   --dsw-alias-label-primary: #edf1fa;
   --dsw-alias-label-primary-bluish: #dbe4f7;
@@ -5548,6 +5551,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] {
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plan-review-key] > section,
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-cua-first-use] > section,
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] > section {
   border-color: rgba(211, 180, 119, 0.7);
   background:

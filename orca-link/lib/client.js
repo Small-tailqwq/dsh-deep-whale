@@ -1812,7 +1812,7 @@ window.__ModuleLoader__.load({
 		* the art groups.
 		*
 		* Product icons use the host's semantic symbol IDs. Library-external SVGs
-		* use distinctive drawing fragments from DSH 0.3.0-rc.2 (3c8592f5417a).
+		* use distinctive drawing fragments from DSH 0.3.0-rc.3 (181d6850adc0).
 		* Unmatched drawings, such as the brand wordmark and hero artwork, keep
 		* their host geometry.
 		*/
@@ -2214,7 +2214,7 @@ window.__ModuleLoader__.load({
 			["wifi-off-outline", "wifi-off"],
 			["window-outline", "window"]
 		]);
-		/** Inline glyph fragments verified against DSH 0.3.0-rc.2 (3c8592f5417a).
+		/** Inline glyph fragments verified against DSH 0.3.0-rc.3 (181d6850adc0).
 		* Shared contours are keyed by their distinguishing drawing, not the frame.
 		* Full target SVGs, including inline controls, live in tests/fixtures. */
 		const ICON_KEYS = [
@@ -2720,7 +2720,7 @@ window.__ModuleLoader__.load({
 			if (phase !== "active") return "ready";
 			if (root.querySelector("[data-approval-key]") !== null) return "approval";
 			if (root.querySelector("[data-plan-review-key]") !== null) return "review";
-			if (root.querySelector("[data-question-key]") !== null) return "input";
+			if (root.querySelector("[data-question-key], [data-cua-first-use]") !== null) return "input";
 			const input = root.querySelector("[data-composer-input][data-phase]");
 			if (input?.dataset.phase === "submitting" || input?.dataset.phase === "adjudicating" || input?.dataset.phase === "sending") return "syncing";
 			if (root.querySelector("svg[data-orca-link-icon='stop']") !== null || root.querySelector("[data-state='running'], [data-state='preparing'], [data-workflow-run][data-run-status='running']") !== null) return "working";

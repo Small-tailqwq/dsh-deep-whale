@@ -1,5 +1,11 @@
 # orca-link · ORCA LINK 虎鲸链路
 
+A DeepSeek Harness (DSH) skin plugin: a little black-whale operator, square corners throughout and icons redrawn in straight lines, in light and dark themes.
+
+| 亮色 | 暗色 |
+|---|---|
+| ![虎鲸链路亮色模式](https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/orca-link/preview/light.png) | ![虎鲸链路暗色模式](https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/orca-link/preview/dark.png) |
+
 DeepSeek Harness Web GUI 的虎鲸链路皮肤：酷酷的小黑鲸操作员，全直角界面加用直线重绘的图标；亮色机能，暗色治愈。纯展示层客户端插件——整套 UI 执行全局直角契约（按钮、输入框、卡片、菜单、弹窗、提示、标签、头像、滚动条及伪元素统一归零圆角，状态信号与 favicon 正方形化），官方图标库全部图形在运行时重绘为仅由水平线、垂直线、45 度折线与实心方块构成的直线图形；共有四组 16:9 场景：亮色为白色机械舱（角色站立挥手，任务开始后交叉淡化为捧起平板查看的工作姿态），暗色为夜间书房（角色坐在沙发椅上捧热饮，任务开始后交叉淡化为翻开书本阅读），两组房间各自区分空态与工作态；侧边栏顶部常驻面向会话区的状态角色（待机/同步/工作/授权/输入/审阅/完成/失败/离线/就绪，透明 WebP 图集随包分发）；侧栏词标旁常驻 LINK ACTIVE 方形信号点与峰谷定价红绿灯（北京时间）。`apply()` 设置 `data-dsh-orca-link` 作用域并管理可回收装饰层、动效监听、图标重绘层、页面图标（favicon 与 Web App manifest 的图标同用皮肤 web icon）和标题；effect 销毁器还原全部 CSS/DOM 写入；不注入服务、不发出 Cordis 事件、不触达模型请求。
 
 ## 特性
@@ -27,13 +33,15 @@ DSH 0.2.2-rc.3 起，新会话按钮由宿主的 `sidebar.session.action` 行渲
 
 > 若已安装 `@linxin666/dsh-web-all`（dsh-web），请从 dsh-web 自带的皮肤中心/安装入口安装其适配版 `maid-atelier` 与 `orca-link`，不要执行下面的 standalone 安装命令。两种发行方式的组件与样式契约不同，不能在同一 profile 中叠装。
 
-推荐连同皮肤管理器一起，从 npm 安装稳定版：
+推荐连同皮肤管理器一起，从 npm 安装：
 
 ```sh
 dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
 ```
 
-PowerShell 版本见仓库 README。未指定 dist-tag 时 npm 使用 `latest`。首次安装后重启一次 DSH，然后在“设置 → 皮肤管理”中选择“虎鲸链路”；之后切换走配置热重载。独立子包 link 仅用于本地开发。
+支持 DSH 0.3.0-rc.2 至 0.3.0 正式版，已在 0.3.0-rc.3 上验证。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
+
+首次安装后重启一次 DSH，然后在“设置 → 皮肤管理”中选择“虎鲸链路”；之后切换走配置热重载。独立子包 link 仅用于本地开发。
 
 加载即生效、卸载即复原（与皮肤中心/dsh-skin 的互斥切换兼容，`wiring.id` 为 `ui-skin-orca-link`）。
 
