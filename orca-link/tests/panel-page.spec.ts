@@ -32,6 +32,12 @@ describe('ORCA panel pages', () => {
     expect(root).not.toContain('backdrop-filter')
   })
 
+  it('lifts the root a nested slot anchor renders', () => {
+    const nested = block(`${GATE} [data-slot='main'] [data-slot] > *`)
+    expect(nested).toContain('position: relative')
+    expect(nested).toContain('z-index: 2')
+  })
+
   it('keeps the sticky-row base opaque and leaves cards and fields on the translucent layers', () => {
     const light = block(`${GATE} ${PAGE}`)
     const dark = block(`body[data-dsh-orca-link][data-ds-dark-theme][data-orca-panel-page] ${PAGE}`)

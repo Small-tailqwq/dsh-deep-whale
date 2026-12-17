@@ -2015,6 +2015,17 @@ body[data-dsh-maid-atelier][data-ds-dark-theme][data-maid-panel-page]
   --dsw-alias-bg-base: #0d193b;
 }
 
+/* A page may register a nested slot under `main` (skillhub-dsh renders its
+   skillhub.catalog page through one); the extra anchor is display: contents
+   like the main outlet, so the lift has to land on what that anchor renders. */
+body[data-dsh-maid-atelier][data-maid-panel-page]
+  [data-slot='main']
+  [data-slot]
+  > * {
+  position: relative;
+  z-index: 2;
+}
+
 /* dshmarket's plugins-tab rows paint the base token even while in flow, which
    reads as a pale block on the sheet. The market marks a row once it sticks
    (`data-dshm-stuck`, its theming hook) and reads `--dshm-stuck-bg` for that
