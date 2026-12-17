@@ -3207,7 +3207,7 @@ describe('Maid Atelier skin apply', () => {
             <div class="fixture_market" data-dsh-market-plugins-tab="true"><div class="fixture_pinned" data-dshm-stuck="true"></div></div>
             <div class="fixture_marketFull" data-dsh-market-plugins-tab="true" data-dsh-market-fullscreen="true"></div>
           </section>
-          <div data-slot="fixture.catalog" style="display: contents">
+          <div data-slot="main.conversation" style="display: contents">
             <section class="fixture_nested_page"></section>
           </div>
         </div>
@@ -3219,8 +3219,9 @@ describe('Maid Atelier skin apply', () => {
     const nested = document.querySelector<HTMLElement>('.fixture_nested_page')!
     // The sidebar opener and New Session inherit the page ink while the trim is hidden.
     expect(declarations(leading, false)).not.toContain('--dsw-alias-label-secondary:')
-    // A nested slot anchor under `main` is display: contents too; the root it
-    // actually renders (skillhub-dsh's skillhub.catalog) still has to clear the sheet.
+    // A nested slot anchor under `main` is display: contents too (the host's
+    // main.conversation has the same shape; skillhub-dsh nests skillhub.catalog);
+    // the root it actually renders still has to clear the sheet.
     const nestedLight = declarations(nested, false)
     expect(nestedLight).toContain('position: relative;')
     expect(nestedLight).toContain('z-index: 2;')
