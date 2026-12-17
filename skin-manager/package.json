@@ -31,6 +31,19 @@
     "build": "tsdown",
     "test": "vitest run"
   },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "dsh-skin",
+    "skin",
+    "theme",
+    "web-ui",
+    "skin-manager"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",

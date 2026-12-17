@@ -1380,15 +1380,25 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).toMatch(/\[class\*='triggerEffort'\]\s*\{[^}]*color: #a77c36/s)
   })
 
-  it('shares the question card glass and palette with plan reviews', () => {
+  it.each(['data-plan-review-key', 'data-cua-first-use'])('shares the question card glass and palette with %s', (marker) => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
-    document.body.innerHTML = '<div data-plan-review-key="plan"><section></section></div>'
+    document.body.innerHTML = `<div ${marker}="pending"><section></section></div>`
     const card = document.querySelector('section')!
     for (const dark of [false, true]) {
       expect(declarations(card.parentElement!, dark)).toContain(dark ? '#edf1fa' : '#142044')
       const surface = declarations(card, dark)
       expect(surface).toContain('backdrop-filter: blur(16px)')
       expect(surface).toContain(dark ? 'rgba(19, 35, 76, 0.98)' : 'rgba(255, 254, 250, 0.97)')
+    }
+    document.body.removeAttribute('data-ds-dark-theme')
+  })
+
+  it('keeps the hero headline lettering off the approval card', () => {
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    document.body.innerHTML = '<h1 class="hero_headline"></h1><div data-approval-key="k"><div class="card_headline"></div></div>'
+    for (const dark of [false, true]) {
+      expect(declarations(document.querySelector('.hero_headline')!, dark)).toContain('text-shadow')
+      expect(declarations(document.querySelector('.card_headline')!, dark)).not.toContain('text-shadow')
     }
     document.body.removeAttribute('data-ds-dark-theme')
   })

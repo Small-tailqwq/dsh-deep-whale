@@ -9,7 +9,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { satisfies } from 'semver'
 import { describe, expect, it } from 'vitest'
-import { hostRelease } from '../../scripts/host-release.mts'
+import { coversHost, hostRelease } from '../../scripts/host-release.mts'
 
 const repo = resolve(__dirname, '../..')
 const packages = ['skin-manager', 'maid-atelier', 'orca-link'] as const
@@ -38,13 +38,15 @@ describe.each(packages)('%s plugin metadata', (dir) => {
   })
 
   it('declares the DSH range the host admits it on, without asking pnpm to install DSH', () => {
-    const target = hostRelease(read(join(repo, '.agents/dsh-scaffold.json')).consumers[0].host.version)
+    const host = read(join(repo, '.agents/dsh-scaffold.json')).consumers[0].host.version
+    const target = hostRelease(host)
     // The manager's authenticated route floor stays independent of the skin builds.
     const { range, admitted, refused } = dir === 'skin-manager' ? {
       range: '>=0.2.3-alpha.2',
       admitted: ['0.2.3-alpha.2', '0.2.3', ...target.admitted],
       refused: ['0.2.2-rc.5', '0.2.2', '0.2.3-alpha.1'],
-    } : target
+    } : hostRelease(manifest.peerDependencies['@deepseek-ai/dsh'].split(' ')[0].slice(2))
+    if (dir !== 'skin-manager') expect(coversHost(range, host)).toBe(true)
     expect(read(join(root, 'package-lock.json')).packages[''].peerDependencies['@deepseek-ai/dsh']).toBe(range)
     expect(manifest.peerDependencies['@deepseek-ai/dsh']).toBe(range)
     expect(manifest.peerDependenciesMeta['@deepseek-ai/dsh']).toEqual({ optional: true })

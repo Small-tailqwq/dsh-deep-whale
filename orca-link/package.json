@@ -29,6 +29,20 @@
     "audit:styles": "node ../scripts/audit-host-styles.mjs",
     "audit:surfaces": "node ../scripts/host-surface-delta.mjs"
   },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "dsh-skin",
+    "skin",
+    "theme",
+    "web-ui",
+    "orca",
+    "whale"
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",

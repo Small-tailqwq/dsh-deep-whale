@@ -70,7 +70,7 @@ function resolveStatus(body: HTMLElement, root: HTMLElement | null): LinkStatus 
 
   if (root.querySelector('[data-approval-key]') !== null) return 'approval'
   if (root.querySelector('[data-plan-review-key]') !== null) return 'review'
-  if (root.querySelector('[data-question-key]') !== null) return 'input'
+  if (root.querySelector('[data-question-key], [data-cua-first-use]') !== null) return 'input'
 
   const input = root.querySelector<HTMLElement>('[data-composer-input][data-phase]')
   if (

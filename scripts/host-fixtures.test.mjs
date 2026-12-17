@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import test from 'node:test'
 import { iconCandidate } from '../orca-link/scripts/test-host-icons.mjs'
 import { applyChanges, planMetadata } from './host-fixtures.mjs'
-import { hostRelease } from './host-release.mts'
+import { coversHost, hostRelease } from './host-release.mts'
 import { managerContracts, primitiveShape, visibleBundles, widthCandidate } from './style-audit/host-contracts.mjs'
 import { repository, skins } from './style-audit/inventory.mjs'
 import { surfaceInventory } from './style-audit/surface.mjs'
@@ -28,6 +28,16 @@ test('version boundaries follow the patch and channel without claiming an alpha 
   assert.ok(alpha.refused.includes('1.2.4-alpha.9'))
   for (const invalid of ['1.2.3', '01.2.3-alpha.1', '1.2.3-rc.01', '1.2.3-beta.2', '1.2.3-rc.2~1', '--all']) {
     assert.throws(() => hostRelease(invalid), /Expected a DSH/)
+  }
+})
+
+test('a peer may start at an earlier prerelease of the verified patch', () => {
+  const range = '>=1.2.9-rc.2 <1.2.10-0'
+  for (const version of ['1.2.9-rc.2', '1.2.9-rc.3', '1.2.9-rc.10']) assert.ok(coversHost(range, version), version)
+  for (const version of ['1.2.9-rc.1', '1.2.9-alpha.3', '1.2.10-rc.3', '1.3.9-rc.3']) assert.ok(!coversHost(range, version), version)
+  assert.ok(coversHost('>=1.2.9-alpha.4 <1.2.10-0', '1.2.9-rc.1'))
+  for (const loose of ['>=1.2.9-rc.2', '>=1.2.9-rc.2 <1.3.0-0', '>=1.2.9-rc.2 <1.2.10-0 || *']) {
+    assert.ok(!coversHost(loose, '1.2.9-rc.3'), loose)
   }
 })
 

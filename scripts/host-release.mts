@@ -14,3 +14,15 @@ export function hostRelease(version: string) {
     refused: [prefix + (Number(serial) - 1), ...(channel === 'rc' ? [stable + '-alpha.1'] : []), next + '-alpha.1', next],
   }
 }
+
+/** Whether a skin's peer range starts at or before a verified prerelease and ends with the same patch. */
+export function coversHost(range: string, version: string) {
+  const floor = hostRelease(range.split(' ')[0].replace(/^>=/, ''))
+  const host = hostRelease(version)
+  const order = (value: string) => {
+    const [, channel, serial] = /-(alpha|rc)\.(\d+)$/.exec(value)!
+    return (channel === 'rc' ? 1e6 : 0) + Number(serial)
+  }
+  return floor.range === range && range.split(' ')[1] === host.range.split(' ')[1]
+    && floor.version.split('-')[0] === version.split('-')[0] && order(floor.version) <= order(version)
+}

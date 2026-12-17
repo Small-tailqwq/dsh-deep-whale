@@ -25,6 +25,20 @@
     "build": "node ../scripts/prepare-skin-assets.mjs . && tsdown && node ../scripts/write-skin-build.mjs . Small-tailqwq/dsh-deep-whale",
     "test": "vitest run"
   },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "dsh-skin",
+    "skin",
+    "theme",
+    "web-ui",
+    "maid",
+    "whale"
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",

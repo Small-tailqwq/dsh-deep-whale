@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { PRESET_PLUGIN_ICONS, presetPluginIconCss } from './preset-plugin-icons.mjs'
-import { hostRelease } from './host-release.mts'
+import { coversHost, hostRelease } from './host-release.mts'
 import { css, files, repository, skins } from './style-audit/inventory.mjs'
 
 const require = createRequire(join(repository, 'orca-link/package.json'))
@@ -137,7 +137,7 @@ test('both skins track the reviewed host and ship attributable artwork', () => {
     assert.equal(skin.id, id)
     assert.equal(skin.package, meta.name)
     assert.ok(read(id, 'cordis.patch.yml').includes('- id: ' + skin.wiring.id + '\n'))
-    assert.equal(meta.peerDependencies['@deepseek-ai/dsh'], release.range)
+    assert.ok(coversHost(meta.peerDependencies['@deepseek-ai/dsh'], fixture.hostVersion))
     assert.match(skin.dshCompatibility, /^\d+\.\d+\.\d+rc\d+$/)
     if (release.compatibility) assert.equal(skin.dshCompatibility, release.compatibility)
     for (const file of ['NOTICE', 'LICENSE-ARTWORK', 'skin.json', 'skin.build.json', 'assets/runtime', 'assets/icons/*.ico', 'preview']) {
