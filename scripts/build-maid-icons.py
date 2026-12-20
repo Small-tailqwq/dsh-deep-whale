@@ -53,7 +53,6 @@ entries = []
 for name in names:
     with Image.open(assets / 'source' / f'{name}.png') as source:
         extracted = cutout(source, name)
-        extracted.save(assets / f'{name}-cutout.png', optimize=True)
         content = ImageOps.contain(extracted.crop(extracted.getbbox()), (488, 488), Image.Resampling.LANCZOS)
         square = Image.new('RGBA', (512, 512))
         square.alpha_composite(content, ((512 - content.width) // 2, (512 - content.height) // 2))

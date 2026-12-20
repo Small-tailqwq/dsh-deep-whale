@@ -55,6 +55,25 @@ describe('Maid Atelier macOS sidebar fills', () => {
     expect(declarations(ROOT)).toContain('background: var(--dsw-specific-sidebar-fill)')
   })
 
+  it('keeps the plate transparent even under the RC2 windowed glass hover rule', () => {
+    const plate = `${ROOT}:not([class*='collapsed']) button[class*='newSession']`
+    // The host wraps the root in :where(), which contributes no specificity.
+    const hover = "[data-platform='darwin']:not([data-fullscreen]) .newSession:hover"
+    expect(declarations(plate)).toContain('background: transparent')
+    expect(outranks(specificity(plate), specificity(hover))).toBe(true)
+  })
+
+  it('keeps both shell menu palettes above the macOS dark menu override', () => {
+    const skin = "html[data-platform='darwin'] body[data-dsh-maid-atelier]"
+    const host = specificity("html[data-platform='darwin'] body[data-ds-dark-theme]")
+    const foreign = "[data-maid-shell='foreign']"
+    for (const [scope, layer] of [[`:not(${foreign})`, 3], [foreign, 1]] as const) {
+      const selector = skin + scope
+      expect(declarations(selector)).toContain(`--dsw-specific-menu: var(--dsw-alias-bg-layer-${layer})`)
+      expect(outranks(specificity(selector), host)).toBe(true)
+    }
+  })
+
   it('outranks the host darwin column and root rules, dark theme included', () => {
     const column = specificity(COLUMN)
     expect(outranks(column, specificity("[data-platform='darwin'] .frame:not([data-sidebar-drawer]) .sidebarCol"))).toBe(true)

@@ -1,6 +1,10 @@
 # DSH Skin Manager
 
-当前适配官方 `dsh-v0.3.0-rc.1`（`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
+A DeepSeek Harness (DSH) plugin for switching between installed skins and tuning each skin's own options.
+
+![皮肤管理器功能预览](https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/skin-manager/docs/preview.zh.svg)
+
+当前适配官方 `dsh-v0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
 
 `skin-manager` 是常驻的通用皮肤管理模块。它在 DSH 设置页注册“皮肤管理”一级页面，并提供：
 
@@ -19,13 +23,15 @@
 
 > 若已安装 `@linxin666/dsh-web-all`（dsh-web），请使用 dsh-web 自带的皮肤中心/安装入口及其 `maid-atelier`、`orca-link` 适配版，不要安装本管理器或执行下面的 standalone 安装命令。两种发行方式不能在同一 profile 中叠装。
 
-与皮肤一起，从 npm 安装稳定版：
+与皮肤一起，从 npm 安装：
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
 ```
 
-PowerShell 版本见仓库 README。未指定 dist-tag 时 npm 使用 `latest`。首次安装后重启一次 DSH；首次重启时管理器兜底检测到两套及以上皮肤同时启用会原子回退官方默认，之后在“设置 → 皮肤管理”切换。本地开发时对 skin-manager 与皮肤目录分别以绝对路径 link，不要与 npm 安装混跑（同一包名，后 add 覆盖）。
+两款皮肤支持 DSH 0.3.0-rc.2 至 0.3.0 正式版，已在 0.3.0-rc.3 上验证。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
+
+首次安装后重启一次 DSH；首次重启时管理器兜底检测到两套及以上皮肤同时启用会原子回退官方默认，之后在“设置 → 皮肤管理”切换。本地开发时对 skin-manager 与皮肤目录分别以绝对路径 link，不要与 npm 安装混跑（同一包名，后 add 覆盖）。
 
 切换与启动兜底都会同步改写当前 Web profile 与优先级更高的 home patch 中的标准 `dsh-skin managed` 区段；区段外的用户 YAML 保持不变。区段只拥有已发现皮肤与 `ui-skin-*` 的行：DSH 0.1.7+ 把设置（如 `ui-theme`）追加到 patch 末尾而落进区段时，这些非皮肤行在重建时会原样移到区段之前。已有零套或一套皮肤启用时，启动兜底不写文件。自定义配置按 `skinId` 保存在浏览器 `localStorage`，不会修改模型请求或 DSH 服务。
 

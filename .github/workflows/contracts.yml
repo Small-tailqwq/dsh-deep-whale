@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       host:
-        description: Official DSH alpha or RC tag to preview (defaults to the declared skin peer)
+        description: Official DSH alpha or RC tag to preview (defaults to the recorded host)
         required: false
         type: string
 

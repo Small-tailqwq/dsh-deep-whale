@@ -760,6 +760,16 @@ body[data-dsh-maid-atelier] [class*='sidebarCol'] > div {
     inset -8px 0 18px rgba(0, 0, 0, 0.26);
 }
 
+/* RC2 sets the menu token directly on the macOS body in both themes.
+   Keep the opaque layer for menus over a foreign shell's navy header. */
+html[data-platform='darwin'] body[data-dsh-maid-atelier]:not([data-maid-shell='foreign']) {
+  --dsw-specific-menu: var(--dsw-alias-bg-layer-3);
+}
+
+html[data-platform='darwin'] body[data-dsh-maid-atelier][data-maid-shell='foreign'] {
+  --dsw-specific-menu: var(--dsw-alias-bg-layer-1);
+}
+
 /* macOS desktop clears SidebarRoot's fill and swaps the column's for a
    translucent vibrancy tint. The maid sidebar is an opaque navy panel, and
    the root fill is what veils the sidebar mascot into a watermark; without
@@ -1141,6 +1151,12 @@ body[data-dsh-maid-atelier] button[class*='newSession'] {
   box-shadow: none;
   filter: drop-shadow(0 5px 9px rgba(2, 8, 28, 0.22));
   transition: filter 150ms ease, transform 150ms ease;
+}
+
+/* RC2 paints windowed macOS glass behind the transparent filigree, including
+   on hover. Only the expanded plate needs clearing; the rail has its own fill. */
+html[data-platform='darwin'] body[data-dsh-maid-atelier] [data-slot='sidebar'] > [class*='root']:not([class*='collapsed']) button[class*='newSession'] {
+  background: transparent;
 }
 
 body[data-dsh-maid-atelier] button[class*='newSession']:hover {
@@ -1712,13 +1728,13 @@ body[data-dsh-maid-atelier]
 }
 
 /* Expanded foreign-layout sidebars and native navy chrome share one palette.
-   The collapsed foreign rail keeps the page palette. Extension controls receive
-   matching surface and label tokens.
+   The collapsed foreign rail keeps the page palette. So do the leading
+   controls when a panel page retracts the navy top trim behind them.
    Menus and dialogs establish their own theme palette at the overlay root. */
 body[data-dsh-maid-atelier] [class*='sidebarCol'],
 body[data-dsh-maid-atelier][data-maid-shell='foreign'] [data-slot='sidebar'] > [class*='root']:not([class*='collapsed']),
 body[data-dsh-maid-atelier] [data-slot='conversation.header'] > header,
-body[data-dsh-maid-atelier] [data-shell-leading],
+body[data-dsh-maid-atelier]:not([data-maid-panel-page]) [data-shell-leading],
 body[data-dsh-maid-atelier] [data-slot='sidebar.footer.action'] {
   --dsw-alias-bg-base: rgba(5, 14, 43, 0.96);
   --dsw-alias-bg-layer-1: rgba(16, 36, 86, 0.94);
@@ -1986,6 +2002,17 @@ body[data-dsh-maid-atelier][data-ds-dark-theme][data-maid-panel-page]
   [data-slot='main']
   > * {
   --dsw-alias-bg-base: #0d193b;
+}
+
+/* A page may register a nested slot under `main` (skillhub-dsh renders its
+   skillhub.catalog page through one); the extra anchor is display: contents
+   like the main outlet, so the lift has to land on what that anchor renders. */
+body[data-dsh-maid-atelier][data-maid-panel-page]
+  [data-slot='main']
+  [data-slot]
+  > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* dshmarket's plugins-tab rows paint the base token even while in flow, which
@@ -2970,7 +2997,7 @@ body[data-dsh-maid-atelier] [data-phase='hero'] {
 }
 
 /* Empty-state headline and workspace chip establish the atelier identity. */
-body[data-dsh-maid-atelier] [class*='headline'] {
+body[data-dsh-maid-atelier] [class*='headline']:not(:where([data-approval-key] *)) {
   color: var(--maid-ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 600;
@@ -3098,7 +3125,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='hero']
   background: rgba(238, 242, 251, 0.76);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline']:not(:where([data-approval-key] *)) {
   color: #f6eedf;
   text-shadow: 0 2px 5px rgba(3, 9, 28, 0.82), 0 0 20px rgba(116, 142, 205, 0.26);
 }
@@ -5409,9 +5436,10 @@ body[data-dsh-maid-atelier] [data-terminal] [class*='runState'][data-state='ongo
   filter: drop-shadow(0 0 6px rgba(197, 164, 104, 0.7));
 }
 
-/* Questions and plan reviews share the composer takeover surface. Pair each card surface with its own readable
-   copy instead of inheriting unrelated composer descendants' colors. */
+/* Questions, plan reviews and the Computer Use introduction share the composer takeover surface. Pair each
+   card surface with its own readable copy instead of inheriting unrelated composer descendants' colors. */
 body[data-dsh-maid-atelier] [data-plan-review-key],
+body[data-dsh-maid-atelier] [data-cua-first-use],
 body[data-dsh-maid-atelier] [data-question-key] {
   --dsw-alias-label-primary: #142044;
   --dsw-alias-label-primary-bluish: #233663;
@@ -5436,6 +5464,7 @@ body[data-dsh-maid-atelier] [data-question-key] {
 }
 
 body[data-dsh-maid-atelier] [data-plan-review-key] > section,
+body[data-dsh-maid-atelier] [data-cua-first-use] > section,
 body[data-dsh-maid-atelier] [data-question-key] > section {
   border-color: rgba(190, 153, 82, 0.66);
   background:
@@ -5498,6 +5527,7 @@ body[data-dsh-maid-atelier] [data-question-key] footer > :last-child button:firs
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plan-review-key],
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-cua-first-use],
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] {
   --dsw-alias-label-primary: #edf1fa;
   --dsw-alias-label-primary-bluish: #dbe4f7;
@@ -5520,6 +5550,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] {
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plan-review-key] > section,
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-cua-first-use] > section,
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] > section {
   border-color: rgba(211, 180, 119, 0.7);
   background:

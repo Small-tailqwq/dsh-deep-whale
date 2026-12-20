@@ -1414,15 +1414,25 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).toMatch(/\[class\*='triggerEffort'\]\s*\{[^}]*color: #a77c36/s)
   })
 
-  it('shares the question card glass and palette with plan reviews', () => {
+  it.each(['data-plan-review-key', 'data-cua-first-use'])('shares the question card glass and palette with %s', (marker) => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
-    document.body.innerHTML = '<div data-plan-review-key="plan"><section></section></div>'
+    document.body.innerHTML = `<div ${marker}="pending"><section></section></div>`
     const card = document.querySelector('section')!
     for (const dark of [false, true]) {
       expect(declarations(card.parentElement!, dark)).toContain(dark ? '#edf1fa' : '#142044')
       const surface = declarations(card, dark)
       expect(surface).toContain('backdrop-filter: blur(16px)')
       expect(surface).toContain(dark ? 'rgba(19, 35, 76, 0.98)' : 'rgba(255, 254, 250, 0.97)')
+    }
+    document.body.removeAttribute('data-ds-dark-theme')
+  })
+
+  it('keeps the hero headline lettering off the approval card', () => {
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    document.body.innerHTML = '<h1 class="hero_headline"></h1><div data-approval-key="k"><div class="card_headline"></div></div>'
+    for (const dark of [false, true]) {
+      expect(declarations(document.querySelector('.hero_headline')!, dark)).toContain('text-shadow')
+      expect(declarations(document.querySelector('.card_headline')!, dark)).not.toContain('text-shadow')
     }
     document.body.removeAttribute('data-ds-dark-theme')
   })
@@ -3266,6 +3276,7 @@ describe('Maid Atelier skin apply', () => {
     // The client projects this from the `main` outlet; the column rules key on it.
     document.body.setAttribute('data-maid-panel-page', '')
     document.body.innerHTML = `
+      <div data-shell-leading><button></button></div>
       <div class="fixture_centerCol">
         <div data-skin-chrome="character-stage"></div>
         <div data-slot="main" style="display: contents">
@@ -3276,11 +3287,24 @@ describe('Maid Atelier skin apply', () => {
             <div class="fixture_market" data-dsh-market-plugins-tab="true"><div class="fixture_pinned" data-dshm-stuck="true"></div></div>
             <div class="fixture_marketFull" data-dsh-market-plugins-tab="true" data-dsh-market-fullscreen="true"></div>
           </section>
+          <div data-slot="main.conversation" style="display: contents">
+            <section class="fixture_nested_page"></section>
+          </div>
         </div>
       </div>
     `
     const panel = document.querySelector<HTMLElement>('[data-plugin-panel]')!
     const column = document.querySelector<HTMLElement>('.fixture_centerCol')!
+    const leading = document.querySelector<HTMLElement>('[data-shell-leading]')!
+    const nested = document.querySelector<HTMLElement>('.fixture_nested_page')!
+    // The sidebar opener and New Session inherit the page ink while the trim is hidden.
+    expect(declarations(leading, false)).not.toContain('--dsw-alias-label-secondary:')
+    // A nested slot anchor under `main` is display: contents too (the host's
+    // main.conversation has the same shape; skillhub-dsh nests skillhub.catalog);
+    // the root it actually renders still has to clear the sheet.
+    const nestedLight = declarations(nested, false)
+    expect(nestedLight).toContain('position: relative;')
+    expect(nestedLight).toContain('z-index: 2;')
     const pageLight = declarations(panel, false)
     expect(pageLight).toContain('position: relative;')
     // Above the character stage (z 0), the sheet (z 1) and the top curtain
@@ -3327,6 +3351,7 @@ describe('Maid Atelier skin apply', () => {
       '<div data-slot="main.conversation" style="display: contents"><div data-phase="active"><header data-slot="conversation.header"></header></div></div>'
     document.body.removeAttribute('data-maid-panel-page')
     expect(declarations(column, false)).not.toContain('--maid-reading-surface')
+    expect(declarations(leading, false)).toContain('--dsw-alias-label-secondary: #d7def0;')
     document.body.removeAttribute('data-ds-dark-theme')
     document.body.removeAttribute('data-maid-panel-page')
     document.body.removeAttribute('data-dsh-maid-atelier')

@@ -6,7 +6,7 @@ import { isDeepStrictEqual, parseArgs } from 'node:util'
 import { renderHostIcons } from '../orca-link/scripts/render-host-icons.mjs'
 import { iconCandidate } from '../orca-link/scripts/test-host-icons.mjs'
 import { probeFixtures } from './style-audit/fixture-probe.mjs'
-import { hostRelease } from './host-release.mts'
+import { coversHost, hostRelease } from './host-release.mts'
 import { hostSources, repository, skins } from './style-audit/inventory.mjs'
 import { surfaceInventory } from './style-audit/surface.mjs'
 import { fixtureInputs, scanTestFixtures } from './style-audit/test-fixtures.mjs'
@@ -44,7 +44,7 @@ export function planMetadata(host, bridge, skindata, icon, notice) {
   if (!isDeepStrictEqual(next.consumers.map(item => item.id).sort(), [...skins].sort())) throw new Error('Invalid DSH consumers')
   for (const item of next.consumers) {
     const { range, lock, compatibility } = skindata[item.id]
-    if (range !== release.range || lock !== release.range) issues.push(item.id + ': expected approved peer and lock ' + release.range)
+    if (!coversHost(range, host.version) || lock !== range) issues.push(item.id + ': expected an approved peer and matching lock covering ' + host.version)
     if (release.compatibility && release.compatibility !== compatibility) issues.push(item.id + ': RC has not been verified in skin.json')
     if (item.host.repository !== official) issues.push(item.id + ': unexpected host repository')
     if (item.host.version === host.version && item.host.sha !== host.commit) issues.push(item.id + ': same version, different SHA')
@@ -92,9 +92,8 @@ export function run(options) {
     lock: json(skin + '/package-lock.json').packages[''].peerDependencies['@deepseek-ai/dsh'],
     compatibility: json(skin + '/skin.json').dshCompatibility,
   }]))
-  const peer = skindata[skins[0]].range.split(' ')[0].replace(/^>=/, '')
   const pin = bridge.consumers[0].host
-  const selected = options.ref || (options.source && pin.version === peer ? pin.sha : peer)
+  const selected = options.ref || (options.source ? pin.sha : pin.version)
   const temp = options.source ? null : mkdtempSync(join(tmpdir(), 'dsh-fixtures-'))
   const source = temp ?? resolve(options.source)
   const report = { status: 'error', issues: [], pending: [], written: [] }
@@ -179,7 +178,7 @@ if (import.meta.main) {
   } })
   if (values.help) {
     console.log('Usage: node scripts/host-fixtures.mjs [--ref dsh-vX.Y.Z-{alpha,rc}.N] [--base <tag>] [--out <dir>] [--write]\n'
-      + 'Defaults to the peer floor and the official tag. --source <trusted DSH Git repository> also accepts full SHAs.\n'
+      + 'Defaults to the recorded host and its official tag. --source <trusted DSH Git repository> also accepts full SHAs.\n'
       + 'Renders host TSX. --write requires approved package peers, locks and RC manifests. Exit 1 requires review or sync, 2 means incomplete.')
   } else process.exitCode = run(values)
 }

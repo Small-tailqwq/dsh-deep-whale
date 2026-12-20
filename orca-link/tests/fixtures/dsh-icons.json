@@ -1,9 +1,9 @@
 {
-  "hostVersion": "0.3.0-rc.1",
-  "hostCommit": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+  "hostVersion": "0.3.0-rc.3",
+  "hostCommit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
   "errors": [],
   "sources": {
-    "package.json": "c23c9b36dce032f5cb497768f45f5b8ff4300f58",
+    "package.json": "cad7cd5ba294f444d8dd89a459c59f016b6ee8a0",
     "packages/client/ui-attachment/src/FileCard.module.css": "01b434da976b97992357df45b13844fbed9a09af",
     "packages/client/ui-attachment/src/FileCard.tsx": "2981f4b97b5eae85e8256f520cf296dbe8ac6f7f",
     "packages/client/ui-conversation/src/client/skeleton/ContextMeter.tsx": "37a761a4d650b64623dcf6d0b9fe5bcc9d855925",
