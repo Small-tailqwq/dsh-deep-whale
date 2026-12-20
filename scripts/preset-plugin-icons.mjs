@@ -36,28 +36,53 @@ function targets(entry, bodyAttr) {
   const attributes = entry.item
     ? [`data-plugin-item="${entry.item}"`, `data-plugin-item-detail="${entry.item}"`]
     : [`data-plugin-package="${entry.package}"`, `data-plugin-detail="${entry.package}"`]
-  return [
-    `body[${bodyAttr}] [${attributes[0]}] > [class$="_cardHead"] > [class$="_cardIcon"]`,
-    `body[${bodyAttr}] [${attributes[1]}] > [class$="_detailTop"] > [class$="_detailHead"] > [class$="_cardIcon"]`,
-  ]
+  return {
+    after36: [
+      `body[${bodyAttr}] [${attributes[0]}] > [class$="_cardHead"] > [class$="_cardIcon"]`,
+      `body[${bodyAttr}] [${attributes[1]}] > [class$="_detailTop"] > [class$="_detailHead"] > [class$="_cardIcon"]`,
+    ],
+    // MyPluginsWorkspace sidebar rows use a 24px icon box with 22px artwork.
+    after22: [
+      `body[${bodyAttr}] [${attributes[0]}] > [class$="_entry"] > [class$="_icon"]`,
+    ],
+    // UnifiedPluginDetail uses .icon::after for its 0.5px border, so paint artwork on ::before.
+    before36: [
+      `body[${bodyAttr}] [${attributes[1]}] > [class$="_hero"] > [class$="_identity"] > [class$="_icon"]`,
+    ],
+  }
 }
 
 /** Embed the SVG source unchanged, with each image isolated from the page's SVG ids. */
 export function presetPluginIconCss(root) {
   const { bodyAttr } = JSON.parse(readFileSync(join(root, 'skin.json'), 'utf8'))
-  const bindings = PRESET_PLUGIN_ICONS.map(entry => ({ art: entry.art, selectors: targets(entry, bodyAttr) }))
+  const bindings = PRESET_PLUGIN_ICONS.map(entry => ({ art: entry.art, ...targets(entry, bodyAttr) }))
   // MarketIcon renders a direct SVG only for the default or failed-image fallback.
-  bindings.push({ art: 'default', selectors: [
-    `body[${bodyAttr}] [data-plugin-tab="discover"] [data-market-entry] > [class$="_icon"]:has(> svg[viewBox="0 0 36 36"])`,
-    `body[${bodyAttr}] [data-plugin-tab="discover"] [data-market-detail] > [class$="_detailHead"] > [class$="_icon"]:has(> svg[viewBox="0 0 36 36"])`,
-  ] })
-  const all = bindings.flatMap(binding => binding.selectors)
-  const mappings = bindings.map(({ art, selectors }) => {
+  bindings.push({
+    art: 'default',
+    after36: [
+      `body[${bodyAttr}] [data-plugin-tab="discover"] [data-market-entry] > [class$="_icon"]:has(> svg[viewBox="0 0 36 36"])`,
+      `body[${bodyAttr}] [data-plugin-tab="discover"] [data-market-detail] > [class$="_detailHead"] > [class$="_icon"]:has(> svg[viewBox="0 0 36 36"])`,
+    ],
+    after22: [],
+    before36: [],
+  })
+  const after36 = bindings.flatMap(binding => binding.after36)
+  const after22 = bindings.flatMap(binding => binding.after22)
+  const before36 = bindings.flatMap(binding => binding.before36)
+  const all = [...after36, ...after22, ...before36]
+  const mappings = bindings.map(({ art, after36: a36, after22: a22, before36: b36 }) => {
     const svg = readFileSync(join(root, 'assets/plugin-icons', `${art}.svg`), 'utf8')
+    const selectors = [...a36, ...a22, ...b36]
     return `${selectors.join(',')}{--dsh-preset-plugin-icon:url("data:image/svg+xml,${encodeURIComponent(svg)}")}`
   })
+  const pseudos = [
+    ...after36.map(selector => `${selector}::after`),
+    ...after22.map(selector => `${selector}::after`),
+    ...before36.map(selector => `${selector}::before`),
+  ]
   return `/* Generated from assets/plugin-icons/ by npm run build. */\n${mappings.join('\n')}
 ${all.join(',')}{position:relative}
+${after22.join(',')}{--dsh-preset-plugin-size:22px}
 ${all.flatMap(selector => [`${selector}>svg`, `${selector}>img`]).join(',')}{visibility:var(--dsh-preset-plugin-native,visible)}
-${all.map(selector => `${selector}::after`).join(',')}{content:"";display:var(--dsh-preset-plugin-display,none);position:absolute;inset:0;margin:auto;width:36px;height:36px;pointer-events:none;background:var(--dsh-preset-plugin-icon) center/contain no-repeat}\n`
+${pseudos.join(',')}{content:"";display:var(--dsh-preset-plugin-display,none);position:absolute;inset:0;margin:auto;width:var(--dsh-preset-plugin-size,36px);height:var(--dsh-preset-plugin-size,36px);pointer-events:none;background:var(--dsh-preset-plugin-icon) center/contain no-repeat}\n`
 }

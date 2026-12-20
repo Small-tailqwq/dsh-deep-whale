@@ -155,6 +155,45 @@ describe('preset plugin icons', () => {
     expect(decodeURIComponent(match![1]!)).toBe(readFileSync(join(root, 'assets/plugin-icons/voice-input.svg'), 'utf8'))
   })
 
+  it.each(['maid-atelier', 'orca-link'])('%s matches MyPluginsWorkspace rows (22px ::after) and UnifiedPluginDetail heroes (36px ::before)', skin => {
+    document.body.innerHTML = `
+      <div data-plugin-item="shell"><button class="host_entry"><span class="host_icon" id="row-shell"><svg></svg></span></button></div>
+      <div data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"><button class="host_entry"><span class="host_icon" id="row-voice"><img src="/voice.svg"></span></button></div>
+      <div data-plugin-package="third-party"><button class="host_entry"><span class="host_icon" id="row-unknown"><svg></svg></span></button></div>
+      <div data-plugin-item-detail="ui-cua"><div class="host_hero"><div class="host_identity"><span class="host_icon" id="hero-cua"><img src="/cua.svg"></span></div></div></div>
+      <div data-plugin-detail="@deepseek-ai/dsh-subagent-codex"><div class="host_hero"><div class="host_identity"><span class="host_icon" id="hero-codex"><img src="/codex.svg"></span></div></div>
+        <div data-plugin-package="third-party"><button class="host_entry"><span class="host_icon" id="hero-nested"><svg></svg></span></button></div>
+      </div>`
+    const bodyAttr = JSON.parse(readFileSync(resolve('..', skin, 'skin.json'), 'utf8')).bodyAttr
+    document.body.setAttribute(bodyAttr, '')
+    const skinStyle = document.createElement('style')
+    skinStyle.textContent = readFileSync(resolve('..', skin, 'src/client/plugin-icons.generated.module.css'), 'utf8')
+    document.head.append(skinStyle)
+    cleanups.push(() => { skinStyle.remove(); document.body.removeAttribute(bodyAttr) })
+    const rules = [...skinStyle.sheet!.cssRules] as CSSStyleRule[]
+    const sizeRule = rules.find(rule => rule.style.getPropertyValue('--dsh-preset-plugin-size').trim() === '22px')
+    const paintRule = rules.find(rule => rule.style.getPropertyValue('content') === '""')
+    expect(sizeRule).toBeDefined()
+    expect(paintRule).toBeDefined()
+    for (const id of ['row-shell', 'row-voice']) {
+      const target = document.getElementById(id)!
+      expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(true)
+      expect(target.matches(sizeRule!.selectorText), id).toBe(true)
+    }
+    for (const id of ['hero-cua', 'hero-codex']) {
+      const target = document.getElementById(id)!
+      expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(true)
+      expect(target.matches(sizeRule!.selectorText), id).toBe(false)
+      // UnifiedPluginDetail uses ::after for its hairline border, so the skin paints on ::before.
+      expect(paintRule!.selectorText).toContain('> [class$="_hero"] > [class$="_identity"] > [class$="_icon"]::before')
+      expect(paintRule!.selectorText).not.toContain('> [class$="_hero"] > [class$="_identity"] > [class$="_icon"]::after')
+    }
+    for (const id of ['row-unknown', 'hero-nested']) {
+      const target = document.getElementById(id)!
+      expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(false)
+    }
+  })
+
   it('reuses its own stylesheet and releases only its own activation', () => {
     const first = createPresetPluginIcons()
     const second = createPresetPluginIcons()

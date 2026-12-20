@@ -3947,7 +3947,7 @@ body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.
 }
 
 body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
-  button[aria-haspopup='menu'] [class*='triggerEffort'] {
+  button[aria-haspopup='menu'] :is([class*='triggerEffort'], [class*='triggerCaption']) {
   color: #a77c36;
   font-family: var(--dsw-font-family, system-ui, sans-serif);
   font-size: 11px;
@@ -3955,7 +3955,7 @@ body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.
 }
 
 body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
-  button[aria-haspopup='menu'] [class*='triggerEffort']::before {
+  button[aria-haspopup='menu']:not([class*='teamMode']) :is([class*='triggerEffort'], [class*='triggerCaption'])::before {
   content: '·';
   margin-right: 4px;
   color: rgba(87, 105, 148, 0.72);
@@ -3972,7 +3972,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot=
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot='conversation.input.model']
-  button[aria-haspopup='menu'] [class*='triggerEffort'] {
+  button[aria-haspopup='menu'] :is([class*='triggerEffort'], [class*='triggerCaption']) {
   color: #e1c17d;
 }
 
