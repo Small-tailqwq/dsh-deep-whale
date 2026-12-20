@@ -30,7 +30,7 @@ body:
       label: 客户端发行版
       description: |
         多个第三方项目都叫“DSH Desktop / dsh-desktop”，且会修改官方插件，请按下载来源选择，不要按窗口标题猜：
-        - 官方桌面版：从 https://www.deepseek.com/harness/ 下载，程序名为“DeepSeek Harness”，版本号与 DSH 相同（如 0.3.0-rc.3）。
+        - 官方桌面版：从 https://www.deepseek.com/harness/ 下载，程序名为“DeepSeek Harness”，版本号与 DSH 相同（如 0.3.0-rc.4）。
         - anywhere-labs：github.com/anywhere-labs/dsh-desktop 或 dshdesktop.cn，桌面端版本为 2.x。
         - dataelement：github.com/dataelement/dsh-desktop 或 dshdesktop.com，桌面端版本为 0.1x（如 0.12.0），菜单里有“连接手机…”。
         仅在第三方客户端中复现的问题会先对照官方 DSH；第三方改动造成的冲突需到对应项目反馈。
@@ -56,7 +56,7 @@ body:
     attributes:
       label: DSH 版本
       description: 填写实际运行宿主的完整版本及获取位置。Web 可提供 dsh --version；桌面端填写其内置 DSH 版本，不要用桌面壳版本或另一套全局 CLI 版本代替。
-      placeholder: 例如 0.3.0-rc.3（当前实例关于页）；无法获取请写不确定
+      placeholder: 例如 0.3.0-rc.4（当前实例关于页）；无法获取请写不确定
     validations:
       required: true
   - type: dropdown

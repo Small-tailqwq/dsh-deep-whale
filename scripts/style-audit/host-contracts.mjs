@@ -30,10 +30,10 @@ export function skinSlotContracts(target, base) {
   for (const [name, kind, scope, inline = false] of skinSlots) {
     const actual = target.slots.declarations.get(name)
     const render = target.slots.renders.get(name)
-    // The first two 0.3 RC tags predate the headline layer. Some desktop
+    // The 0.3.0 RC1-RC4 tags predate the headline layer. Some desktop
     // builds with the same version already have it, so inspect the source.
     if (name === HEADLINE_SLOT && !actual && !render && !base?.slots.declarations.has(name)
-      && /^0\.3\.0-rc\.[12]$/.test(target.version)) {
+      && /^0\.3\.0-rc\.[1-4]$/.test(target.version)) {
       fallback.push(name)
       continue
     }

@@ -8,18 +8,18 @@
       "id": "maid-atelier",
       "host": {
         "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
-        "version": "0.3.0-rc.3",
-        "ref": "181d6850adc0aee018af2e4d66def7f42f23e3be",
-        "sha": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+        "version": "0.3.0-rc.4",
+        "ref": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
+        "sha": "22a53e17f6b4c38096bfa655da76c46f2f9887b3"
       }
     },
     {
       "id": "orca-link",
       "host": {
         "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
-        "version": "0.3.0-rc.3",
-        "ref": "181d6850adc0aee018af2e4d66def7f42f23e3be",
-        "sha": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+        "version": "0.3.0-rc.4",
+        "ref": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
+        "sha": "22a53e17f6b4c38096bfa655da76c46f2f9887b3"
       }
     }
   ],
