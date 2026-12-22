@@ -264,6 +264,34 @@ describe('installMaidStyleCompiler', () => {
     expect(skin.textContent).toBe("body[data-dsh-maid-atelier] [class*='sidebarCol'] { width: 280px; }")
   })
 
+  it('styles high-fanout elements mounted in the same task as, or before, their stylesheet', async () => {
+    const host = document.createElement('style')
+    host.textContent = '.h0_icon {}'
+    const skin = document.createElement('style')
+    skin.setAttribute('data-plugin', PLUGIN_ID)
+    skin.textContent = "body [class$='_icon'] { color: red; }"
+    document.head.append(host, skin)
+    document.body.innerHTML = '<i class="h0_icon"></i>'
+
+    const ctx = createMockCtx()
+    installMaidStyleCompiler(ctx as never, { pluginId: PLUGIN_ID })
+    document.body.insertAdjacentHTML('beforeend', '<i class="h5_icon"></i>')
+    await flushMicrotasks()
+
+    const lazy = document.createElement('style')
+    lazy.textContent = Array.from({ length: 20 }, (_, i) => `.h${i}_icon {}`).join('')
+    document.head.append(lazy)
+    document.body.insertAdjacentHTML('beforeend', '<i class="h7_icon"></i>')
+    await flushMicrotasks()
+    await flushMicrotasks()
+
+    expect(skin.textContent).toContain('.h5_icon')
+    expect(skin.textContent).toContain('.h7_icon')
+    // Classes nobody has mounted stay out of the compiled selector.
+    expect(skin.textContent).not.toContain('.h9_icon')
+    ctx.dispose()
+  })
+
   it('prevents selector bloat across 7,800 host classes in shipped minified CSS and discovers late high-fanout classes', async () => {
     const { runInNewContext } = await import('node:vm')
     const bundle = readFileSync(resolve(process.cwd(), 'lib/client.js'), 'utf8')

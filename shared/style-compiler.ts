@@ -1050,6 +1050,24 @@ export function installSkinStyleCompiler(ctx: Context, options: StyleCompilerOpt
     linkListeners.delete(link)
   }
 
+  const checkElementClasses = (el: Element): boolean => {
+    if (highFanoutWatchSet.size === 0) return false
+    if (el.getAttribute('data-skin-owner') === skinOwner || el.hasAttribute('data-skin-chrome')) return false
+    let found = false
+    const list = el.classList
+    if (list && list.length > 0) {
+      for (let i = 0; i < list.length; i++) {
+        const token = list[i]!
+        if (highFanoutWatchSet.has(token)) {
+          observedDomClasses.add(token)
+          highFanoutWatchSet.delete(token)
+          found = true
+        }
+      }
+    }
+    return found
+  }
+
   const runCompile = (includeDomFallback: boolean): void => {
     if (disposed) return
     const { classes, hasCrossOriginError } = collectStyleSheetClasses(doc, sheetCache, isIgnoredSheet)
@@ -1118,9 +1136,27 @@ export function installSkinStyleCompiler(ctx: Context, options: StyleCompilerOpt
       mutating = false
     }
 
+    let watchGrew = false
+    for (const cls of nextWatch) {
+      if (!highFanoutWatchSet.has(cls)) watchGrew = true
+    }
     highFanoutWatchSet.clear()
     for (const cls of nextWatch) {
       if (!observedDomClasses.has(cls)) highFanoutWatchSet.add(cls)
+    }
+    // The body observer only reports classes that are already being watched, so
+    // an element mounted before its stylesheet was compiled has gone unnoticed.
+    if (watchGrew && !includeDomFallback) {
+      let mounted = false
+      for (const el of doc.querySelectorAll('[class]')) {
+        if (checkElementClasses(el)) mounted = true
+        if (highFanoutWatchSet.size === 0) break
+      }
+      if (mounted) {
+        // Adopted classes leave the watch set for good, so this terminates.
+        runCompile(false)
+        return
+      }
     }
 
     if (onClassesUpdated) {
@@ -1232,24 +1268,6 @@ export function installSkinStyleCompiler(ctx: Context, options: StyleCompilerOpt
   })
 
   if (doc.body) {
-    const checkElementClasses = (el: Element): boolean => {
-      if (highFanoutWatchSet.size === 0) return false
-      if (el.getAttribute('data-skin-owner') === skinOwner || el.hasAttribute('data-skin-chrome')) return false
-      let found = false
-      const list = el.classList
-      if (list && list.length > 0) {
-        for (let i = 0; i < list.length; i++) {
-          const token = list[i]!
-          if (highFanoutWatchSet.has(token)) {
-            observedDomClasses.add(token)
-            highFanoutWatchSet.delete(token)
-            found = true
-          }
-        }
-      }
-      return found
-    }
-
     bodyObserver = new MutationObserver((records) => {
       if (disposed || highFanoutWatchSet.size === 0) return
       let discovered = false
