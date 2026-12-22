@@ -249,6 +249,23 @@ describe('installMaidMarkdownWidth', () => {
     expect(markdown.getAttribute(MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE)).toBe('host')
   })
 
+  it('re-probes a cached descendant when a wrapper class turns containment on', async () => {
+    const style = document.createElement('style')
+    style.textContent = '.open .inner { container-type: inline-size; }'
+    document.head.append(style)
+    const markdown = hostMarkdown('<section id="wrapper"><section class="inner"></section></section>')
+    const runtime = installMaidMarkdownWidth({} as never)
+    try {
+      await mutations()
+      expect(markdown.hasAttribute(MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE)).toBe(false)
+      markdown.querySelector('#wrapper')!.className = 'open'
+      await mutations()
+      expect(markdown.hasAttribute(MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE)).toBe(true)
+    } finally {
+      runtime.dispose()
+    }
+  })
+
   it('caches hasSizeContainment results per element and skips unchanged nodes across rescans', async () => {
     const markdown = hostMarkdown('<div id="stable-box"><canvas></canvas></div>')
     const stableBox = markdown.querySelector('#stable-box')!

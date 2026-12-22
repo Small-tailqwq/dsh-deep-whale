@@ -233,7 +233,9 @@ export function installMaidMarkdownWidth(_ctx: Context): MarkdownWidthRuntime {
   }
 
   const scanAttributeTarget = (target: Element): void => {
-    containmentCache.delete(target)
+    // A class or inline style can switch containment on any descendant or later
+    // sibling, so the target's own cache entry is not the only stale one.
+    if (target.closest(ASSISTANT_STEP_SELECTOR) !== null) styleEpoch++
     if (isCompactElement(target)) return
     const root = target.closest<HTMLElement>(MARKDOWN_SELECTOR)
     if (root !== null) queueScan(root)
