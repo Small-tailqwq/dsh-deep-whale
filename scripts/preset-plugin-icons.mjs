@@ -21,6 +21,8 @@ export const PRESET_PLUGIN_ICONS = [
   { package: '@deepseek-ai/dsh-experimental-inspector-profile', art: 'inspector' },
   { package: '@deepseek-ai/dsh-experimental-session-search', art: 'session-search' },
   { package: '@deepseek-ai/dsh-experimental-terminal-bundle', art: 'terminal' },
+  { package: '@deepseek-ai/dsh-experimental-ralph-bundle', art: 'loop' },
+  { package: '@deepseek-ai/dsh-deepseek-chat-import', art: 'chat-import' },
   { package: '@deepseek-ai/dsh-timeline', art: 'timeline' },
   { package: '@deepseek-ai/dsh-read-aloud-bundle', art: 'read-aloud' },
   { package: '@deepseek-ai/dsh-client-ui-connectors', art: 'connectors' },

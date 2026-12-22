@@ -47,6 +47,7 @@ describe('preset plugin icons', () => {
     document.body.innerHTML = `
       <li data-plugin-item="shell"><div class="host_cardHead"><span class="host_cardIcon" id="shell"><svg></svg></span></div></li>
       <li data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"><div class="host_cardHead"><span class="host_cardIcon" id="voice"><img src="/voice.svg"></span></div></li>
+      <li data-plugin-package="@deepseek-ai/dsh-deepseek-chat-import"><div class="host_cardHead"><span class="host_cardIcon" id="chat-import"><img src="/chat-import.svg"></span></div></li>
       <li data-plugin-package="@deepseek-ai/dsh-timeline"><div class="host_cardHead"><span class="host_cardIcon" id="timeline"><img src="/timeline.svg"></span></div></li>
       <li data-plugin-item="ui-cua"><div class="host_cardHead"><span class="host_cardIcon" id="cua-card"><img src="/cua.svg"></span></div></li>
       <div data-plugin-item-detail="ui-cua"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="cua"><img src="/cua.svg"></span></div></div></div>
@@ -76,7 +77,7 @@ describe('preset plugin icons', () => {
     cleanups.push(() => definition.apply(null))
     definition.apply(enabled)
     const rules = [...skinStyle.sheet!.cssRules] as CSSStyleRule[]
-    for (const id of ['shell', 'voice', 'timeline', 'cua-card', 'cua', 'codex', 'search', 'market-default', 'market-detail']) {
+    for (const id of ['shell', 'voice', 'chat-import', 'timeline', 'cua-card', 'cua', 'codex', 'search', 'market-default', 'market-detail']) {
       const target = document.getElementById(id)!
       expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(true)
     }
