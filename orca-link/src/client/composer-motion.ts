@@ -489,7 +489,10 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
       if (!scrollport.isConnected) return
       const bottomOnly = bottomOnlyEnabled()
       const scrollHide = scrollHideEnabled()
-      if (!bottomOnly && !scrollHide) return
+      if (!bottomOnly && !scrollHide) {
+        binding.lastTop = null
+        return
+      }
       // Read phase
       const top = scrollport.scrollTop
       const previousTop = binding.lastTop
@@ -509,7 +512,12 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
       else if (previousTop !== null && top < previousTop && distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
     }
     const onScroll = (): void => {
-      if (!bottomOnlyEnabled() && !scrollHideEnabled()) return
+      if (!bottomOnlyEnabled() && !scrollHideEnabled()) {
+        // Unobserved movement makes the baseline stale; the next tracked scroll
+        // must not read its direction from it.
+        binding.lastTop = null
+        return
+      }
       if (scrollRafId !== null) return
       scrollRafId = scheduleRaf(flushScrollFrame)
     }

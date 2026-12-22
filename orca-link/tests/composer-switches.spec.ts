@@ -394,6 +394,23 @@ describe('ORCA LINK composer switches', () => {
     dispose()
   })
 
+  it('does not hide on a downward scroll after scroll-hide was off while the reader moved', async () => {
+    const { scrollport, seat } = mountConversation()
+    document.documentElement.setAttribute(SCROLL_HIDE, 'on')
+    const dispose = installOrcaComposerMotion(document.body)
+    scrollTo(scrollport, 400)
+    document.documentElement.setAttribute(SCROLL_HIDE, 'off')
+    await flush()
+    scrollTo(scrollport, 100)
+    document.documentElement.setAttribute(SCROLL_HIDE, 'on')
+    await flush()
+    scrollTo(scrollport, 150)
+    expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
+    scrollTo(scrollport, 120)
+    expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
+    dispose()
+  })
+
   it('coalesces rapid scroll events into one rAF frame and reuses cached tail offset', () => {
     const { scrollport, seat } = mountConversation()
     const flow = scrollport.querySelector<HTMLElement>('[data-chat-flow]')!
