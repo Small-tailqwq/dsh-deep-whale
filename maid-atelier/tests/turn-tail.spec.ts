@@ -38,6 +38,31 @@ function turnTail(...rows: (HTMLElement | null)[]): HTMLElement {
 }
 
 describe('turn-tail reading surface', () => {
+  it.each([false, true])('keeps the cost row readable as deliveries appear and disappear (dark=%s)', dark => {
+    document.body.toggleAttribute('data-ds-dark-theme', dark)
+    const cost = document.createElement('details')
+    cost.append(document.createElement('summary'))
+    const slot = turnTail(null, cost, null)
+    const [delivery, meter, empty] = Array.from(slot.children)
+    const checkMeter = () => {
+      expect(getComputedStyle(meter).display).toBe('block')
+      expect(getComputedStyle(meter).color).toBe(dark ? 'rgb(199, 210, 233)' : 'rgb(52, 72, 111)')
+      expect(getComputedStyle(meter).backgroundImage).toContain('linear-gradient')
+      expect(getComputedStyle(empty).display).toBe('contents')
+    }
+    checkMeter()
+    for (const marker of ['data-presented-files-row', 'data-changed-files']) {
+      const card = document.createElement('div')
+      card.setAttribute(marker, '')
+      delivery.appendChild(document.createElement('div')).append(card)
+      checkMeter()
+      expect(getComputedStyle(delivery).display).toBe('contents')
+      expect(getComputedStyle(slot).backgroundImage).not.toContain('linear-gradient')
+      delivery.replaceChildren()
+      checkMeter()
+    }
+  })
+
   it.each([false, true])('paints nothing when every row renders nothing (dark=%s)', dark => {
     document.body.toggleAttribute('data-ds-dark-theme', dark)
     const surface = getComputedStyle(turnTail(null, null))

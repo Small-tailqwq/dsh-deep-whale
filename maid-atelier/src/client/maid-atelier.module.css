@@ -5137,12 +5137,13 @@ body[data-dsh-maid-atelier] [data-slot='conversation.chat.turnTail']:has(> :not(
   align-self: stretch;
 }
 
-/* Deliveries already paint their own host cards (the changed-files card and
-   the presented file rows), so an outer reading pane would frame them twice
-   and read as a stray white border. Keep the pane for plugin rows that arrive
-   without a surface of their own, such as the cost meter. */
+/* Deliveries paint their own cards. Scope the pane to each filled plugin
+   item so a delivery never removes the cost meter's background. */
 body[data-dsh-maid-atelier]
-  [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)):not(:has([data-changed-files], [data-presented-files-row])) {
+  [data-slot='conversation.chat.turnTail']
+  > [data-slot-item]:not(:empty):not(:has([data-changed-files], [data-presented-files-row])) {
+  display: block !important;
+  min-width: 0;
   margin-top: 4px;
   padding: 0.25em 0.5em;
   border-radius: 10px;
@@ -5159,7 +5160,8 @@ body[data-dsh-maid-atelier]
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)):not(:has([data-changed-files], [data-presented-files-row])) {
+  [data-slot='conversation.chat.turnTail']
+  > [data-slot-item]:not(:empty):not(:has([data-changed-files], [data-presented-files-row])) {
   color: #c7d2e9;
   background: linear-gradient(
     135deg,
