@@ -292,6 +292,20 @@ describe('installMaidStyleCompiler', () => {
     ctx.dispose()
   })
 
+  it('keeps the hero medallion on the hitbox that DSH 0.3 puts under the headline', () => {
+    document.body.innerHTML = `<div data-phase="hero"><div class="gB0COq_headline" data-maid-hero-headline>
+      <span class="gB0COq_fishHitbox"><svg class="gB0COq_fish"></svg></span></div></div>`
+    document.body.setAttribute('data-dsh-maid-atelier', '')
+    const sheet = document.createElement('style')
+    sheet.textContent = compileStylesheetText(MAID_CSS, new Set(['gB0COq_headline', 'gB0COq_fishHitbox', 'gB0COq_fish']))
+    document.head.append(sheet)
+    const hitbox = document.querySelector('.gB0COq_fishHitbox')!
+    const medallion = [...sheet.sheet!.cssRules].filter((rule): rule is CSSStyleRule =>
+      'selectorText' in rule && (rule as CSSStyleRule).selectorText.includes('_headline') && hitbox.matches((rule as CSSStyleRule).selectorText) && (rule as CSSStyleRule).style.width === '70px')
+    document.body.removeAttribute('data-dsh-maid-atelier')
+    expect(medallion).toHaveLength(1)
+  })
+
   it('prevents selector bloat across 7,800 host classes in shipped minified CSS and discovers late high-fanout classes', async () => {
     const { runInNewContext } = await import('node:vm')
     const bundle = readFileSync(resolve(process.cwd(), 'lib/client.js'), 'utf8')

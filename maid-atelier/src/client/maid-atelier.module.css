@@ -3054,7 +3054,7 @@ body[data-dsh-maid-atelier] [data-phase='hero']
 }
 
 body[data-dsh-maid-atelier] [data-phase='hero']
-  [class*='headline'][data-maid-hero-headline] > [class*='fish'] {
+  [class*='headline'][data-maid-hero-headline] > [class*='fishHitbox'] {
   position: static !important;
   inset: auto;
   box-sizing: border-box;
@@ -3120,7 +3120,7 @@ body[data-dsh-maid-atelier] [data-phase='hero'] [class*='previewBadge'] {
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='hero']
-  [class*='headline'][data-maid-hero-headline] > [class*='fish'] {
+  [class*='headline'][data-maid-hero-headline] > [class*='fishHitbox'] {
   color: #6f86be;
   background: rgba(238, 242, 251, 0.76);
 }
@@ -3155,7 +3155,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   box-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] [class*='fish'] {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] :is([class*='fish'], [class*='fishHitbox']) {
   color: var(--maid-indigo);
   filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.42));
 }

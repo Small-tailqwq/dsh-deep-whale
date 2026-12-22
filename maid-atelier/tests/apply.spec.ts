@@ -1855,7 +1855,7 @@ describe('Maid Atelier skin apply', () => {
       /\[class\*='headline'\]\[data-maid-hero-headline\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const medallionRule = CSS.match(
-      /\[class\*='headline'\]\[data-maid-hero-headline\] > \[class\*='fish'\]\s*\{([^}]*)\}/s,
+      /\[class\*='headline'\]\[data-maid-hero-headline\] > \[class\*='fishHitbox'\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const captionRule = CSS.match(
       /\[class\*='headline'\]\[data-maid-hero-headline\]::after\s*\{([^}]*)\}/s,
