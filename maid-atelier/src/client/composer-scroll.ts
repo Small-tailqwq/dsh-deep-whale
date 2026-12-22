@@ -415,7 +415,10 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
     pendingScrollports.clear()
     if (scrollports.length === 0) return
     const mode = activeMode(doc)
-    if (mode === null) return
+    if (mode === null) {
+      for (const scrollport of scrollports) lastTops.delete(scrollport)
+      return
+    }
     const now = Date.now()
 
     // Phase 1: read all scrollport metrics and compute decisions without mutating DOM.
@@ -459,7 +462,12 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
     if (!current()) return
     const scrollport = event.target
     if (!(scrollport instanceof HTMLElement) || !scrollport.matches(SCROLLPORT_SELECTOR)) return
-    if (activeMode(doc) === null) return
+    if (activeMode(doc) === null) {
+      // Unobserved movement makes the baseline stale; the next tracked scroll
+      // must not read its direction from it.
+      lastTops.delete(scrollport)
+      return
+    }
     pendingScrollports.add(scrollport)
     if (scrollFrame !== undefined) return
     if (typeof requestAnimationFrame === 'function') {

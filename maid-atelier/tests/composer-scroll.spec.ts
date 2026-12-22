@@ -213,6 +213,21 @@ describe('maid composer scroll-intent', () => {
     dispose()
   })
 
+  it('does not hide on a downward scroll after the mode was off while the reader moved', async () => {
+    const { scrollport, seat, dispose } = mount()
+    scrollTo(scrollport, 400)
+    document.documentElement.setAttribute(SWITCH, 'fixed')
+    await nextMicrotask()
+    scrollTo(scrollport, 100)
+    document.documentElement.setAttribute(SWITCH, 'scroll')
+    await nextMicrotask()
+    scrollTo(scrollport, 150)
+    expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
+    scrollTo(scrollport, 120)
+    expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
+    dispose()
+  })
+
   it('does not run on a non-scroll mode from the start', () => {
     const { scrollport, seat, dispose } = mount('persistent')
     scrollTo(scrollport, 400)
