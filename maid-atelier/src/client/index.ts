@@ -631,12 +631,9 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   let taggedWorkspaceHeader: Element | null = null
   const taggedSettingsAncestors = new Set<Element>()
   const hoveredBranchPredecessors = new Set<Element>()
-  let activeHoverContainer: Element | null = null
-  let activeHoverBranch: Element | null = null
+  let hoveredBranch: Element | null = null
+  let focusedBranch: Element | null = null
   let hoverBranchFrame: number | undefined
-  let pendingHoverBranch: Element | null = null
-  let hasPendingHoverUpdate = false
-  let pendingHoverLeaveCheck = false
   let titlebarOverlay: WindowControlsOverlay | undefined
   let syncTitlebarHeight: (() => void) | undefined
   let titlebarSyncFrame: number | undefined
@@ -646,80 +643,61 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   const clearHoverBranchMarks = (): void => {
     for (const el of hoveredBranchPredecessors) el.removeAttribute(BEFORE_HOVER_BRANCH_FLAG)
     hoveredBranchPredecessors.clear()
-    activeHoverContainer = null
-    activeHoverBranch = null
+    hoveredBranch = null
+    focusedBranch = null
   }
 
-  const applyHoverBranchMarks = (branch: Element | null): void => {
-    const container = branch?.parentElement?.hasAttribute('data-maid-workspace-sessions')
-      ? branch.parentElement
-      : null
-    const nextBranch = container !== null ? branch : null
-    if (nextBranch === activeHoverBranch && container === activeHoverContainer) return
+  // The pointer and the focus each light their own path, like the
+  // `:where(:hover, :focus-within)` rule on the branch itself.
+  const syncHoverBranchMarks = (): void => {
+    hoverBranchFrame = undefined
     const next = new Set<Element>()
-    if (nextBranch !== null) {
-      let prev = nextBranch.previousElementSibling
+    for (const branch of [hoveredBranch, focusedBranch]) {
+      if (!branch?.parentElement?.hasAttribute('data-maid-workspace-sessions')) continue
+      let prev = branch.previousElementSibling
       while (prev !== null) {
         next.add(prev)
         prev = prev.previousElementSibling
       }
     }
     for (const el of hoveredBranchPredecessors) {
-      if (!next.has(el)) el.removeAttribute(BEFORE_HOVER_BRANCH_FLAG)
+      if (next.has(el)) continue
+      el.removeAttribute(BEFORE_HOVER_BRANCH_FLAG)
+      hoveredBranchPredecessors.delete(el)
     }
     for (const el of next) {
-      if (!hoveredBranchPredecessors.has(el)) el.setAttribute(BEFORE_HOVER_BRANCH_FLAG, '')
+      if (hoveredBranchPredecessors.has(el)) continue
+      el.setAttribute(BEFORE_HOVER_BRANCH_FLAG, '')
+      hoveredBranchPredecessors.add(el)
     }
-    hoveredBranchPredecessors.clear()
-    for (const el of next) hoveredBranchPredecessors.add(el)
-    activeHoverContainer = container
-    activeHoverBranch = nextBranch
   }
 
-  const flushHoverBranchMarks = (): void => {
-    hoverBranchFrame = undefined
-    if (!hasPendingHoverUpdate) return
-    const next = pendingHoverBranch
-    const leaveCheck = pendingHoverLeaveCheck
-    hasPendingHoverUpdate = false
-    pendingHoverBranch = null
-    pendingHoverLeaveCheck = false
-    if (leaveCheck && next === null) {
-      if (activeHoverBranch !== null && !activeHoverBranch.matches(':hover, :focus-within')) {
-        clearHoverBranchMarks()
-      }
-      return
-    }
-    applyHoverBranchMarks(next)
-  }
-
-  const scheduleHoverBranchMarks = (branch: Element | null, leaveCheck = false): void => {
-    pendingHoverBranch = branch
-    hasPendingHoverUpdate = true
-    pendingHoverLeaveCheck = leaveCheck
+  const scheduleHoverBranchMarks = (): void => {
     if (hoverBranchFrame !== undefined) return
     if (typeof requestAnimationFrame === 'function') {
-      hoverBranchFrame = requestAnimationFrame(flushHoverBranchMarks)
+      hoverBranchFrame = requestAnimationFrame(syncHoverBranchMarks)
     } else {
-      flushHoverBranchMarks()
+      syncHoverBranchMarks()
     }
   }
 
-  const onBranchHover = (event: Event): void => {
-    const target = event.target instanceof Element ? event.target : null
-    const branch = target?.closest('[data-maid-session-branch]') ?? null
-    scheduleHoverBranchMarks(branch, false)
+  const branchOf = (target: EventTarget | null): Element | null => (
+    target instanceof Element ? target.closest('[data-maid-session-branch]') : null
+  )
+  const setHoveredBranch = (branch: Element | null): void => {
+    if (branch === hoveredBranch) return
+    hoveredBranch = branch
+    scheduleHoverBranchMarks()
   }
-
-  const onBranchLeave = (event: Event): void => {
-    const related = (event as PointerEvent | FocusEvent).relatedTarget
-    const nextBranch = related instanceof Element ? related.closest('[data-maid-session-branch]') : null
-    if (nextBranch !== null) {
-      scheduleHoverBranchMarks(nextBranch, false)
-      return
-    }
-    scheduleHoverBranchMarks(null, true)
+  const setFocusedBranch = (branch: Element | null): void => {
+    if (branch === focusedBranch) return
+    focusedBranch = branch
+    scheduleHoverBranchMarks()
   }
+  const onBranchHover = (event: Event): void => { setHoveredBranch(branchOf(event.target)) }
+  const onBranchLeave = (event: Event): void => { setHoveredBranch(branchOf((event as PointerEvent).relatedTarget)) }
+  const onBranchFocus = (event: Event): void => { setFocusedBranch(branchOf(event.target)) }
+  const onBranchBlur = (event: Event): void => { setFocusedBranch(branchOf((event as FocusEvent).relatedTarget)) }
 
   const clearSettingsAncestors = (): void => {
     for (const el of taggedSettingsAncestors) el.removeAttribute(SETTINGS_ANCESTOR_FLAG)
@@ -751,13 +729,10 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
       cancelAnimationFrame(hoverBranchFrame)
     }
     hoverBranchFrame = undefined
-    hasPendingHoverUpdate = false
-    pendingHoverBranch = null
-    pendingHoverLeaveCheck = false
     document.removeEventListener('pointerover', onBranchHover)
     document.removeEventListener('pointerout', onBranchLeave)
-    document.removeEventListener('focusin', onBranchHover)
-    document.removeEventListener('focusout', onBranchLeave)
+    document.removeEventListener('focusin', onBranchFocus)
+    document.removeEventListener('focusout', onBranchBlur)
     clearHoverBranchMarks()
     clearSettingsAncestors()
     clearScrollStateFlags()
@@ -806,8 +781,8 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
 
   document.addEventListener('pointerover', onBranchHover, { passive: true })
   document.addEventListener('pointerout', onBranchLeave, { passive: true })
-  document.addEventListener('focusin', onBranchHover, { passive: true })
-  document.addEventListener('focusout', onBranchLeave, { passive: true })
+  document.addEventListener('focusin', onBranchFocus, { passive: true })
+  document.addEventListener('focusout', onBranchBlur, { passive: true })
 
   handleViewportResize = (): void => {
     layoutResizeLease.acquire()

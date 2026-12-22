@@ -3477,6 +3477,40 @@ describe('Maid Atelier skin apply', () => {
     await fiber.dispose()
   })
 
+  it('keeps the hovered and focused branch paths independent', async () => {
+    document.body.innerHTML = `
+      <div class="AppFrame_sidebarCol"><div><div role="tree"><div class="host_groupSection">
+        <div class="host_ws"><div role="treeitem" aria-expanded="true">Workspace</div></div>
+        <div class="host_s1"><div role="treeitem" tabindex="0" aria-selected="false">S1</div></div>
+        <div class="host_s2"><div role="treeitem" tabindex="0" aria-selected="false">S2</div></div>
+        <div class="host_s3"><div role="treeitem" tabindex="0" aria-selected="false">S3</div></div>
+      </div></div></div></div>
+      <button id="elsewhere"></button>
+    `
+    fiber = await mount()
+    const frame = (): Promise<void> => new Promise(resolve => { requestAnimationFrame(() => resolve()) })
+    const row = (name: string): HTMLElement => document.querySelector<HTMLElement>(`.${name} > div`)!
+    const elsewhere = document.querySelector<HTMLElement>('#elsewhere')!
+    const marked = (): string[] => [...document.querySelectorAll('[data-maid-before-hover-branch]')].map(el => el.className)
+
+    // Focus moving elsewhere must not clear the path under a resting pointer.
+    row('host_s3').dispatchEvent(new MouseEvent('pointerover', { bubbles: true }))
+    elsewhere.focus()
+    await frame()
+    expect(marked()).toEqual(['host_ws', 'host_s1', 'host_s2'])
+
+    // The pointer leaving must not clear the path of the focused branch.
+    row('host_s2').focus()
+    row('host_s3').dispatchEvent(new MouseEvent('pointerout', { bubbles: true, relatedTarget: elsewhere }))
+    elsewhere.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }))
+    await frame()
+    expect(marked()).toEqual(['host_ws', 'host_s1'])
+
+    elsewhere.focus()
+    await frame()
+    expect(marked()).toEqual([])
+  })
+
   it('marks workspace session predecessors for selected and hovered branches without :has()', async () => {
     document.body.innerHTML = `
       <div class="AppFrame_sidebarCol">
