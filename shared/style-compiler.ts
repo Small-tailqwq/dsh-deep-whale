@@ -1012,11 +1012,17 @@ export function installSkinStyleCompiler(ctx: Context, options: StyleCompilerOpt
     if (managed.has(style)) return false
     // Skip runtime CSSOM-managed sheets (e.g. sidebar-width-rule) that are empty initially.
     if (style.getAttribute('data-skin-owner') === skinOwner) return false
-    const original = style.textContent ?? ''
+    // Perf Flow may have optimized this sheet before the skin was activated.
+    // Always build the template from the source, including currently absent classes.
+    const perf = (doc.defaultView as (Window & {
+      __DSH_PERF_FLOW__?: { getStylesheetSource?: (style: HTMLStyleElement) => string | undefined }
+    }) | null)?.__DSH_PERF_FLOW__
+    const original = perf?.getStylesheetSource?.(style) ?? style.textContent ?? ''
     if (original.length === 0) return false
     const path = style.getAttribute('data-path') ?? ''
     const isPluginIcons = path.endsWith('plugin-icons.generated.module.css')
     if (!isPluginIcons && !hasClassAttrSelector(original)) return false
+    style.setAttribute('data-dsh-selector-compiler', skinOwner)
     managed.set(style, {
       original,
       isPluginIcons,
@@ -1156,6 +1162,7 @@ export function installSkinStyleCompiler(ctx: Context, options: StyleCompilerOpt
     mutating = true
     try {
       for (const [style, entry] of managed) {
+        style.removeAttribute('data-dsh-selector-compiler')
         if (style.isConnected && style.textContent !== entry.original) {
           style.textContent = entry.original
         }

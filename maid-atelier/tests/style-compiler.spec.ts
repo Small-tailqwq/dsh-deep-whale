@@ -136,6 +136,33 @@ describe('style-compiler helpers', () => {
 })
 
 describe('installMaidStyleCompiler', () => {
+  it('takes over a precompiled Perf Flow sheet without losing lazy selectors', async () => {
+    const ctx = createMockCtx()
+    const skin = document.createElement('style')
+    skin.dataset.plugin = PLUGIN_ID
+    const source = 'body [class*="lazyWidget"] { color: red; }'
+    skin.textContent = 'body .__pf_nomatch__ { color: red; }'
+    document.head.append(skin)
+    Object.defineProperty(window, '__DSH_PERF_FLOW__', {
+      configurable: true,
+      value: { getStylesheetSource: (el: Element) => el === skin ? source : undefined },
+    })
+    try {
+      installMaidStyleCompiler(ctx as never, { pluginId: PLUGIN_ID })
+      expect(skin.hasAttribute('data-dsh-selector-compiler')).toBe(true)
+      const lazy = document.createElement('style')
+      lazy.textContent = '.Az12_lazyWidget { display: block }'
+      document.head.append(lazy)
+      await flushMicrotasks()
+      expect(skin.textContent).toContain('.Az12_lazyWidget')
+    } finally {
+      ctx.dispose()
+      Reflect.deleteProperty(window, '__DSH_PERF_FLOW__')
+    }
+    expect(skin.hasAttribute('data-dsh-selector-compiler')).toBe(false)
+    expect(skin.textContent).toBe(source)
+  })
+
   it('reduces [class*=] and [class$=] in head styles to 0 and restores originals on dispose', async () => {
     const hostStyle = document.createElement('style')
     hostStyle.textContent = `
