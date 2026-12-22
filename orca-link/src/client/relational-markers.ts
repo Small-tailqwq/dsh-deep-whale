@@ -17,5 +17,14 @@ export function installOrcaRelationalMarkers(ctx: Context): void {
         { selector: ":scope:has([class$='_cell'], [class$='_groupTitle'], [data-menu-group-heading], [role='menuitemradio'] [class$='_modelName'])", attribute: 'data-orca-model-menu' },
       ],
     },
+    {
+      scope: "[data-slot='sidebar']",
+      rules: [
+        {
+          selector: "[role='treeitem'][aria-expanded]:has(> [class*='folderActive'])",
+          attribute: 'data-orca-workspace-active',
+        },
+      ],
+    },
   ])
 }

@@ -1,6 +1,8 @@
 /** ORCA LINK presentation-only client skin. */
 import { installPanelPageState, type PanelContext } from '../../../shared/panel-page-state.ts'
+import { installSkinStyleCompiler } from '../../../shared/style-compiler.ts'
 import { installOrcaRelationalMarkers } from './relational-markers.ts'
+import { installOrcaTurnRailMark } from './turn-rail.ts'
 import { acquireSidebarState } from './sidebar-state.ts'
 import {
   ORCA_LINK_DARK_ACTIVE_ART,
@@ -50,7 +52,13 @@ const cls = (name: keyof typeof css): string => css[name] ?? ''
 // The sidebar slot owns its width and wide state; only the open settings
 // portal needs a body copy. Local writes leave the transcript out of the
 // inherited custom-property invalidation.
-function syncSidebarWidth(body: HTMLElement, pane: Element, dragging: boolean, state: ReturnType<typeof acquireSidebarState>): number {
+function syncSidebarWidth(
+  body: HTMLElement,
+  pane: Element,
+  dragging: boolean,
+  state: ReturnType<typeof acquireSidebarState>,
+  observedWidth?: number,
+): number {
   // AppFrame writes the transition's final grid tracks to its inline style
   // before animation begins. Prefer that endpoint over ResizeObserver's
   // intermediate pane width so one open/close produces one local style write,
@@ -63,7 +71,7 @@ function syncSidebarWidth(body: HTMLElement, pane: Element, dragging: boolean, s
   const trackWidth = firstTrack === undefined ? Number.NaN : Number.parseFloat(firstTrack)
   let width = trackWidth
   if (!(width > 0)) {
-    width = pane.getBoundingClientRect().width
+    width = observedWidth !== undefined && observedWidth > 0 ? observedWidth : pane.getBoundingClientRect().width
     if (!(width > 0)) return 0
   }
   const serializedWidth = `${width}px`
@@ -81,6 +89,12 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   const body = document.body
   installPanelPageState(ctx, body, 'data-orca-panel-page')
   installOrcaRelationalMarkers(ctx)
+  installSkinStyleCompiler(ctx, {
+    pluginId: '@smalltailqwq/dsh-client-ui-skin-orca-link',
+    skinOwner: 'orca-link',
+    specificityPad: '[data-orca-specificity-pad]',
+  })
+  ctx.effect(() => installOrcaTurnRailMark(body), 'ui-skin-orca-link: turn rail marker')
   ctx.effect(() => installOrcaCustomization(), 'ui-skin-orca-link: customization declaration')
   ctx.effect(() => installOrcaLightVisibility(body), 'ui-skin-orca-link: decorative light visibility')
   ctx.effect(() => installOrcaBootError(), 'ui-skin-orca-link: boot failure presentation')
@@ -153,9 +167,9 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   }
 
   const settingsOpenObserver = new MutationObserver(syncSettingsSidebarState)
-  const syncObservedSidebar = (pane: Element): void => {
+  const syncObservedSidebar = (pane: Element, observedWidth?: number): void => {
     const dragging = body.hasAttribute(SIDEBAR_DRAGGING_ATTRIBUTE)
-    const width = syncSidebarWidth(body, pane, dragging, sidebarState!)
+    const width = syncSidebarWidth(body, pane, dragging, sidebarState!, observedWidth)
     if (width > 0 && width !== lastSidebarWidth) {
       lastSidebarWidth = width
       syncSettingsSidebarState()
@@ -195,8 +209,11 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   }
   const sidebarResizeObserver = typeof ResizeObserver === 'undefined'
     ? undefined
-    : new ResizeObserver(() => {
-        if (observedSidebar) syncObservedSidebar(observedSidebar)
+    : new ResizeObserver((entries) => {
+        if (!observedSidebar) return
+        const entry = entries[entries.length - 1]
+        const observedWidth = entry?.borderBoxSize?.[0]?.inlineSize ?? entry?.contentRect?.width
+        syncObservedSidebar(observedSidebar, observedWidth)
       })
   const mountSidebarObserver = (): boolean => {
     const pane = document.querySelector("[data-slot='sidebar'] > :first-child")

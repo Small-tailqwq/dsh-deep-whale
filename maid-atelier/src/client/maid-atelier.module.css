@@ -581,7 +581,7 @@ body[data-dsh-maid-atelier][data-maid-composer-motion]
    (the plugin page after an install, for one) scrolled the whole column up by
    the band's height and exposed the frame below. `clip` keeps the clipping
    but makes the column no longer a scroll container. */
-body[data-dsh-maid-atelier] :where([class*='centerCol']):has(> [data-skin-chrome='bottom-trim']) {
+body[data-dsh-maid-atelier] :where([data-maid-chat-column]) {
   overflow: clip;
 }
 
@@ -628,7 +628,7 @@ body[data-dsh-maid-atelier][data-maid-panel-page]
    animation ends the header computes to no transform. The conversation's own
    tab strip names the header; other pages (the Forge review detail) also put
    a tablist in a header and keep their native divider. */
-body[data-dsh-maid-atelier] header:has([data-conversation-tabs]) {
+body[data-dsh-maid-atelier] header[data-maid-workspace-header] {
   position: relative;
   z-index: 21;
   border-bottom: 0;
@@ -660,7 +660,7 @@ body[data-dsh-maid-atelier] header:has([data-conversation-tabs]) {
     transition: none;
   }
 
-  body[data-dsh-maid-atelier] header:has([data-conversation-tabs]) {
+  body[data-dsh-maid-atelier] header[data-maid-workspace-header] {
     animation: none;
   }
 
@@ -820,7 +820,7 @@ body[data-dsh-maid-atelier]
 
 /* Let the active workspace ribbon clear the gold frame (4), without lifting
    the whole sidebar or trapping native menus in a new stacking context. */
-body[data-dsh-maid-atelier] [class*='sidebarCol'] > div > :has([data-maid-workspace-active]) {
+body[data-dsh-maid-atelier] [class*='sidebarCol'] > div > [data-maid-workspace-active-carrier] {
   z-index: auto;
 }
 
@@ -1139,7 +1139,7 @@ body[data-dsh-maid-atelier] button[class*='newSession'] {
   border-style: solid;
   border-width: 0 40px;
   border-image-source: var(--maid-new-session-art);
-  border-image-slice: 0 210 0 210 fill;
+  border-image-slice: 0 105 0 105 fill;
   border-image-width: 0 40px;
   border-image-repeat: stretch;
   border-radius: 0;
@@ -1406,7 +1406,7 @@ body[data-dsh-maid-atelier]
   border-style: solid;
   border-width: 0;
   border-image-source: var(--maid-settings-frame-art);
-  border-image-slice: 0 220 0 220 fill;
+  border-image-slice: 0 110 0 110 fill;
   border-image-width: 0 2em;
   border-image-repeat: stretch;
   border-radius: 0;
@@ -2190,12 +2190,12 @@ body[data-dsh-maid-atelier] [data-slot='sidebar'] [class*='sectionHeader']:not(:
    Give the expanded row its own height so the porcelain rim remains intact. */
 body[data-dsh-maid-atelier]
   [class*='sidebarCol']
-  [class*='sectionHeader']:has([class*='searchSlotExpanded']) {
+  [data-maid-search-expanded-header] {
   height: 46px;
   overflow: visible;
 }
 
-body[data-dsh-maid-atelier] [class*='sidebarCol'] [class*='search'][class*='searchExpanded']:has(> input[class*='searchInput']) {
+body[data-dsh-maid-atelier] [class*='sidebarCol'] [data-maid-search-input-box] {
   height: 42px;
   margin: 0 2px;
   padding-inline: 14px;
@@ -2208,7 +2208,7 @@ body[data-dsh-maid-atelier] [class*='sidebarCol'] [class*='search'][class*='sear
   transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
 }
 
-body[data-dsh-maid-atelier] [class*='sidebarCol'] [class*='search'][class*='searchExpanded']:has(> input[class*='searchInput']):focus-within {
+body[data-dsh-maid-atelier] [class*='sidebarCol'] [data-maid-search-input-box]:focus-within {
   border-color: rgba(244, 218, 164, 0.94);
   background: linear-gradient(180deg, rgba(17, 39, 85, 0.68), rgba(8, 23, 59, 0.52));
   box-shadow:
@@ -2236,7 +2236,7 @@ body[data-dsh-maid-atelier][data-maid-sidebar-size='rail'] [class*='sidebarCol']
 
 body[data-dsh-maid-atelier][data-maid-sidebar-size='rail']
     [class*='sidebarCol']
-    [class*='search']:has(> [class*='searchButton']) {
+    [data-maid-search-button-box] {
   justify-content: center;
 }
 
@@ -2308,13 +2308,13 @@ body[data-dsh-maid-atelier][data-maid-sidebar-size='rail']
 
 body[data-dsh-maid-atelier][data-maid-sidebar-size='rail']
     [class*='sidebarCol']
-    :is([class*='logoRow'], [class*='sectionHeader'], [class*='search']:has(> [class*='searchButton']), [class*='regionArea']) {
+    :is([class*='logoRow'], [class*='sectionHeader'], [data-maid-search-button-box], [class*='regionArea']) {
   overflow: visible;
 }
 
 body[data-dsh-maid-atelier][data-maid-sidebar-size='rail']
     [class*='sidebarCol']
-    [class*='search']:has(> [class*='searchButton']) {
+    [data-maid-search-button-box] {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -2655,7 +2655,7 @@ body[data-dsh-maid-atelier] [data-maid-workspace-group] {
   --maid-thread-tip: repeating-linear-gradient(to right, #a38b62 0 2px, transparent 2px 4px);
 }
 
-body[data-dsh-maid-atelier] [data-maid-workspace-sessions] > :has(~ [data-maid-session-branch]:where(:hover, :focus-within)) {
+body[data-dsh-maid-atelier] [data-maid-workspace-sessions] > [data-maid-before-hover-branch] {
   --maid-thread-through: var(--maid-thread-hover);
   --maid-thread-in: var(--maid-thread-hover);
 }
@@ -2666,7 +2666,7 @@ body[data-dsh-maid-atelier] [data-maid-session-branch]:where(:hover, :focus-with
 }
 
 /* The shared stretch stays solid when the pointer follows a different branch. */
-body[data-dsh-maid-atelier] [data-maid-workspace-sessions] > :has(~ [data-maid-selected-branch]) {
+body[data-dsh-maid-atelier] [data-maid-workspace-sessions] > [data-maid-before-selected-branch] {
   --maid-thread-through: var(--maid-thread-solid);
   --maid-thread-in: var(--maid-thread-solid);
 }
@@ -3469,9 +3469,8 @@ body[data-dsh-maid-atelier][data-maid-settings-open] [data-composer-card] {
    in this chain, and releasing the frame's overflow there shifted the
    Windows desktop layout while settings was open. */
 body[data-dsh-maid-atelier][data-maid-settings-in-sidebar] [class*='sidebarCol'],
-body[data-dsh-maid-atelier][data-maid-settings-in-sidebar] [class*='sidebarCol'] *:has([data-slot='sidebar.settings']),
-body[data-dsh-maid-atelier][data-maid-settings-in-sidebar] [data-slot='sidebar.settings'],
-body[data-dsh-maid-atelier][data-maid-settings-in-sidebar] [class*='frame']:has([data-slot='sidebar.settings']) {
+body[data-dsh-maid-atelier][data-maid-settings-in-sidebar] [data-maid-settings-ancestor],
+body[data-dsh-maid-atelier][data-maid-settings-in-sidebar] [data-slot='sidebar.settings'] {
   overflow: visible !important;
 }
 
@@ -3614,7 +3613,7 @@ body[data-dsh-maid-atelier] [data-composer-card] > :not([data-composer-overlay])
   z-index: 2;
 }
 
-body[data-dsh-maid-atelier] [data-composer-card]:has(> [data-composer-overlay]) {
+body[data-dsh-maid-atelier] [data-composer-card][data-maid-composer-has-overlay] {
   padding-top: 46px;
 }
 
@@ -3791,7 +3790,7 @@ body[data-dsh-maid-atelier]
    before any turns render. Inspect-only views still get the full canvas while
    the resident composer DOM and its draft state remain mounted. */
 body[data-dsh-maid-atelier] [data-phase='active']
-  [data-conversation-scroll]:not(:has([data-chat-flow], [data-dsh-better-display]))
+  [data-conversation-scroll][data-maid-scroll-no-flow]
   > [data-composer-seat] {
   display: none;
 }
@@ -4089,7 +4088,7 @@ body[data-dsh-maid-atelier] [data-composer-card]
 }
 
 @media (max-width: 700px) {
-  body[data-dsh-maid-atelier] [data-composer-card]:has(> [data-composer-overlay]) {
+  body[data-dsh-maid-atelier] [data-composer-card][data-maid-composer-has-overlay] {
     padding-top: 34px;
   }
 
@@ -4755,7 +4754,11 @@ body[data-dsh-maid-atelier] [data-chat-flow] {
 
 /* Timeline receipts paint their own card below the disclosure header. */
 body[data-dsh-maid-atelier] :global(.timeline-task-card) {
-  backdrop-filter: blur(12px) saturate(0.92);
+  background: rgba(248, 250, 255, 0.88);
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] :global(.timeline-task-card) {
+  background: rgba(13, 25, 59, 0.86);
 }
 
 /* Collapsed reasoning, tool, context, and workflow rows sit directly over detailed
@@ -4855,11 +4858,10 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   ) > [data-disclosure-row] {
   background: linear-gradient(
     90deg,
-    rgba(248, 250, 255, 0.32),
-    rgba(248, 250, 255, 0.2) 72%,
-    rgba(248, 250, 255, 0.08)
+    rgba(248, 250, 255, 0.72),
+    rgba(248, 250, 255, 0.56) 72%,
+    rgba(248, 250, 255, 0.28)
   );
-  backdrop-filter: blur(8px) saturate(0.92);
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
@@ -4869,11 +4871,10 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   ) > [data-disclosure-row] {
   background: linear-gradient(
     90deg,
-    rgba(10, 20, 48, 0.58),
-    rgba(13, 25, 59, 0.4) 72%,
-    rgba(13, 25, 59, 0.16)
+    rgba(10, 20, 48, 0.8),
+    rgba(13, 25, 59, 0.64) 72%,
+    rgba(13, 25, 59, 0.34)
   );
-  backdrop-filter: blur(8px) saturate(0.92);
 }
 
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
@@ -5040,11 +5041,10 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    rgba(248, 250, 255, 0.32),
-    rgba(248, 250, 255, 0.2) 72%,
-    rgba(248, 250, 255, 0.08)
+    rgba(248, 250, 255, 0.72),
+    rgba(248, 250, 255, 0.56) 72%,
+    rgba(248, 250, 255, 0.28)
   );
-  backdrop-filter: blur(8px) saturate(0.92);
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
@@ -5060,17 +5060,16 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    rgba(10, 20, 48, 0.58),
-    rgba(13, 25, 59, 0.4) 72%,
-    rgba(13, 25, 59, 0.16)
+    rgba(10, 20, 48, 0.8),
+    rgba(13, 25, 59, 0.64) 72%,
+    rgba(13, 25, 59, 0.34)
   );
-  backdrop-filter: blur(8px) saturate(0.92);
 }
 
 /* The expanded reasoning body is a multi-line reading surface, not a row
    strip: the strip's horizontal fade leaves the right half of a paragraph on
    an 8% wash. Keep the sticky header strip above, and give the body an even
-   porcelain pane with a stronger blur and a hairline edge. Border-box sizing
+   porcelain pane without an expensive scrolling backdrop blur. Border-box sizing
    keeps the padding inside max-width: a content-box pane was 24px wider than
    its column and gave scrollable process groups a horizontal scrollbar.
    DSH 0.2.1 wraps the row in [data-disclosure-header], so the body follows
@@ -5087,11 +5086,10 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   border-radius: 10px;
   background: linear-gradient(
     135deg,
-    rgba(248, 250, 255, 0.56),
-    rgba(248, 250, 255, 0.4)
+    rgba(248, 250, 255, 0.84),
+    rgba(248, 250, 255, 0.72)
   );
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(12px) saturate(0.92);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.52);
   color: #34486f;
   line-height: 1.65;
 }
@@ -5108,11 +5106,10 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   border-radius: 10px;
   background: linear-gradient(
     135deg,
-    rgba(10, 20, 48, 0.7),
-    rgba(18, 31, 67, 0.52)
+    rgba(10, 20, 48, 0.86),
+    rgba(18, 31, 67, 0.74)
   );
-  box-shadow: inset 0 0 0 1px rgba(151, 169, 216, 0.18);
-  backdrop-filter: blur(12px) saturate(0.92);
+  box-shadow: inset 0 0 0 1px rgba(151, 169, 216, 0.2);
   color: #c7d2e9;
   line-height: 1.65;
 }
@@ -5359,13 +5356,16 @@ body[data-dsh-maid-atelier] [data-chat-running] > [class*='runningContent']:hove
 
 /* Present uses its own tool owner, outside data-variant. Expanded output and
    changed-file rows need a shared reading floor, not nested blur layers. */
-body[data-dsh-maid-atelier] :is(
-  [data-tool='present'] > [data-open='true'],
-  [data-changed-files]
-) {
+body[data-dsh-maid-atelier] [data-tool='present'] > [data-open='true'] {
   background: linear-gradient(135deg, rgba(248, 250, 255, 0.64), rgba(248, 250, 255, 0.44));
   -webkit-backdrop-filter: blur(8px) saturate(0.92);
   backdrop-filter: blur(8px) saturate(0.92);
+  --dsw-alias-label-secondary: #2f4778;
+  --dsw-alias-label-tertiary: #405273;
+}
+
+body[data-dsh-maid-atelier] [data-changed-files] {
+  background: linear-gradient(135deg, rgba(248, 250, 255, 0.88), rgba(248, 250, 255, 0.76));
   --dsw-alias-label-secondary: #2f4778;
   --dsw-alias-label-tertiary: #405273;
 }
@@ -5605,9 +5605,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-question-key] footer > :la
    dock panel is present; the host queue's negative margin otherwise tucks
    its last row under the bow. Capsule mode has no protruding ornament. */
 body[data-dsh-maid-atelier]
-  [data-composer-seat]:not([data-maid-composer-capsule]):has(
-    [data-goal-bar], [data-queue-dock], [data-testid='todo-panel']
-  ) [data-composer-card] {
+  [data-composer-seat]:not([data-maid-composer-capsule])[data-maid-seat-has-dock] [data-composer-card] {
   margin-top: 20px;
 }
 
@@ -5640,10 +5638,9 @@ body[data-dsh-maid-atelier] :is([data-testid='todo-panel'], [data-goal-bar] > di
   --dsw-alias-label-tertiary: #52658c;
   --dsw-alias-label-caption: #74809a;
   border-color: rgba(190, 153, 82, 0.56);
-  background: rgba(252, 250, 245, 0.94);
+  background: rgba(252, 250, 245, 0.96);
   color: #172347;
   box-shadow: 0 8px 24px rgba(12, 27, 65, 0.16);
-  backdrop-filter: blur(14px) saturate(0.9);
 }
 
 body[data-dsh-maid-atelier] :is([data-testid='todo-panel'], [data-goal-bar] > div, [data-queue-dock] > div) button {
@@ -6086,7 +6083,7 @@ body[data-dsh-maid-atelier] [data-skin-chrome='titlebar-brand'] svg {
   }
 
   body[data-dsh-maid-atelier]
-    [data-conversation-scroll]:has([data-conversation-composer-overlay]) > [data-composer-seat] {
+    [data-conversation-scroll][data-maid-scroll-has-overlay] > [data-composer-seat] {
     right: 0;
   }
 }
@@ -6513,32 +6510,32 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] button[class*='toBottom']:active
 
 /* The rail precedes the transcript root; root > scroll > flow stays present
    even when data-chat-following-tail is removed while reading history. */
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-maid-atelier] [data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label]::before {
   background: rgba(82, 106, 168, 0.72);
   box-shadow: 0 0 0 1px rgba(248, 246, 240, 0.54);
 }
 
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-maid-atelier] [data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: var(--maid-gold);
   box-shadow:
     0 0 0 1px var(--maid-porcelain),
     0 0 7px rgba(197, 164, 104, 0.72);
 }
 
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-maid-atelier] [data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--maid-ink);
   box-shadow:
     0 0 0 1px var(--maid-gold-soft),
     0 0 7px rgba(23, 35, 71, 0.5);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label]::before {
   background: rgba(142, 165, 218, 0.72);
   box-shadow: 0 0 0 1px rgba(9, 19, 51, 0.9);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before,
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before,
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--maid-gold-soft);
   box-shadow:
     0 0 0 1px var(--maid-porcelain),

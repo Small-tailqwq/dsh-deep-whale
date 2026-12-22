@@ -21,14 +21,34 @@ function resize(target: Element): void {
   resizeObservers.filter(observer => observer.targets.has(target)).forEach(observer => { observer.notify() })
 }
 
+let rafQueue: Array<{ id: number, cb: FrameRequestCallback }> = []
+let nextRafId = 1
+
+function flushRaf(): void {
+  const batch = rafQueue
+  rafQueue = []
+  for (const item of batch) item.cb(0)
+}
+
 function scrollTo(scrollport: HTMLElement, top: number): void {
   scrollport.scrollTop = top
   scrollport.dispatchEvent(new Event('scroll'))
+  flushRaf()
 }
 
 beforeEach(() => {
   resizeObservers.length = 0
+  rafQueue = []
+  nextRafId = 1
   vi.stubGlobal('ResizeObserver', FixtureResizeObserver)
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback): number => {
+    const id = nextRafId++
+    rafQueue.push({ id, cb })
+    return id
+  })
+  vi.stubGlobal('cancelAnimationFrame', (id: number): void => {
+    rafQueue = rafQueue.filter(item => item.id !== id)
+  })
 })
 
 afterEach(() => {
@@ -242,12 +262,12 @@ describe('ORCA LINK composer switches', () => {
     const dispose = installOrcaComposerMotion(document.body)
 
     const toBottom = mountToBottomButton(scrollport)
-    scrollport.scrollTop = 200
-    scrollport.dispatchEvent(new Event('scroll'))
+    scrollTo(scrollport, 200)
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
 
     toBottom.remove()
     scrollport.dispatchEvent(new Event('scroll'))
+    flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
     scrollTo(scrollport, 350)
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
@@ -335,8 +355,15 @@ describe('ORCA LINK composer switches', () => {
     scrollTo(scrollport, 80) // The hysteresis band retains the hidden state.
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
     flow.getBoundingClientRect = () => DOMRect.fromRect({ height: 290 })
-    resize(seat)
-    await flush()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
+    try {
+      resize(seat)
+      expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
+      vi.advanceTimersByTime(120)
+      flushRaf()
+    } finally {
+      vi.useRealTimers()
+    }
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
     dispose()
   })
@@ -364,6 +391,67 @@ describe('ORCA LINK composer switches', () => {
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
     scrollTo(scrollport, 350)
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
+    dispose()
+  })
+
+  it('coalesces rapid scroll events into one rAF frame and reuses cached tail offset', () => {
+    const { scrollport, seat } = mountConversation()
+    const flow = scrollport.querySelector<HTMLElement>('[data-chat-flow]')!
+    const rectSpy = vi.spyOn(flow, 'getBoundingClientRect')
+    document.documentElement.setAttribute(BOTTOM_ONLY, 'on')
+    const dispose = installOrcaComposerMotion(document.body)
+    rectSpy.mockClear()
+
+    // Burst multiple scroll events before rAF fires: zero layout reads synchronously.
+    scrollport.scrollTop = 400
+    scrollport.dispatchEvent(new Event('scroll'))
+    scrollport.scrollTop = 300
+    scrollport.dispatchEvent(new Event('scroll'))
+    scrollport.scrollTop = 200
+    scrollport.dispatchEvent(new Event('scroll'))
+    expect(rafQueue).toHaveLength(1)
+    expect(rectSpy).toHaveBeenCalledTimes(0)
+
+    // Single flush measures once and hides the seat.
+    flushRaf()
+    expect(rectSpy).toHaveBeenCalledTimes(1)
+    expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
+
+    // Subsequent steady-state scroll frames reuse tailOffsetCache with zero extra layout reads.
+    scrollTo(scrollport, 380)
+    expect(rectSpy).toHaveBeenCalledTimes(1)
+    expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
+
+    dispose()
+  })
+
+  it('debounces ResizeObserver bursts into a single geometry measurement', () => {
+    const { scrollport, seat } = mountConversation()
+    const flow = scrollport.querySelector<HTMLElement>('[data-chat-flow]')!
+    const rectSpy = vi.spyOn(flow, 'getBoundingClientRect')
+    document.documentElement.setAttribute(BOTTOM_ONLY, 'on')
+    const dispose = installOrcaComposerMotion(document.body)
+    rectSpy.mockClear()
+
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
+    try {
+      // Simulate rapid streaming ResizeObserver notifications.
+      for (let i = 0; i < 5; i++) {
+        resize(flow)
+      }
+      expect(rectSpy).toHaveBeenCalledTimes(0)
+
+      vi.advanceTimersByTime(119)
+      flushRaf()
+      expect(rectSpy).toHaveBeenCalledTimes(0)
+
+      vi.advanceTimersByTime(1)
+      expect(rectSpy).toHaveBeenCalledTimes(0)
+      flushRaf()
+      expect(rectSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
     dispose()
   })
 })

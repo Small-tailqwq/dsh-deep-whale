@@ -94,7 +94,23 @@ function mountWithDraft(mode: string = 'scroll', bottomOnly = false): Fixture & 
   return { ...fixture, draft }
 }
 
+function flushScrollFrames(): void {
+  while (rafQueue.length > 0) {
+    const batch = rafQueue.splice(0, rafQueue.length)
+    for (const cb of batch) cb(performance.now())
+  }
+}
+
+let rafId = 0
+let rafQueue: FrameRequestCallback[] = []
+
 function scrollTo(scrollport: HTMLElement, top: number): void {
+  scrollport.scrollTop = top
+  scrollport.dispatchEvent(new Event('scroll'))
+  flushScrollFrames()
+}
+
+function dispatchScroll(scrollport: HTMLElement, top: number): void {
   scrollport.scrollTop = top
   scrollport.dispatchEvent(new Event('scroll'))
 }
@@ -109,7 +125,16 @@ function nextMicrotask(): Promise<void> {
 
 beforeEach(() => {
   resizeObservers.length = 0
+  rafQueue = []
+  rafId = 0
   vi.stubGlobal('ResizeObserver', FixtureResizeObserver)
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+    rafQueue.push(cb)
+    return ++rafId
+  })
+  vi.stubGlobal('cancelAnimationFrame', () => {
+    // Tests drain rafQueue explicitly or rely on dispose guards.
+  })
   document.body.innerHTML = ''
   document.documentElement.removeAttribute(SWITCH)
   document.documentElement.removeAttribute(BOTTOM_SWITCH)
@@ -149,6 +174,16 @@ describe('maid composer scroll-intent', () => {
     const flow = scrollport.querySelector<HTMLElement>('[data-chat-flow]')!
     // A 400px ask reserves room below a 400px transcript.
     flow.getBoundingClientRect = () => DOMRect.fromRect({ height: 400 - scrollport.scrollTop })
+    // Set scrollTop inside the positive flow range before notifying ResizeObserver
+    // (DOMRect.bottom clamps negative height rects to 0 in jsdom).
+    scrollport.scrollTop = 380
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      resize(flow)
+      vi.advanceTimersByTime(GEOMETRY_SETTLE_MS)
+    } finally {
+      vi.useRealTimers()
+    }
     wheel(scrollport, -120)
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
     scrollTo(scrollport, 380)
@@ -259,7 +294,7 @@ describe('maid composer scroll-intent', () => {
   // #201: the soft keyboard a focus raises scrolls the transcript; reading that
   // as an upward scroll hid and blurred the composer, dropping the keyboard.
   it('a scroll the keyboard causes after focusing the composer neither hides nor blurs it', () => {
-    vi.useFakeTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     vi.setSystemTime(1_000_000)
     try {
       const { scrollport, seat, input, dispose } = mount()
@@ -331,7 +366,7 @@ describe('maid composer scroll-intent', () => {
   })
 
   it('transcript scrolling steers the seat again once the draft gesture window closes', async () => {
-    vi.useFakeTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     vi.setSystemTime(1_000_000)
     try {
       const { scrollport, seat, input, dispose } = mountWithDraft()
@@ -439,7 +474,7 @@ describe('maid composer bottom-only', () => {
   })
 
   it('reconciles an ask height change without another scroll event', () => {
-    vi.useFakeTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     try {
       const { scrollport, seat, dispose } = mount('persistent', true)
       scrollTo(scrollport, 200)
@@ -470,7 +505,7 @@ describe('maid composer bottom-only', () => {
   })
 
   it('reads geometry once a resize burst settles, never inside the delivery', () => {
-    vi.useFakeTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     try {
       const { scrollport, seat, dispose } = mount('persistent', true)
       scrollTo(scrollport, 200)
@@ -507,7 +542,7 @@ describe('maid composer bottom-only', () => {
   })
 
   it('still reads within the max wait while the layout keeps moving', () => {
-    vi.useFakeTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     try {
       const { scrollport, seat, dispose } = mount('persistent', true)
       scrollTo(scrollport, 200)
@@ -605,5 +640,43 @@ describe('maid composer bottom-only', () => {
 
     dispose()
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
+  })
+
+  it('coalesces multiple scroll events in one frame and caches tail offset across scrolls', () => {
+    const { scrollport, seat, dispose } = mount('scroll', false)
+    const flow = scrollport.querySelector<HTMLElement>('[data-chat-flow]')!
+    const reads = vi.fn(() => DOMRect.fromRect({ height: 650 - scrollport.scrollTop }))
+    flow.getBoundingClientRect = reads
+
+    // Mount already performed one baseline read (before we replaced the mock),
+    // so subsequent scrolls within the same layout should trigger 0 reads.
+    expect(reads).toHaveBeenCalledTimes(0)
+
+    // Multiple scroll events before next animation frame coalesce into one rAF flush
+    dispatchScroll(scrollport, 400)
+    dispatchScroll(scrollport, 300)
+    dispatchScroll(scrollport, 200)
+    expect(reads).toHaveBeenCalledTimes(0)
+    expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
+
+    flushScrollFrames()
+    // Cached tail offset avoids extra getBoundingClientRect calls on scroll
+    expect(reads).toHaveBeenCalledTimes(0)
+
+    // Next scroll frame still uses the cached offset
+    scrollTo(scrollport, 100)
+    expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
+    expect(reads).toHaveBeenCalledTimes(0)
+
+    // Resizing invalidates the cache so geometry is re-measured after settle
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
+    try {
+      resize(flow)
+      vi.advanceTimersByTime(GEOMETRY_SETTLE_MS)
+      expect(reads).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+    dispose()
   })
 })

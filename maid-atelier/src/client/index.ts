@@ -58,6 +58,9 @@ import { installMaidPageIcons } from './page-icons.ts'
 import { installMaidRelationalMarkers } from './relational-markers.ts'
 import { installMaidCharacterFit } from './character-fit.ts'
 import { installMaidPlatformCaption } from './platform-caption.ts'
+import { compileStylesheetText, installMaidStyleCompiler } from './style-compiler.ts'
+
+const PLUGIN_ID = '@smalltailqwq/dsh-client-ui-skin-maid-atelier'
 
 const SKIN_TITLE = '深海女仆工坊 · DeepSeek Harness'
 const SKIN_OWNER = 'maid-atelier'
@@ -94,7 +97,17 @@ const SIDEBAR_CARRIER_MARKS = {
   dialog: 'data-maid-dialog-carrier',
   cordis: 'data-maid-cordis-carrier',
   badge: 'data-maid-badge-carrier',
+  workspaceActive: 'data-maid-workspace-active-carrier',
 } as const
+const CHAT_COLUMN_FLAG = 'data-maid-chat-column'
+const WORKSPACE_HEADER_FLAG = 'data-maid-workspace-header'
+const SETTINGS_ANCESTOR_FLAG = 'data-maid-settings-ancestor'
+const SCROLL_NO_FLOW_FLAG = 'data-maid-scroll-no-flow'
+const SCROLL_HAS_OVERLAY_FLAG = 'data-maid-scroll-has-overlay'
+const TURN_RAIL_FLAG = 'data-maid-turn-rail'
+const BEFORE_HOVER_BRANCH_FLAG = 'data-maid-before-hover-branch'
+const BEFORE_SELECTED_BRANCH_FLAG = 'data-maid-before-selected-branch'
+const TITLEBAR_SELECTOR = "[class*='titlebar']"
 const SIDEBAR_CHROME_SELECTOR = "[data-skin-chrome='sidebar-mascot'], [data-skin-chrome='sidebar-corners'], [role='tooltip']"
 const SIDEBAR_DIALOG_SELECTOR = "dialog, [role='dialog'], [role='alertdialog']"
 
@@ -110,6 +123,7 @@ function syncSidebarCarriers(): void {
       markCarrier(child, SIDEBAR_CARRIER_MARKS.tooltip, child.querySelector("[role='tooltip']") !== null)
       markCarrier(child, SIDEBAR_CARRIER_MARKS.dialogRoot, child.querySelector(SIDEBAR_DIALOG_SELECTOR) !== null)
       markCarrier(child, SIDEBAR_CARRIER_MARKS.cordis, child.querySelector(CORDIS_PANEL_SELECTOR) !== null)
+      markCarrier(child, SIDEBAR_CARRIER_MARKS.workspaceActive, child.querySelector('[data-maid-workspace-active]') !== null)
       if (child.matches(SIDEBAR_CHROME_SELECTOR)) continue
       for (const inner of child.children) {
         markCarrier(inner, SIDEBAR_CARRIER_MARKS.dialog, inner.querySelector(SIDEBAR_DIALOG_SELECTOR) !== null)
@@ -210,6 +224,7 @@ const WORKSPACE_FLAGS = [
   'data-maid-workspace-sessions',
   'data-maid-session-branch',
   'data-maid-selected-branch',
+  BEFORE_SELECTED_BRANCH_FLAG,
   'data-maid-session-row',
   'data-maid-session-flat',
   'data-maid-session-first',
@@ -300,9 +315,13 @@ function hasForeignRootLayout(): boolean {
   return frame !== null && frame.querySelector(`:scope > ${CONVERSATION_COLUMN_SELECTOR}`) === null
 }
 
-function ensureChatAreaChrome(...chrome: HTMLElement[]): boolean {
+function ensureChatAreaChrome(decoratedElements: Set<HTMLElement>, ...chrome: HTMLElement[]): boolean {
   const chat = document.querySelector<HTMLElement>(CONVERSATION_COLUMN_SELECTOR)
   if (!chat) return false
+  if (!chat.hasAttribute(CHAT_COLUMN_FLAG)) {
+    chat.setAttribute(CHAT_COLUMN_FLAG, '')
+    decoratedElements.add(chat)
+  }
   for (const element of chrome) {
     if (element.parentElement !== chat) chat.append(element)
   }
@@ -497,7 +516,14 @@ function decorateWorkspaceTree(decoratedElements: Set<HTMLElement>): void {
           // Sibling paths follow the group's direct children, including HoverCard wrappers.
           const branch = row.closest<HTMLElement>("[class*='groupSection'] > *")!
           claim(branch, 'data-maid-session-branch')
-          if (row.getAttribute('aria-selected') === 'true') claim(branch, 'data-maid-selected-branch')
+          if (row.getAttribute('aria-selected') === 'true') {
+            claim(branch, 'data-maid-selected-branch')
+            let prev = branch.previousElementSibling
+            while (prev instanceof HTMLElement) {
+              claim(prev, BEFORE_SELECTED_BRANCH_FLAG)
+              prev = prev.previousElementSibling
+            }
+          }
           const sessions = sessionsByGroup.get(group) ?? []
           sessions.push(row)
           sessionsByGroup.set(group, sessions)
@@ -590,6 +616,8 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   let previousThemeColor: string | undefined
   let themeColorObserver: MutationObserver | undefined
   let observedSidebar: HTMLElement | undefined
+  let observedTitlebar: HTMLElement | undefined
+  let cachedTitlebarHeight: number | undefined
   let resizeObserver: ResizeObserver | undefined
   let composerPhase: 'hero' | 'active' | undefined
   let composerMotionTimer: ReturnType<typeof setTimeout> | undefined
@@ -600,11 +628,111 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   let settingsBackdropFrame: HTMLDivElement | undefined
   let observer: MutationObserver | undefined
   let taggedSettingsOverlay: Element | null = null
+  let taggedWorkspaceHeader: Element | null = null
+  const taggedSettingsAncestors = new Set<Element>()
+  const hoveredBranchPredecessors = new Set<Element>()
+  let activeHoverContainer: Element | null = null
+  let activeHoverBranch: Element | null = null
+  let hoverBranchFrame: number | undefined
+  let pendingHoverBranch: Element | null = null
+  let hasPendingHoverUpdate = false
+  let pendingHoverLeaveCheck = false
   let titlebarOverlay: WindowControlsOverlay | undefined
   let syncTitlebarHeight: (() => void) | undefined
   let titlebarSyncFrame: number | undefined
   let disposeMaidTableCards = (): void => {}
   let disposeMaidMarkdownWidth = (): void => {}
+
+  const clearHoverBranchMarks = (): void => {
+    for (const el of hoveredBranchPredecessors) el.removeAttribute(BEFORE_HOVER_BRANCH_FLAG)
+    hoveredBranchPredecessors.clear()
+    activeHoverContainer = null
+    activeHoverBranch = null
+  }
+
+  const applyHoverBranchMarks = (branch: Element | null): void => {
+    const container = branch?.parentElement?.hasAttribute('data-maid-workspace-sessions')
+      ? branch.parentElement
+      : null
+    const nextBranch = container !== null ? branch : null
+    if (nextBranch === activeHoverBranch && container === activeHoverContainer) return
+    const next = new Set<Element>()
+    if (nextBranch !== null) {
+      let prev = nextBranch.previousElementSibling
+      while (prev !== null) {
+        next.add(prev)
+        prev = prev.previousElementSibling
+      }
+    }
+    for (const el of hoveredBranchPredecessors) {
+      if (!next.has(el)) el.removeAttribute(BEFORE_HOVER_BRANCH_FLAG)
+    }
+    for (const el of next) {
+      if (!hoveredBranchPredecessors.has(el)) el.setAttribute(BEFORE_HOVER_BRANCH_FLAG, '')
+    }
+    hoveredBranchPredecessors.clear()
+    for (const el of next) hoveredBranchPredecessors.add(el)
+    activeHoverContainer = container
+    activeHoverBranch = nextBranch
+  }
+
+  const flushHoverBranchMarks = (): void => {
+    hoverBranchFrame = undefined
+    if (!hasPendingHoverUpdate) return
+    const next = pendingHoverBranch
+    const leaveCheck = pendingHoverLeaveCheck
+    hasPendingHoverUpdate = false
+    pendingHoverBranch = null
+    pendingHoverLeaveCheck = false
+    if (leaveCheck && next === null) {
+      if (activeHoverBranch !== null && !activeHoverBranch.matches(':hover, :focus-within')) {
+        clearHoverBranchMarks()
+      }
+      return
+    }
+    applyHoverBranchMarks(next)
+  }
+
+  const scheduleHoverBranchMarks = (branch: Element | null, leaveCheck = false): void => {
+    pendingHoverBranch = branch
+    hasPendingHoverUpdate = true
+    pendingHoverLeaveCheck = leaveCheck
+    if (hoverBranchFrame !== undefined) return
+    if (typeof requestAnimationFrame === 'function') {
+      hoverBranchFrame = requestAnimationFrame(flushHoverBranchMarks)
+    } else {
+      flushHoverBranchMarks()
+    }
+  }
+
+  const onBranchHover = (event: Event): void => {
+    const target = event.target instanceof Element ? event.target : null
+    const branch = target?.closest('[data-maid-session-branch]') ?? null
+    scheduleHoverBranchMarks(branch, false)
+  }
+
+  const onBranchLeave = (event: Event): void => {
+    const related = (event as PointerEvent | FocusEvent).relatedTarget
+    const nextBranch = related instanceof Element ? related.closest('[data-maid-session-branch]') : null
+    if (nextBranch !== null) {
+      scheduleHoverBranchMarks(nextBranch, false)
+      return
+    }
+    scheduleHoverBranchMarks(null, true)
+  }
+
+  const clearSettingsAncestors = (): void => {
+    for (const el of taggedSettingsAncestors) el.removeAttribute(SETTINGS_ANCESTOR_FLAG)
+    taggedSettingsAncestors.clear()
+  }
+
+  const clearScrollStateFlags = (): void => {
+    for (const el of document.querySelectorAll(`[${SCROLL_NO_FLOW_FLAG}], [${SCROLL_HAS_OVERLAY_FLAG}], [${TURN_RAIL_FLAG}]`)) {
+      el.removeAttribute(SCROLL_NO_FLOW_FLAG)
+      el.removeAttribute(SCROLL_HAS_OVERLAY_FLAG)
+      el.removeAttribute(TURN_RAIL_FLAG)
+    }
+  }
 
   ctx.effect(() => () => {
     delete body.dataset.dshMaidAtelier
@@ -619,6 +747,22 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
     disposeMaidComposerScroll()
     disposeMaidTableCards()
     disposeMaidMarkdownWidth()
+    if (hoverBranchFrame !== undefined && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(hoverBranchFrame)
+    }
+    hoverBranchFrame = undefined
+    hasPendingHoverUpdate = false
+    pendingHoverBranch = null
+    pendingHoverLeaveCheck = false
+    document.removeEventListener('pointerover', onBranchHover)
+    document.removeEventListener('pointerout', onBranchLeave)
+    document.removeEventListener('focusin', onBranchHover)
+    document.removeEventListener('focusout', onBranchLeave)
+    clearHoverBranchMarks()
+    clearSettingsAncestors()
+    clearScrollStateFlags()
+    taggedWorkspaceHeader?.removeAttribute(WORKSPACE_HEADER_FLAG)
+    taggedWorkspaceHeader = null
     if (composerMotionTimer !== undefined) clearTimeout(composerMotionTimer)
     if (viewportResizeTimer !== undefined) clearTimeout(viewportResizeTimer)
     if (handleViewportResize !== undefined) window.removeEventListener('resize', handleViewportResize)
@@ -651,6 +795,7 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
     composerLaceRails.clear()
     decoratedElements.forEach((element) => {
       delete element.dataset.maidSidebarFooter
+      element.removeAttribute(CHAT_COLUMN_FLAG)
       for (const flag of WORKSPACE_FLAGS) element.removeAttribute(flag)
     })
     if (themeColorMeta?.isConnected && themeColorMeta.content === SKIN_SYSTEM_CHROME_COLOR) {
@@ -658,6 +803,11 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
     }
     if (document.title === SKIN_TITLE) document.title = originalTitle
   }, 'ui-skin-maid-atelier: layered background and ornament')
+
+  document.addEventListener('pointerover', onBranchHover, { passive: true })
+  document.addEventListener('pointerout', onBranchLeave, { passive: true })
+  document.addEventListener('focusin', onBranchHover, { passive: true })
+  document.addEventListener('focusout', onBranchLeave, { passive: true })
 
   handleViewportResize = (): void => {
     layoutResizeLease.acquire()
@@ -791,25 +941,98 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   // Blur separates the text from the artwork visible through the message.
   appendRule('body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) [data-chat-flow-kind=assistant-step] > * > * > * > div[class*=markdown] { background: rgba(248, 250, 255, 0.55) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }')
 
-  const widthRule = widthSheet.sheet!.cssRules[0] as CSSStyleRule
+  const widthRuleTemplates = [
+    {
+      index: 0,
+      source: `${widthTargets} { --maid-sidebar-width: 280px; --maid-sidebar-swag-height: clamp(54px, calc(var(--maid-sidebar-width) * 0.2575), 94px); --maid-sidebar-mascot-width: min(320px, calc(var(--maid-sidebar-width) * 0.82)); }`,
+      selectorOnly: widthTargets,
+    },
+    {
+      index: 2,
+      source: 'body[data-dsh-maid-atelier] [class*="frame"][data-wco] { grid-template-rows: env(titlebar-area-height, 40px) 1fr; }',
+      selectorOnly: 'body[data-dsh-maid-atelier] [class*="frame"][data-wco]',
+    },
+    {
+      index: 3,
+      source: 'body[data-dsh-maid-atelier] [class*="frame"][data-desktop] { grid-template-rows: 32px 1fr; }',
+      selectorOnly: 'body[data-dsh-maid-atelier] [class*="frame"][data-desktop]',
+    },
+    {
+      index: 4,
+      source: 'body[data-dsh-maid-atelier] [class*="frame"] [class*="handle"] { top: var(--maid-titlebar-height, 0px); }',
+      selectorOnly: 'body[data-dsh-maid-atelier] [class*="frame"] [class*="handle"]',
+    },
+    {
+      index: 11,
+      source: 'body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) [data-chat-flow-kind=assistant-step] > * > * > * > div[class*=markdown] { background: rgba(248, 250, 255, 0.55) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }',
+      selectorOnly: 'body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) [data-chat-flow-kind=assistant-step] > * > * > * > div[class*=markdown]',
+    },
+  ] as const
+
+  let widthRule = widthSheet.sheet!.cssRules[0] as CSSStyleRule
   const titlebarRule = widthSheet.sheet!.cssRules[1] as CSSStyleRule
   const setRuleProperty = (rule: CSSStyleRule, name: string, value: string): void => {
     if (rule.style.getPropertyValue(name) !== value) rule.style.setProperty(name, value)
   }
-  // The curtain is position:fixed, so it needs the viewport-space top of
-  // the frame's title-bar row. Measuring the sidebar column (the row below
-  // it) is authoritative: whatever the title-bar height is — WCO env(), the
-  // desktop 32px row, or a scaled window — the curtain lands exactly on the
-  // rendered boundary, never a pixel off.
+
+  const recompileWidthSheet = (classes: ReadonlySet<string>): void => {
+    if (classes.size === 0 || !widthSheet.sheet) return
+    const sheet = widthSheet.sheet
+    for (const entry of widthRuleTemplates) {
+      const existing = sheet.cssRules[entry.index] as CSSStyleRule | undefined
+      if (!existing) continue
+      const compiledProbe = compileStylesheetText(`${entry.selectorOnly}{--p:1}`, classes)
+      if (!compiledProbe) continue
+      const braceIdx = compiledProbe.indexOf('{')
+      if (braceIdx <= 0) continue
+      const nextSelector = compiledProbe.slice(0, braceIdx)
+      if (nextSelector === existing.selectorText) continue
+      const decls = existing.style.cssText
+      sheet.deleteRule(entry.index)
+      sheet.insertRule(`${nextSelector} { ${decls} }`, entry.index)
+      if (entry.index === 0) {
+        widthRule = sheet.cssRules[0] as CSSStyleRule
+      }
+    }
+  }
+
+  installMaidStyleCompiler(ctx, {
+    pluginId: PLUGIN_ID,
+    onClassesUpdated: recompileWidthSheet,
+  })
+
+  // Prefer cached ResizeObserver measurements, CSS custom properties, and WCO
+  // rects so title-bar synchronization never forces synchronous layout during
+  // ordinary DOM updates.
   const measureTitlebarHeight = (): void => {
+    if (cachedTitlebarHeight !== undefined && observedTitlebar?.isConnected) {
+      setRuleProperty(titlebarRule, '--maid-titlebar-height', `${cachedTitlebarHeight}px`)
+      return
+    }
+    if (document.documentElement.hasAttribute('data-windows-titlebar')) {
+      const winHeight = document.documentElement.style.getPropertyValue('--dsh-windows-titlebar-height').trim()
+      if (winHeight !== '') {
+        setRuleProperty(titlebarRule, '--maid-titlebar-height', winHeight)
+        return
+      }
+    }
+    const overlayRect = titlebarOverlay?.getTitlebarAreaRect?.()
+    if (overlayRect && overlayRect.height > 0) {
+      setRuleProperty(titlebarRule, '--maid-titlebar-height', `${overlayRect.height}px`)
+      return
+    }
+    const hasTitlebar = observedTitlebar?.isConnected === true
+      || document.querySelector<HTMLElement>(TITLEBAR_SELECTOR) !== null
+    if (hasTitlebar && resizeObserver !== undefined) {
+      if (document.querySelector("[class*='frame'][data-desktop]") !== null) {
+        setRuleProperty(titlebarRule, '--maid-titlebar-height', '32px')
+      }
+      return
+    }
     const columns = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
     if (columns !== null) {
       const top = columns.getBoundingClientRect().top
       if (top > 0) {
-        // Same-value CSSOM writes still invalidate the custom properties every
-        // dependent (curtain translate, ::after centering, handles) reads back;
-        // during a resize storm this pass runs per structural mutation, so a
-        // redundant write forces one extra full layout for every other reader.
         setRuleProperty(titlebarRule, '--maid-titlebar-height', `${top}px`)
         return
       }
@@ -835,7 +1058,6 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   }
   titlebarOverlay = navigator.windowControlsOverlay
   titlebarOverlay?.addEventListener('geometrychange', syncTitlebarHeight)
-  measureTitlebarHeight()
 
   const applySidebarWidth = (width: number): void => {
     if (width <= 0) return
@@ -870,6 +1092,56 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
     }
   }
 
+  const syncSettingsAncestors = (): void => {
+    const inSidebar = body.hasAttribute(PROJECTED_STATE_ATTRIBUTES.settingsInSidebar)
+    const next = new Set<Element>()
+    if (inSidebar) {
+      const slot = document.querySelector(SETTINGS_SLOT_DIALOG_SELECTOR)?.closest("[data-slot='sidebar.settings']")
+      let cursor = slot?.parentElement ?? null
+      while (cursor !== null && cursor !== body) {
+        next.add(cursor)
+        if (cursor.matches("[class*='frame']")) break
+        cursor = cursor.parentElement
+      }
+    }
+    for (const el of taggedSettingsAncestors) {
+      if (!next.has(el)) el.removeAttribute(SETTINGS_ANCESTOR_FLAG)
+    }
+    for (const el of next) {
+      if (!taggedSettingsAncestors.has(el)) el.setAttribute(SETTINGS_ANCESTOR_FLAG, '')
+    }
+    taggedSettingsAncestors.clear()
+    for (const el of next) taggedSettingsAncestors.add(el)
+  }
+
+  const syncConversationScrollState = (): void => {
+    const scrolls = document.querySelectorAll<HTMLElement>('[data-conversation-scroll]')
+    for (const scroll of scrolls) {
+      const noFlow = scroll.querySelector('[data-chat-flow], [data-dsh-better-display]') === null
+      if (scroll.hasAttribute(SCROLL_NO_FLOW_FLAG) !== noFlow) {
+        scroll.toggleAttribute(SCROLL_NO_FLOW_FLAG, noFlow)
+      }
+      const hasOverlay = scroll.querySelector('[data-conversation-composer-overlay]') !== null
+      if (scroll.hasAttribute(SCROLL_HAS_OVERLAY_FLAG) !== hasOverlay) {
+        scroll.toggleAttribute(SCROLL_HAS_OVERLAY_FLAG, hasOverlay)
+      }
+    }
+    const nextRails = new Set<Element>()
+    for (const flow of document.querySelectorAll("[data-phase='active'] [data-chat-flow]")) {
+      const parent = flow.parentElement?.parentElement
+      const prev = parent?.previousElementSibling ?? null
+      if (prev !== null && prev.closest("[data-phase='active']") !== null) {
+        nextRails.add(prev)
+      }
+    }
+    for (const el of document.querySelectorAll(`[${TURN_RAIL_FLAG}]`)) {
+      if (!nextRails.has(el)) el.removeAttribute(TURN_RAIL_FLAG)
+    }
+    for (const el of nextRails) {
+      if (!el.hasAttribute(TURN_RAIL_FLAG)) el.setAttribute(TURN_RAIL_FLAG, '')
+    }
+  }
+
   const syncProjectedState = (): void => {
     // A same-value attribute write is still a mutation record and still makes
     // every `body[...]`-prefixed rule re-match its whole subtree, so the
@@ -881,10 +1153,14 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
       PROJECTED_STATE_ATTRIBUTES.activeConversation,
       document.querySelector(ACTIVE_CONVERSATION_SELECTOR) !== null,
     )
-    set(
-      PROJECTED_STATE_ATTRIBUTES.workspace,
-      document.querySelector(WORKSPACE_SELECTOR) !== null,
-    )
+    const workspaceTabs = document.querySelector(WORKSPACE_SELECTOR)
+    const workspaceHeader = workspaceTabs?.closest('header') ?? null
+    set(PROJECTED_STATE_ATTRIBUTES.workspace, workspaceTabs !== null)
+    if (workspaceHeader !== taggedWorkspaceHeader) {
+      taggedWorkspaceHeader?.removeAttribute(WORKSPACE_HEADER_FLAG)
+      workspaceHeader?.setAttribute(WORKSPACE_HEADER_FLAG, '')
+      taggedWorkspaceHeader = workspaceHeader
+    }
     set(
       PROJECTED_STATE_ATTRIBUTES.cordisPanelOpen,
       document.querySelector(CORDIS_PANEL_SELECTOR) !== null,
@@ -897,6 +1173,7 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
       PROJECTED_STATE_ATTRIBUTES.settingsInSidebar,
       document.querySelector(SETTINGS_SLOT_DIALOG_SELECTOR) !== null,
     )
+    syncSettingsAncestors()
     const portalMask = document.querySelector(SETTINGS_PORTAL_DIALOG_SELECTOR)?.parentElement ?? null
     const portalLayer = portalMask?.parentElement ?? null
     const overlay = portalMask !== null && portalLayer?.parentElement === body
@@ -913,13 +1190,15 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
 
   let observedChatArea: HTMLElement | undefined
 
-  const ensureResizeObserved = (): void => {
-    if (!resizeObserver) return
+  const ensureResizeObserved = (): boolean => {
+    if (!resizeObserver) return false
+    let titlebarChanged = false
     const sidebar = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
     if (sidebar !== observedSidebar) {
       if (observedSidebar) resizeObserver.unobserve(observedSidebar)
       observedSidebar = sidebar ?? undefined
       if (sidebar) resizeObserver.observe(sidebar)
+      titlebarChanged = true
     }
     const chat = document.querySelector<HTMLElement>(CONVERSATION_COLUMN_SELECTOR)
     if (chat !== observedChatArea) {
@@ -927,6 +1206,15 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
       observedChatArea = chat ?? undefined
       if (chat) resizeObserver.observe(chat)
     }
+    const titlebar = document.querySelector<HTMLElement>(TITLEBAR_SELECTOR)
+    if (titlebar !== observedTitlebar) {
+      if (observedTitlebar) resizeObserver.unobserve(observedTitlebar)
+      observedTitlebar = titlebar ?? undefined
+      cachedTitlebarHeight = undefined
+      if (titlebar) resizeObserver.observe(titlebar)
+      titlebarChanged = true
+    }
+    return titlebarChanged
   }
 
   /* rc.6 can mount its wide search and its outside-click listener during the
@@ -966,12 +1254,22 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
 
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver((entries) => {
-      // Sidebar entries drive the ornament width; conversation-area entries
-      // drive the layout lease so maid tracking re-tracks during any push
-      // (right/bottom workbench panels) without transition lag.
+      // Sidebar entries drive the ornament width; titlebar entries cache the
+      // curtain boundary without synchronous layout reads; conversation-area
+      // entries drive the layout lease so maid tracking re-tracks during pushes.
       for (const entry of entries) {
-        if (entry.target === observedSidebar) applySidebarWidth(entry.contentRect.width)
-        else if (entry.target === observedChatArea) handleViewportResize?.()
+        if (entry.target === observedSidebar) {
+          const width = entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width
+          applySidebarWidth(width)
+        } else if (entry.target === observedTitlebar) {
+          const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height
+          if (height > 0 && height !== cachedTitlebarHeight) {
+            cachedTitlebarHeight = height
+            setRuleProperty(titlebarRule, '--maid-titlebar-height', `${height}px`)
+          }
+        } else if (entry.target === observedChatArea) {
+          handleViewportResize?.()
+        }
       }
     })
   }
@@ -1045,23 +1343,27 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   decorateWorkspaceTree(decoratedElements)
   syncShellKind()
   ensureChatAreaStage(characterStage)
-  ensureChatAreaChrome(topTrim, bottomTrim)
+  ensureChatAreaChrome(decoratedElements, topTrim, bottomTrim)
   syncUnslottedLace(composerLaceRails, ownedNodes)
   ensureResizeObserved()
-  const initialSidebar = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
-  if (initialSidebar) applySidebarWidth(initialSidebar.getBoundingClientRect().width)
+  measureTitlebarHeight()
+  if (resizeObserver === undefined) {
+    const initialSidebar = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
+    if (initialSidebar) applySidebarWidth(initialSidebar.getBoundingClientRect().width)
+  }
   syncComposerMotion()
   syncSettingsBackdropFrame()
   syncProjectedState()
+  syncConversationScrollState()
 
   const syncSidebarDecorations = (): void => {
-    syncTitlebarHeight?.()
     decorateTitlebarBrand(ownedNodes)
     decorateSidebar(ownedNodes, decoratedElements)
     decorateWorkspaceTree(decoratedElements)
     ensureChatAreaStage(characterStage)
-    ensureChatAreaChrome(topTrim, bottomTrim)
-    ensureResizeObserved()
+    ensureChatAreaChrome(decoratedElements, topTrim, bottomTrim)
+    const boundaryChanged = ensureResizeObserved()
+    if (boundaryChanged) syncTitlebarHeight?.()
     const sidebar = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
     if (sidebar === null) clearSidebarWidth()
     else if (resizeObserver === undefined) applySidebarWidth(sidebar.getBoundingClientRect().width)
@@ -1103,6 +1405,7 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
       if (target?.closest(TERMINAL_SELECTOR) !== null) continue
 
       if (record.type === 'attributes') {
+        if (record.attributeName === 'data-dsh-better-display') syncConversationScrollState()
         const conversationPhaseChanged = record.attributeName === 'data-phase'
           && isConversationPhaseRoot(target)
         if (record.attributeName === 'aria-expanded'
@@ -1121,7 +1424,9 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
         if (conversationPhaseChanged
           || record.attributeName === 'data-cordis-panel'
           || record.attributeName === 'data-slot'
-          || record.attributeName === 'role') {
+          || record.attributeName === 'role'
+          || record.attributeName === 'data-chat-flow'
+          || record.attributeName === 'data-dsh-better-display') {
           projectedStateChanged = true
         }
         continue
@@ -1182,8 +1487,16 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
     else if (workspaceStateChanged) decorateWorkspaceTree(decoratedElements)
     if (!sidebarStructureChanged && chatStructureChanged) {
       ensureChatAreaStage(characterStage)
-      ensureChatAreaChrome(topTrim, bottomTrim)
+      ensureChatAreaChrome(decoratedElements, topTrim, bottomTrim)
       ensureResizeObserved()
+    }
+    if (chatStructureChanged || projectedStateChanged || composerChanged) {
+      const onlyInsideFlow = !projectedStateChanged && records.every(record => {
+        if (record.type === 'attributes') return false
+        const target = record.target instanceof Element ? record.target : null
+        return target !== null && target.closest('[data-chat-flow]') !== null
+      })
+      if (!onlyInsideFlow) syncConversationScrollState()
     }
     if (backdropChanged) syncBackdrop()
     if (composerChanged) {
@@ -1202,7 +1515,9 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
       'aria-expanded',
       'aria-selected',
       'data-cordis-panel',
+      'data-chat-flow',
       'data-ds-dark-theme',
+      'data-dsh-better-display',
       'data-phase',
       'data-slot',
       'role',

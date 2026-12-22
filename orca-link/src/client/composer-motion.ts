@@ -44,6 +44,9 @@ const MOTION_LIFETIME_MS = 360
 // capped draft box reaches its own edge, so the transcript scroll that follows
 // the gesture is not a "scrolling back through history" intent.
 const SEAT_GESTURE_WINDOW_MS = 200
+const GEOMETRY_SETTLE_MS = 120
+const GEOMETRY_MAX_WAIT_MS = 500
+const NON_SCROLLABLE_LEAF_TAGS = new Set(['SVG', 'PATH', 'SPAN', 'A', 'CODE', 'STRONG', 'EM', 'B', 'I', 'IMG', 'BR', 'HR'])
 
 interface ScrollBinding {
   lastTop: number | null
@@ -101,6 +104,7 @@ function wheelBelongsToNestedSurface(event: WheelEvent, scrollport: HTMLElement)
     if (candidate === scrollport) break
     if (!(candidate instanceof HTMLElement)) continue
     if (candidate.matches(NESTED_SCROLL_SURFACE_SELECTOR)) return true
+    if (NON_SCROLLABLE_LEAF_TAGS.has(candidate.tagName)) continue
 
     const style = getComputedStyle(candidate)
     if (!/(auto|scroll)/.test(style.overflowY) || candidate.scrollHeight <= candidate.clientHeight) continue
@@ -126,6 +130,7 @@ function wheelTargetsSeatDraft(event: WheelEvent): boolean {
   for (const candidate of event.composedPath()) {
     if (candidate === seat) break
     if (!(candidate instanceof HTMLElement)) continue
+    if (NON_SCROLLABLE_LEAF_TAGS.has(candidate.tagName)) continue
     const style = getComputedStyle(candidate)
     if (!/(auto|scroll)/.test(style.overflowY)) continue
     if (candidate.scrollHeight > candidate.clientHeight + 1) return true
@@ -145,7 +150,29 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
   let editing: ReturnType<typeof installComposerEditing> | undefined
   const timers = new Set<ReturnType<typeof setTimeout>>()
   const phases = new WeakMap<HTMLElement, string>()
+  const tailOffsetCache = new WeakMap<HTMLElement, number>()
   const scrollBindings = new Map<HTMLElement, ScrollBinding>()
+  const scheduleRaf = (callback: () => void): number | null => {
+    const raf = doc.defaultView?.requestAnimationFrame ?? globalThis.requestAnimationFrame
+    if (typeof raf === 'function') return raf(callback)
+    callback()
+    return null
+  }
+  const cancelRaf = (id: number | null): void => {
+    if (id === null) return
+    const caf = doc.defaultView?.cancelAnimationFrame ?? globalThis.cancelAnimationFrame
+    if (typeof caf === 'function') caf(id)
+  }
+  const invalidateTailOffset = (scrollport: HTMLElement): void => {
+    tailOffsetCache.delete(scrollport)
+  }
+  const cachedTailDistance = (scrollport: HTMLElement, top: number): number | null => {
+    const cached = tailOffsetCache.get(scrollport)
+    if (cached !== undefined) return cached - top
+    const distance = tailDistance(scrollport)
+    if (distance !== null) tailOffsetCache.set(scrollport, distance + top)
+    return distance
+  }
   // Timestamp until which transcript scrolls are treated as forwarded draft
   // gestures (see SEAT_GESTURE_WINDOW_MS) rather than scroll-intent.
   let seatGestureUntil = 0
@@ -232,20 +259,20 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
     seat.setAttribute(INTERACTIVE_ATTRIBUTE, '')
   }
 
-  /** 置底判定与写入：滚动方向不参与，位置即状态。 */
-  const applyBottomOnly = (scrollport: HTMLElement, seat: HTMLElement): void => {
-    const distance = tailDistance(scrollport)
-    if (distance === null || distance <= 0) showSeat(seat)
-    else if (distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
-  }
-
-  /** 开关打开或会话换新时立刻按当前位置对齐，不必等待下一次滚动。 */
+  /** 开关打开或会话换新时立刻按当前位置对齐，不必等待下一次滚动。先集中读再集中写，避免强制同步回流。 */
   const synchronizeBottomOnly = (): void => {
     if (!bottomOnlyEnabled()) return
+    const pending: Array<{ seat: HTMLElement, distance: number | null }> = []
     scrollBindings.forEach((_, scrollport) => {
+      invalidateTailOffset(scrollport)
       const seat = activeSeatOf(scrollport)
-      if (seat !== null) applyBottomOnly(scrollport, seat)
+      if (seat === null) return
+      pending.push({ seat, distance: tailDistance(scrollport) })
     })
+    for (const { seat, distance } of pending) {
+      if (distance === null || distance <= 0) showSeat(seat)
+      else if (distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
+    }
   }
 
   const enterSeat = (seat: HTMLElement): void => {
@@ -426,8 +453,28 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
       dispose: () => {},
     }
 
+    let scrollRafId: number | null = null
+    let geometryRafId: number | null = null
+    let geometrySettleTimer: ReturnType<typeof setTimeout> | undefined
+    let geometryMaxWaitTimer: ReturnType<typeof setTimeout> | undefined
+
+    const clearGeometryTimers = (): void => {
+      if (geometrySettleTimer !== undefined) {
+        clearTimeout(geometrySettleTimer)
+        timers.delete(geometrySettleTimer)
+        geometrySettleTimer = undefined
+      }
+      if (geometryMaxWaitTimer !== undefined) {
+        clearTimeout(geometryMaxWaitTimer)
+        timers.delete(geometryMaxWaitTimer)
+        geometryMaxWaitTimer = undefined
+      }
+      cancelRaf(geometryRafId)
+      geometryRafId = null
+    }
+
     const onWheel = (event: WheelEvent): void => {
-      if (!bottomOnlyEnabled() && !scrollHideEnabled()) return
+      if (bottomOnlyEnabled() || !scrollHideEnabled()) return
       // Inertia tails also belong to the draft, even with tiny wheel deltas.
       if (wheelTargetsSeatDraft(event)) {
         seatGestureUntil = Date.now() + SEAT_GESTURE_WINDOW_MS
@@ -437,33 +484,91 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
       if (binding.lastTop === null) binding.lastTop = scrollport.scrollTop
       // Wheel direction alone does not imply that the transcript moved.
     }
-    const onScroll = (): void => {
+    const flushScrollFrame = (): void => {
+      scrollRafId = null
+      if (!scrollport.isConnected) return
+      const bottomOnly = bottomOnlyEnabled()
+      const scrollHide = scrollHideEnabled()
+      if (!bottomOnly && !scrollHide) return
+      // Read phase
       const top = scrollport.scrollTop
       const previousTop = binding.lastTop
       binding.lastTop = top
-      const bottomOnly = bottomOnlyEnabled()
-      if (!bottomOnly && !scrollHideEnabled()) return
       const seat = activeSeatOf(scrollport)
       if (seat === null) return
-      // Bottom-only is position-based, so forwarded draft scrolls still settle it.
+      if (!bottomOnly && Date.now() < seatGestureUntil) return
+      const distance = cachedTailDistance(scrollport, top)
+      // Write phase
       if (bottomOnly) {
-        applyBottomOnly(scrollport, seat)
+        if (distance === null || distance <= 0) showSeat(seat)
+        else if (distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
         return
       }
-      if (Date.now() < seatGestureUntil) return
-      const distance = tailDistance(scrollport)
       if (distance === null || distance <= 0) showSeat(seat)
       else if (previousTop !== null && top > previousTop) showSeat(seat)
       else if (previousTop !== null && top < previousTop && distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
     }
+    const onScroll = (): void => {
+      if (!bottomOnlyEnabled() && !scrollHideEnabled()) return
+      if (scrollRafId !== null) return
+      scrollRafId = scheduleRaf(flushScrollFrame)
+    }
     let geometryObserver: ResizeObserver | null = null
     let observedSeat: HTMLElement | null = null
     let observedFlow: HTMLElement | null = null
+    const flushGeometry = (): void => {
+      clearGeometryTimers()
+      if (!scrollport.isConnected || observedSeat === null) return
+      const seat = observedSeat
+      if (activeSeatOf(scrollport) !== seat) return
+      const bottomOnly = bottomOnlyEnabled()
+      const scrollHide = scrollHideEnabled()
+      if (!bottomOnly && !scrollHide) return
+      invalidateTailOffset(scrollport)
+      // Read phase
+      const top = scrollport.scrollTop
+      const distance = cachedTailDistance(scrollport, top)
+      // Write phase
+      if (bottomOnly) {
+        if (distance === null || distance <= 0) showSeat(seat)
+        else if (distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
+      } else if (distance === null || distance <= 0) {
+        // Stream growth alone must not hide a composer the reader is using.
+        showSeat(seat)
+      }
+    }
+    const triggerGeometryRaf = (): void => {
+      if (geometrySettleTimer !== undefined) {
+        clearTimeout(geometrySettleTimer)
+        timers.delete(geometrySettleTimer)
+        geometrySettleTimer = undefined
+      }
+      if (geometryMaxWaitTimer !== undefined) {
+        clearTimeout(geometryMaxWaitTimer)
+        timers.delete(geometryMaxWaitTimer)
+        geometryMaxWaitTimer = undefined
+      }
+      if (geometryRafId === null) geometryRafId = scheduleRaf(flushGeometry)
+    }
+    const scheduleGeometryFlush = (): void => {
+      invalidateTailOffset(scrollport)
+      if (geometrySettleTimer !== undefined) {
+        clearTimeout(geometrySettleTimer)
+        timers.delete(geometrySettleTimer)
+      }
+      geometrySettleTimer = setTimeout(triggerGeometryRaf, GEOMETRY_SETTLE_MS)
+      timers.add(geometrySettleTimer)
+      if (geometryMaxWaitTimer === undefined) {
+        geometryMaxWaitTimer = setTimeout(triggerGeometryRaf, GEOMETRY_MAX_WAIT_MS)
+        timers.add(geometryMaxWaitTimer)
+      }
+    }
     binding.syncGeometryObserver = () => {
       const on = bottomOnlyEnabled() || scrollHideEnabled()
       const seat = on ? activeSeatOf(scrollport) : null
       const flow = on ? scrollport.querySelector<HTMLElement>(CHAT_FLOW_SELECTOR) : null
       if (seat === observedSeat && flow === observedFlow) return
+      clearGeometryTimers()
       geometryObserver?.disconnect()
       geometryObserver = null
       observedSeat = seat
@@ -471,12 +576,7 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
       if (seat === null || flow === null || typeof ResizeObserver === 'undefined') return
       geometryObserver = new ResizeObserver(() => {
         if (activeSeatOf(scrollport) !== seat) return
-        if (bottomOnlyEnabled()) applyBottomOnly(scrollport, seat)
-        else if (scrollHideEnabled()) {
-          // Stream growth alone must not hide a composer the reader is using.
-          const distance = tailDistance(scrollport)
-          if (distance === null || distance <= 0) showSeat(seat)
-        }
+        scheduleGeometryFlush()
       })
       geometryObserver.observe(scrollport)
       geometryObserver.observe(flow)
@@ -487,6 +587,10 @@ export function installOrcaComposerMotion(body: HTMLElement): () => void {
     scrollport.addEventListener('wheel', onWheel, { passive: true })
     scrollport.addEventListener('scroll', onScroll, { passive: true })
     binding.dispose = () => {
+      clearGeometryTimers()
+      cancelRaf(scrollRafId)
+      scrollRafId = null
+      invalidateTailOffset(scrollport)
       geometryObserver?.disconnect()
       scrollport.removeEventListener('wheel', onWheel)
       scrollport.removeEventListener('scroll', onScroll)

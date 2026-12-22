@@ -22,9 +22,21 @@ const COMPACT_TAG_NAMES = new Set([
   'rp', 'rt', 'ruby', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'ul', 'var', 'wbr',
 ])
 
+const NON_CONTAINER_MEDIA_AND_TABLE_TAGS = new Set([
+  'caption', 'col', 'colgroup', 'figcaption', 'img', 'picture', 'source',
+  'tbody', 'td', 'tfoot', 'th', 'thead', 'tr',
+])
+
 const XHTML_NAMESPACE = 'http://www.w3.org/1999/xhtml'
 const SIZE_CONTAINER_TYPES = new Set(['size', 'inline-size'])
 const SIZE_CONTAIN_VALUES = new Set(['size', 'inline-size', 'strict'])
+
+interface ContainmentCacheEntry {
+  className: string
+  styleAttr: string | null
+  epoch: number
+  result: boolean
+}
 
 function isCompactElement(element: Element): boolean {
   // KaTeX MathML and inline SVG are host Markdown leaves, not plugin surfaces;
@@ -34,7 +46,15 @@ function isCompactElement(element: Element): boolean {
   // Task-list checkboxes are inline Markdown affordances. Other inputs belong
   // to embedded forms and are candidates for the containment probe.
   if (tag === 'input') return element.getAttribute('type')?.toLowerCase() === 'checkbox'
-  return COMPACT_TAG_NAMES.has(tag)
+  if (COMPACT_TAG_NAMES.has(tag)) return true
+  // Skip standard table cells and media leaves unless they carry inline
+  // containment styles or classes that could introduce containment rules.
+  if (NON_CONTAINER_MEDIA_AND_TABLE_TAGS.has(tag)) {
+    const styleAttr = element.getAttribute('style')
+    const hasInlineContain = styleAttr !== null && /contain/i.test(styleAttr)
+    if (!hasInlineContain && !element.hasAttribute('class')) return true
+  }
+  return false
 }
 
 function hasCandidateElement(root: Element, includeRoot: boolean): boolean {
@@ -51,18 +71,35 @@ function hasToken(value: string, tokens: ReadonlySet<string>): boolean {
 
 /** Only size containment drops intrinsic width: `scroll-state` containers and
  * `contain: content` keep it, while `contain: strict` implies size. */
-function hasSizeContainment(element: Element): boolean {
+function hasSizeContainment(
+  element: Element,
+  cache: WeakMap<Element, ContainmentCacheEntry>,
+  epoch: number,
+): boolean {
+  const className = element.className instanceof SVGAnimatedString ? element.className.baseVal : String(element.className ?? '')
+  const styleAttr = element.getAttribute('style')
+  const cached = cache.get(element)
+  if (cached !== undefined && cached.epoch === epoch && cached.className === className && cached.styleAttr === styleAttr) {
+    return cached.result
+  }
   const view = element.ownerDocument.defaultView
   if (view === null) return false
   const style = view.getComputedStyle(element)
-  return hasToken(style.getPropertyValue('container-type'), SIZE_CONTAINER_TYPES)
+  const result = hasToken(style.getPropertyValue('container-type'), SIZE_CONTAINER_TYPES)
     || hasToken(style.getPropertyValue('contain'), SIZE_CONTAIN_VALUES)
+  cache.set(element, { className, styleAttr, epoch, result })
+  return result
 }
 
-function hasSizeContainedElement(root: Element, includeRoot: boolean): boolean {
-  if (includeRoot && !isCompactElement(root) && hasSizeContainment(root)) return true
+function hasSizeContainedElement(
+  root: Element,
+  includeRoot: boolean,
+  cache: WeakMap<Element, ContainmentCacheEntry>,
+  epoch: number,
+): boolean {
+  if (includeRoot && !isCompactElement(root) && hasSizeContainment(root, cache, epoch)) return true
   for (const element of root.querySelectorAll('*')) {
-    if (!isCompactElement(element) && hasSizeContainment(element)) return true
+    if (!isCompactElement(element) && hasSizeContainment(element, cache, epoch)) return true
   }
   return false
 }
@@ -92,6 +129,9 @@ export function installMaidMarkdownWidth(_ctx: Context): MarkdownWidthRuntime {
   // width, so compact roots that hold candidates are rescanned on width change.
   const sizedRoots = new Set<HTMLElement>()
   const observedWidths = new WeakMap<Element, number>()
+  const containmentCache = new WeakMap<Element, ContainmentCacheEntry>()
+  let styleEpoch = 0
+  let lastStyleSheetCount = typeof document !== 'undefined' ? document.styleSheets.length : 0
   let observer: MutationObserver | undefined
   let resizeObserver: ResizeObserver | undefined
   let scheduled: number | undefined
@@ -115,22 +155,36 @@ export function installMaidMarkdownWidth(_ctx: Context): MarkdownWidthRuntime {
     }
   }
 
-  const scan = (root: HTMLElement): void => {
-    if (!root.isConnected || !root.matches(MARKDOWN_SELECTOR)) {
-      write(root, false)
-      watchWidth(root, false)
-      return
-    }
-    const wide = hasSizeContainedElement(root, false)
-    write(root, wide)
-    watchWidth(root, !wide && hasCandidateElement(root, false))
-  }
-
   const flushPending = (): void => {
     scheduled = undefined
     const roots = [...pendingRoots]
     pendingRoots.clear()
-    roots.forEach(scan)
+    if (roots.length === 0) return
+
+    const currentSheetCount = document.styleSheets.length
+    if (currentSheetCount !== lastStyleSheetCount) {
+      lastStyleSheetCount = currentSheetCount
+      styleEpoch++
+    }
+
+    // Phase 1: batch all DOM/style reads before any attribute or observer writes
+    // so multiple pending roots never interleave reads and writes.
+    const updates: Array<{ root: HTMLElement; wide: boolean; watch: boolean }> = []
+    for (const root of roots) {
+      if (!root.isConnected || !root.matches(MARKDOWN_SELECTOR)) {
+        updates.push({ root, wide: false, watch: false })
+        continue
+      }
+      const wide = hasSizeContainedElement(root, false, containmentCache, styleEpoch)
+      const watch = !wide && hasCandidateElement(root, false)
+      updates.push({ root, wide, watch })
+    }
+
+    // Phase 2: apply all writes after reads finish.
+    for (const { root, wide, watch } of updates) {
+      write(root, wide)
+      watchWidth(root, watch)
+    }
   }
 
   const scheduleFlush = (): void => {
@@ -179,6 +233,7 @@ export function installMaidMarkdownWidth(_ctx: Context): MarkdownWidthRuntime {
   }
 
   const scanAttributeTarget = (target: Element): void => {
+    containmentCache.delete(target)
     if (isCompactElement(target)) return
     const root = target.closest<HTMLElement>(MARKDOWN_SELECTOR)
     if (root !== null) queueScan(root)
@@ -199,7 +254,10 @@ export function installMaidMarkdownWidth(_ctx: Context): MarkdownWidthRuntime {
           observedWidths.set(root, width)
           // The first entry also rescans: styles can land between the queued
           // scan and the first observation. Height-only growth is ignored.
-          if (previous !== width && !wideRoots.has(root)) queueScan(root)
+          if (previous !== width && !wideRoots.has(root)) {
+            styleEpoch++
+            queueScan(root)
+          }
         }
       })
     }

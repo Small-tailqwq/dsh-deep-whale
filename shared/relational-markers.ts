@@ -109,6 +109,6 @@ export function installRelationalMarkers(ctx: Context, groups: readonly MarkerGr
     subtree: true,
     childList: true,
     attributes: true,
-    attributeFilter: ['class', 'role', 'aria-haspopup', 'data-slot', 'data-phase', 'data-composer-card', 'data-dsh-part', 'data-plugin-entry'],
+    attributeFilter: ['class', 'role', 'aria-expanded', 'aria-haspopup', 'data-slot', 'data-phase', 'data-composer-card', 'data-dsh-part', 'data-plugin-entry', 'data-composer-overlay', 'data-goal-bar', 'data-queue-dock', 'data-testid'],
   })
 }

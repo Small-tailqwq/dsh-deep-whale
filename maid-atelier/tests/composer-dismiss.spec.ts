@@ -86,12 +86,16 @@ describe('maid composer hide/collapse dialog hand-off', () => {
     scrollport.dispatchEvent(new WheelEvent('wheel', { bubbles: true, deltaY: -80 }))
     scrollport.scrollTop = 300
     scrollport.dispatchEvent(new Event('scroll'))
-    await nextMicrotask()
-    expect(seat.hasAttribute(HIDDEN)).toBe(true)
-    expect(pill.getAttribute('aria-expanded')).toBe('false')
-    expect(spy).toHaveBeenCalledTimes(1)
-    disposeScroll()
-    dispose()
+    try {
+      await new Promise(resolve => requestAnimationFrame(() => resolve(undefined)))
+      await nextMicrotask()
+      expect(seat.hasAttribute(HIDDEN)).toBe(true)
+      expect(pill.getAttribute('aria-expanded')).toBe('false')
+      expect(spy).toHaveBeenCalledTimes(1)
+    } finally {
+      disposeScroll()
+      dispose()
+    }
   })
 
   it('dismisses an open stats dialog when the empty-state capsule folds the dock', async () => {

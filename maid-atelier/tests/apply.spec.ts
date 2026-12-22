@@ -163,7 +163,7 @@ describe('Maid Atelier skin apply', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `<div class="sidebarCol"><div>
       <div data-skin-chrome="sidebar-corners" id="frame"></div>
-      <div id="content"><div data-slot="sidebar.workspaces">
+      <div id="content" data-maid-workspace-active-carrier><div data-slot="sidebar.workspaces">
         <div data-maid-workspace-row data-maid-workspace-active id="active"></div>
         <div data-maid-workspace-row id="idle"></div>
       </div></div>
@@ -269,10 +269,13 @@ describe('Maid Atelier skin apply', () => {
     `
 
     fiber = await mount()
-    expect(document.querySelectorAll(TURN_MARK_SELECTOR)).toHaveLength(3)
+    const rail = document.querySelector('.turn-slot')!
+    expect(rail.hasAttribute('data-maid-turn-rail')).toBe(true)
+    expect(rail.querySelectorAll("nav button[type='button'][aria-label]")).toHaveLength(3)
     document.querySelector('[data-chat-following-tail]')!.removeAttribute('data-chat-following-tail')
-    expect(document.querySelectorAll(TURN_MARK_SELECTOR)).toHaveLength(3)
-    expect(CSS).toContain(TURN_MARK_SELECTOR)
+    expect(rail.hasAttribute('data-maid-turn-rail')).toBe(true)
+    expect(CSS).toContain("[data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label]")
+    expect(CSS).not.toContain(TURN_MARK_SELECTOR)
     expect(CSS).not.toContain("nav[aria-label='轮次导航']")
     expect(CSS).not.toContain("[aria-label^='跳转到第']")
     expect(CSS).toMatch(
@@ -1258,7 +1261,7 @@ describe('Maid Atelier skin apply', () => {
     document.body.innerHTML = `
       <div class="fixture_sidebarCol"><div class="fixture_sectionHeader" id="sidebar-section"></div></div>
       <div class="fixture_page"><button class="fixture_sectionHeader" id="page-section"></button></div>
-      <header id="conversation-header"><div role="tablist" data-conversation-tabs></div></header>
+      <header id="conversation-header" data-maid-workspace-header><div role="tablist" data-conversation-tabs></div></header>
       <header id="review-header"><div role="tablist"></div></header>
     `
     const byId = (id: string) => document.getElementById(id)!
@@ -1519,7 +1522,7 @@ describe('Maid Atelier skin apply', () => {
       .map((match) => match[1] ?? '')
       .find((rule) => rule.includes('border-image-width: 0 32px')) ?? ''
     expect(plateRule).toContain('border-image-source: var(--maid-new-session-art)')
-    expect(plateRule).toContain('border-image-slice: 0 210 0 210 fill')
+    expect(plateRule).toContain('border-image-slice: 0 105 0 105 fill')
     expect(plateRule).toContain('border-image-width: 0 40px')
     expect(plateRule).toContain('border-image-repeat: stretch')
     expect(plateRule).not.toContain('100% 100%')
@@ -1564,7 +1567,7 @@ describe('Maid Atelier skin apply', () => {
     expect(collapsedFootRule).toContain('margin: 0')
     expect(collapsedFootRule).toContain('border-radius: 50%')
     expect(CSS).toMatch(/\[data-maid-sidebar-size='rail'\] \[class\*='sidebarCol'\] \[class\*='sectionHeader'\]\s*\{[^}]*justify-content: center/)
-    expect(CSS).toMatch(/\[class\*='search'\]:has\(> \[class\*='searchButton'\]\)\s*\{[^}]*justify-content: center/)
+    expect(CSS).toMatch(/\[class\*='search'\]:has\(> \[class\*='searchButton'\]\)\s*\{[^}]*justify-content: center|\[data-maid-search-button-box\]\s*\{[^}]*justify-content: center/)
     expect(CSS).toMatch(/\[class\*='regionArea'\]\)\s*\{[^}]*overflow: visible/)
   })
 
@@ -2391,17 +2394,17 @@ describe('Maid Atelier skin apply', () => {
     )
   })
 
-  it('gives inspect-only overlay views the full canvas without the composer seat', () => {
+  it('gives inspect-only overlay views the full canvas without the composer seat', async () => {
     const hideRules = flatCssRules(CSS).filter(rule =>
       rule.selector.includes('[data-conversation-scroll]')
       && rule.selector.endsWith('> [data-composer-seat]')
       && /display:\s*none/.test(rule.body),
     )
     expect(hideRules.length).toBeGreaterThan(0)
-    document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `<section data-phase="active">
       <div data-conversation-scroll><div data-composer-seat></div></div>
     </section>`
+    fiber = await mount()
     const scroll = document.querySelector('[data-conversation-scroll]')!
     const seat = scroll.querySelector('[data-composer-seat]')!
     const hidden = () => hideRules.some(rule => seat.matches(rule.selector))
@@ -2410,19 +2413,25 @@ describe('Maid Atelier skin apply', () => {
     const view = document.createElement('div')
     scroll.prepend(view)
     view.setAttribute('data-chat-flow', '')
+    await flushMutations()
     expect(hidden()).toBe(false)
 
     view.removeAttribute('data-chat-flow')
     view.setAttribute('data-dsh-better-display', '0.1.1')
+    await flushMutations()
     expect(hidden()).toBe(false) // Reader loading/empty state has no turns.
     view.innerHTML = '<section data-reader-turn="1"></section>'
+    await flushMutations()
     expect(hidden()).toBe(false)
     view.setAttribute('data-chat-flow', '')
+    await flushMutations()
     expect(hidden()).toBe(false) // Newer Reader also publishes the native hook.
 
     view.remove()
+    await flushMutations()
     expect(hidden()).toBe(true) // Switching back to an inspect-only view.
     document.querySelector('[data-phase]')!.setAttribute('data-phase', 'hero')
+    await flushMutations()
     expect(hidden()).toBe(false)
   })
 
@@ -2540,10 +2549,10 @@ describe('Maid Atelier skin apply', () => {
   it('styles the workspace heading, search field, and settings surround in antique gold', () => {
     const headingRule = CSS.match(/\[class\*='sectionHeader'\]:not\(:where\([^{}]*?\)\)\s*\{([^}]*)\}/s)?.[1] ?? ''
     const searchRule = CSS.match(
-      /\[class\*='search'\]\[class\*='searchExpanded'\]:has\(> input\[class\*='searchInput'\]\)\s*\{([^}]*)\}/s,
+      /\[class\*='sidebarCol'\] \[data-maid-search-input-box\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const expandedHeaderRule = CSS.match(
-      /\[class\*='sectionHeader'\]:has\(\[class\*='searchSlotExpanded'\]\)\s*\{([^}]*)\}/s,
+      /\[class\*='sidebarCol'\]\s+\[data-maid-search-expanded-header\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const settingsRule = CSS.match(
       /\[data-slot='sidebar\.settings'\][\s\S]*?button\[aria-haspopup='dialog'\]\[data-maid-settings-trigger\]\s*\{([^}]*)\}/s,
@@ -2556,7 +2565,7 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).not.toMatch(/\[class\*='search'\]:has\(> input\[class\*='searchInput'\]\)\s*\{/)
     expect(settingsRule).toContain('min-height: 50px')
     expect(settingsRule).toContain('border-image-source: var(--maid-settings-frame-art)')
-    expect(settingsRule).toContain('border-image-slice: 0 220 0 220 fill')
+    expect(settingsRule).toContain('border-image-slice: 0 110 0 110 fill')
     expect(settingsRule).toContain('border-image-width: 0 2em')
   })
 
@@ -3109,7 +3118,7 @@ describe('Maid Atelier skin apply', () => {
 
   it('keeps the animated workspace trim above its tablist without reserving lace space', () => {
     const workspaceHeaderRule = CSS.match(
-      /body\[data-dsh-maid-atelier\] header:has\(\[data-conversation-tabs\]\)\s*\{([^}]*)\}/s,
+      /body\[data-dsh-maid-atelier\] header\[data-maid-workspace-header\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     expect(workspaceHeaderRule).toContain('position: relative')
     expect(workspaceHeaderRule).toContain('z-index: 21')
@@ -3136,7 +3145,7 @@ describe('Maid Atelier skin apply', () => {
 
   it('softens workspace entry and disables decorative motion when requested', () => {
     const workspaceHeaderRule = CSS.match(
-      /body\[data-dsh-maid-atelier\] header:has\(\[data-conversation-tabs\]\)\s*\{([^}]*)\}/s,
+      /body\[data-dsh-maid-atelier\] header\[data-maid-workspace-header\]\s*\{([^}]*)\}/s,
     )?.[1] ?? ''
     const reducedMotionRule = Array.from(
       CSS.matchAll(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/g),
@@ -3431,5 +3440,95 @@ describe('Maid Atelier skin apply', () => {
     expect(team.closest('button')!.matches("button[aria-haspopup='menu']:not([class*='teamMode'])")).toBe(false)
     document.body.removeAttribute('data-dsh-maid-atelier')
     document.body.innerHTML = ''
+  })
+
+  it('caches titlebar height from ResizeObserver borderBoxSize without synchronous column reads', async () => {
+    let resize: ResizeObserverCallback | undefined
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: ResizeObserverCallback) { resize = callback }
+      observe(): void {}
+      unobserve(): void {}
+      disconnect(): void {}
+    })
+    document.body.innerHTML = `
+      <div class="fixture_frame">
+        <div class="fixture_titlebar"></div>
+        <div class="fixture_sidebarCol"><div></div></div>
+      </div>
+    `
+    const titlebar = document.querySelector<HTMLElement>('.fixture_titlebar')!
+    const column = document.querySelector<HTMLElement>('.fixture_sidebarCol')!
+    const rectSpy = vi.spyOn(column, 'getBoundingClientRect')
+
+    fiber = await mount()
+    expect(rectSpy).not.toHaveBeenCalled()
+
+    resize?.([
+      {
+        target: titlebar,
+        contentRect: { height: 36 } as DOMRectReadOnly,
+        borderBoxSize: [{ inlineSize: 1200, blockSize: 38 }],
+      } as unknown as ResizeObserverEntry,
+    ], {} as ResizeObserver)
+
+    const sheet = document.querySelector<HTMLStyleElement>("style[data-skin-chrome='sidebar-width-rule']")!
+    expect(sheet.sheet!.cssRules[1]!.cssText).toContain('--maid-titlebar-height: 38px')
+    expect(rectSpy).not.toHaveBeenCalled()
+    await fiber.dispose()
+  })
+
+  it('marks workspace session predecessors for selected and hovered branches without :has()', async () => {
+    document.body.innerHTML = `
+      <div class="AppFrame_sidebarCol">
+        <div>
+          <div role="tree">
+            <div class="host_groupSection">
+              <div class="host_ws"><div role="treeitem" aria-expanded="true">Workspace</div></div>
+              <div class="host_s1"><div role="treeitem" aria-selected="false">S1</div></div>
+              <div class="host_s2"><div role="treeitem" aria-selected="false">S2</div></div>
+              <div class="host_s3"><div role="treeitem" aria-selected="true">S3</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+    fiber = await mount()
+    const s1 = document.querySelector('.host_s1')!
+    const s2 = document.querySelector('.host_s2')!
+    const s3 = document.querySelector('.host_s3')!
+    expect(s3.hasAttribute('data-maid-selected-branch')).toBe(true)
+    expect(s1.hasAttribute('data-maid-before-selected-branch')).toBe(true)
+    expect(s2.hasAttribute('data-maid-before-selected-branch')).toBe(true)
+    expect(s3.hasAttribute('data-maid-before-selected-branch')).toBe(false)
+
+    // Hovering S2 must NOT synchronously mutate DOM before bubbling reaches host trackPointer
+    const rafQueue: FrameRequestCallback[] = []
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      rafQueue.push(cb)
+      return rafQueue.length
+    })
+    s2.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }))
+    expect(s1.hasAttribute('data-maid-before-hover-branch')).toBe(false)
+    expect(document.querySelector('.host_ws')!.hasAttribute('data-maid-before-hover-branch')).toBe(false)
+
+    // Same-frame hover moves coalesce into one rAF flush targeting the latest branch (S3)
+    s3.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }))
+    expect(rafQueue).toHaveLength(1)
+    rafQueue.shift()!(performance.now())
+    expect(s1.hasAttribute('data-maid-before-hover-branch')).toBe(true)
+    expect(s2.hasAttribute('data-maid-before-hover-branch')).toBe(true)
+    expect(document.querySelector('.host_ws')!.hasAttribute('data-maid-before-hover-branch')).toBe(true)
+    expect(s3.hasAttribute('data-maid-before-hover-branch')).toBe(false)
+
+    // Moving hover back to S2 drops the flag from S2 on the next frame
+    s2.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }))
+    expect(s2.hasAttribute('data-maid-before-hover-branch')).toBe(true)
+    rafQueue.shift()!(performance.now())
+    expect(s1.hasAttribute('data-maid-before-hover-branch')).toBe(true)
+    expect(s2.hasAttribute('data-maid-before-hover-branch')).toBe(false)
+
+    await fiber.dispose()
+    expect(s1.hasAttribute('data-maid-before-selected-branch')).toBe(false)
+    expect(s1.hasAttribute('data-maid-before-hover-branch')).toBe(false)
   })
 })

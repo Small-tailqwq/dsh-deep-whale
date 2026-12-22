@@ -100,7 +100,7 @@ describe('Maid Atelier Windows caption controls', () => {
     // Releasing the frame's overflow against the rc.2 body portal shifted the
     // Windows layout while settings was open.
     expect(CSS).not.toMatch(/\[data-maid-settings-open\][^{]*\[class\*='frame'\]:has\(\[data-slot='sidebar\.settings'\]\)/)
-    expect(CSS).toMatch(/\[data-maid-settings-in-sidebar\] \[class\*='frame'\]:has\(\[data-slot='sidebar\.settings'\]\)/)
+    expect(CSS).toMatch(/\[data-maid-settings-in-sidebar\] \[data-maid-settings-ancestor\]/)
     expect(CSS).toMatch(/\[data-maid-settings-in-sidebar\]\s*\[class\*='sidebarCol'\]\s*> div\s*> :not\(/)
   })
 

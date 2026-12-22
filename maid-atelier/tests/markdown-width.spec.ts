@@ -248,6 +248,65 @@ describe('installMaidMarkdownWidth', () => {
     runtime.dispose()
     expect(markdown.getAttribute(MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE)).toBe('host')
   })
+
+  it('caches hasSizeContainment results per element and skips unchanged nodes across rescans', async () => {
+    const markdown = hostMarkdown('<div id="stable-box"><canvas></canvas></div>')
+    const stableBox = markdown.querySelector('#stable-box')!
+    const origGetComputedStyle = window.getComputedStyle.bind(window)
+    const probed = new Map<Element, number>()
+    const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+      probed.set(element, (probed.get(element) ?? 0) + 1)
+      return origGetComputedStyle(element, pseudo)
+    })
+    const runtime = installMaidMarkdownWidth({} as never)
+    try {
+      await mutations()
+      expect(probed.get(stableBox)).toBe(1)
+
+      // Streaming another sibling candidate triggers a rescan of markdown,
+      // but the unchanged stableBox should hit the WeakMap cache.
+      const extra = document.createElement('div')
+      extra.innerHTML = '<canvas></canvas>'
+      markdown.append(extra)
+      await mutations()
+      expect(probed.get(stableBox)).toBe(1)
+      expect(probed.get(extra)).toBe(1)
+    } finally {
+      spy.mockRestore()
+      runtime.dispose()
+    }
+  })
+
+  it('batches reads before writes across multiple pending roots', async () => {
+    const first = hostMarkdown('<div style="container-type: inline-size"><canvas></canvas></div>')
+    const second = hostMarkdown('<div style="container-type: inline-size"><canvas></canvas></div>')
+    const events: string[] = []
+    const origGetComputedStyle = window.getComputedStyle.bind(window)
+    const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+      events.push('read')
+      return origGetComputedStyle(element, pseudo)
+    })
+    const origSetAttr = Element.prototype.setAttribute
+    const attrSpy = vi.spyOn(Element.prototype, 'setAttribute').mockImplementation(function (this: Element, name: string, value: string) {
+      if (name === MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE) events.push('write')
+      return origSetAttr.call(this, name, value)
+    })
+    const runtime = installMaidMarkdownWidth({} as never)
+    try {
+      await mutations()
+      expect(first.hasAttribute(MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE)).toBe(true)
+      expect(second.hasAttribute(MAID_MARKDOWN_FULL_WIDTH_ATTRIBUTE)).toBe(true)
+      const firstWrite = events.indexOf('write')
+      const lastRead = events.lastIndexOf('read')
+      expect(firstWrite).toBeGreaterThan(-1)
+      expect(lastRead).toBeGreaterThan(-1)
+      expect(lastRead).toBeLessThan(firstWrite)
+    } finally {
+      spy.mockRestore()
+      attrSpy.mockRestore()
+      runtime.dispose()
+    }
+  })
 })
 
 describe('full-width markdown rule', () => {

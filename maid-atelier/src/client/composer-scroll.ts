@@ -52,6 +52,10 @@ const KEYBOARD_SETTLE_MS = 800
 // has been quiet for a moment, and at most this often while it keeps moving.
 const GEOMETRY_SETTLE_MS = 120
 const GEOMETRY_MAX_WAIT_MS = 500
+const NON_SCROLLABLE_TAGS = new Set([
+  'svg', 'path', 'circle', 'rect', 'line', 'polygon', 'polyline', 'g', 'defs', 'use',
+  'img', 'br', 'hr', 'span', 'strong', 'em', 'b', 'i', 'code', 'a', 'label', 'button',
+])
 
 interface SeatSnapshot {
   hidden: string | null
@@ -102,14 +106,26 @@ function activeSeatOf(scrollport: HTMLElement): HTMLElement | null {
  * must not drive the composer state. Any scrollable element on the event
  * path before the transcript scrollport owns the gesture.
  */
-function wheelBelongsToNestedSurface(event: WheelEvent, scrollport: HTMLElement): boolean {
+function wheelBelongsToNestedSurface(
+  event: WheelEvent,
+  scrollport: HTMLElement,
+  scrollableCache: WeakMap<HTMLElement, boolean>,
+): boolean {
   for (const candidate of event.composedPath()) {
     if (candidate === scrollport) break
     if (!(candidate instanceof HTMLElement)) continue
     if (candidate.matches(NESTED_SCROLL_SURFACE_SELECTOR)) return true
+    if (NON_SCROLLABLE_TAGS.has(candidate.tagName.toLowerCase())) continue
+    if (event.deltaY < 0 && candidate.scrollTop <= 0) continue
+    if (candidate.scrollHeight <= candidate.clientHeight) continue
 
-    const style = getComputedStyle(candidate)
-    if (!/(auto|scroll)/.test(style.overflowY) || candidate.scrollHeight <= candidate.clientHeight) continue
+    let isScrollable = scrollableCache.get(candidate)
+    if (isScrollable === undefined) {
+      const style = getComputedStyle(candidate)
+      isScrollable = /(auto|scroll)/.test(style.overflowY)
+      scrollableCache.set(candidate, isScrollable)
+    }
+    if (!isScrollable) continue
     if (event.deltaY < 0 && candidate.scrollTop > 0) return true
     if (event.deltaY > 0 && candidate.scrollTop + candidate.clientHeight < candidate.scrollHeight) return true
   }
@@ -124,7 +140,10 @@ function wheelBelongsToNestedSurface(event: WheelEvent, scrollport: HTMLElement)
  * from that forwarded scroll would hide (and blur) the composer whose long
  * draft the user is reading, so such gestures never steer the seat.
  */
-function wheelTargetsSeatDraft(event: WheelEvent): boolean {
+function wheelTargetsSeatDraft(
+  event: WheelEvent,
+  scrollableCache: WeakMap<HTMLElement, boolean>,
+): boolean {
   const target = event.target
   if (!(target instanceof Element)) return false
   const seat = target.closest(COMPOSER_SEAT_SELECTOR)
@@ -132,9 +151,14 @@ function wheelTargetsSeatDraft(event: WheelEvent): boolean {
   for (const candidate of event.composedPath()) {
     if (candidate === seat) break
     if (!(candidate instanceof HTMLElement)) continue
-    const style = getComputedStyle(candidate)
-    if (!/(auto|scroll)/.test(style.overflowY)) continue
-    if (candidate.scrollHeight > candidate.clientHeight + 1) return true
+    if (candidate.scrollHeight <= candidate.clientHeight + 1) continue
+    let isScrollable = scrollableCache.get(candidate)
+    if (isScrollable === undefined) {
+      const style = getComputedStyle(candidate)
+      isScrollable = /(auto|scroll)/.test(style.overflowY)
+      scrollableCache.set(candidate, isScrollable)
+    }
+    if (isScrollable) return true
   }
   return false
 }
@@ -183,6 +207,27 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
   // Baseline per scrollport, established lazily so a freshly mounted
   // conversation never reacts to its first tear-down style pass.
   const lastTops = new WeakMap<HTMLElement, number>()
+  // Cache `scrollTop + tailDistance` between layout changes so scrolling only
+  // subtracts the live `scrollTop` without forcing getBoundingClientRect().
+  const tailOffsetCache = new WeakMap<HTMLElement, number>()
+  const scrollableCache = new WeakMap<HTMLElement, boolean>()
+  const pendingScrollports = new Set<HTMLElement>()
+  let scrollFrame: number | undefined
+  let syncFrame: number | undefined
+
+  const readTailDistance = (scrollport: HTMLElement, scrollTop: number, useCache: boolean): number | null => {
+    if (useCache) {
+      const cachedOffset = tailOffsetCache.get(scrollport)
+      if (cachedOffset !== undefined) return cachedOffset - scrollTop
+    }
+    const distance = tailDistance(scrollport)
+    if (distance !== null) {
+      tailOffsetCache.set(scrollport, scrollTop + distance)
+    } else {
+      tailOffsetCache.delete(scrollport)
+    }
+    return distance
+  }
 
   const blurSeat = (seat: HTMLElement): void => {
     const active = doc.activeElement
@@ -212,13 +257,6 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
     if (activeMode(doc) === null) write(seat, INTERACTIVE_ATTRIBUTE, null)
   }
 
-  // Separate hide/show boundaries keep the seat stable near the viewport edge.
-  const applyBottomOnly = (scrollport: HTMLElement, seat: HTMLElement): void => {
-    const distance = tailDistance(scrollport)
-    if (distance === null || distance <= 0) showSeat(seat)
-    else if (distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
-  }
-
   const geometryBindings = new Map<HTMLElement, { seat: HTMLElement, flow: HTMLElement, observer: ResizeObserver }>()
   // ResizeObserver delivers inside the rendering update, after host observers
   // earlier in the same delivery have written inherited custom properties on
@@ -239,23 +277,59 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
     geometryBindings.clear()
     cancelGeometry()
   }
-  const reconcileGeometry = (scrollport: HTMLElement, seat: HTMLElement): void => {
-    if (!current() || activeSeatOf(scrollport) !== seat) return
-    if (activeMode(doc) === 'bottom') applyBottomOnly(scrollport, seat)
-    else if (activeMode(doc) === 'scroll') {
+
+  interface GeometryDecision {
+    scrollport: HTMLElement
+    seat: HTMLElement
+    action: 'show' | 'hide' | 'none'
+  }
+
+  const readGeometryDecision = (
+    scrollport: HTMLElement,
+    seat: HTMLElement,
+    mode: 'bottom' | 'scroll' | null,
+    useCache: boolean,
+  ): GeometryDecision | null => {
+    if (!current() || activeSeatOf(scrollport) !== seat) return null
+    if (mode === 'bottom') {
+      const distance = readTailDistance(scrollport, scrollport.scrollTop, useCache)
+      if (distance === null || distance <= 0) return { scrollport, seat, action: 'show' }
+      if (distance > TAIL_HIDE_THRESHOLD) return { scrollport, seat, action: 'hide' }
+      return { scrollport, seat, action: 'none' }
+    }
+    if (mode === 'scroll') {
       // Growing streamed content may move the tail off screen without reader
       // intent. Only an upward scroll hides; layout changes can restore it.
-      const distance = tailDistance(scrollport)
-      if (distance === null || distance <= 0) showSeat(seat)
+      const distance = readTailDistance(scrollport, scrollport.scrollTop, useCache)
+      if (distance === null || distance <= 0) return { scrollport, seat, action: 'show' }
+    }
+    return { scrollport, seat, action: 'none' }
+  }
+
+  const applyGeometryDecisions = (decisions: GeometryDecision[]): void => {
+    for (const decision of decisions) {
+      if (decision.action === 'show') showSeat(decision.seat)
+      else if (decision.action === 'hide') hideSeat(decision.seat)
     }
   }
+
   const flushGeometry = (): void => {
     geometryTask = undefined
     const queued = [...pendingGeometry]
     pendingGeometry.clear()
-    queued.forEach(([scrollport, seat]) => { reconcileGeometry(scrollport, seat) })
+    if (queued.length === 0) return
+    const mode = activeMode(doc)
+    // Phase 1: read all geometry before any DOM writes.
+    const decisions: GeometryDecision[] = []
+    for (const [scrollport, seat] of queued) {
+      const decision = readGeometryDecision(scrollport, seat, mode, false)
+      if (decision !== null) decisions.push(decision)
+    }
+    // Phase 2: write all attribute updates.
+    applyGeometryDecisions(decisions)
   }
   const scheduleGeometry = (scrollport: HTMLElement, seat: HTMLElement): void => {
+    tailOffsetCache.delete(scrollport)
     pendingGeometry.set(scrollport, seat)
     const now = Date.now()
     if (geometryTask === undefined) geometryDeadline = now + GEOMETRY_MAX_WAIT_MS
@@ -271,6 +345,7 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
       if (bound.isConnected) return
       binding.observer.disconnect()
       geometryBindings.delete(bound)
+      tailOffsetCache.delete(bound)
     })
     previous?.observer.disconnect()
     geometryBindings.delete(scrollport)
@@ -289,66 +364,125 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
       if (scrollport.isConnected && activeSeatOf(scrollport) === binding.seat) return
       binding.observer.disconnect()
       geometryBindings.delete(scrollport)
+      tailOffsetCache.delete(scrollport)
     })
-    if (activeMode(doc) === null) {
+    const mode = activeMode(doc)
+    if (mode === null) {
       releaseGeometryObservers()
       return
     }
+    const pairs: Array<[HTMLElement, HTMLElement]> = []
     doc.querySelectorAll<HTMLElement>(SCROLLPORT_SELECTOR).forEach((scrollport) => {
       const seat = activeSeatOf(scrollport)
       if (seat === null) return
+      tailOffsetCache.delete(scrollport)
       observeGeometry(scrollport, seat)
-      reconcileGeometry(scrollport, seat)
+      pairs.push([scrollport, seat])
     })
+    // Phase 1: batch reads.
+    const decisions: GeometryDecision[] = []
+    for (const [scrollport, seat] of pairs) {
+      const decision = readGeometryDecision(scrollport, seat, mode, false)
+      if (decision !== null) decisions.push(decision)
+    }
+    // Phase 2: batch writes.
+    applyGeometryDecisions(decisions)
+  }
+
+  const scheduleSynchronize = (): void => {
+    if (syncFrame !== undefined || !current()) return
+    if (typeof requestAnimationFrame === 'function') {
+      syncFrame = requestAnimationFrame(() => {
+        syncFrame = undefined
+        synchronizeGeometry()
+      })
+    } else {
+      synchronizeGeometry()
+    }
   }
 
   // Timestamp until which transcript scrolls are treated as forwarded draft
   // gestures (see SEAT_GESTURE_WINDOW_MS) rather than scroll-intent.
   let seatGestureUntil = 0
 
+  const flushScrollFrame = (): void => {
+    scrollFrame = undefined
+    if (!current()) {
+      pendingScrollports.clear()
+      return
+    }
+    const scrollports = [...pendingScrollports]
+    pendingScrollports.clear()
+    if (scrollports.length === 0) return
+    const mode = activeMode(doc)
+    if (mode === null) return
+    const now = Date.now()
+
+    // Phase 1: read all scrollport metrics and compute decisions without mutating DOM.
+    const decisions: GeometryDecision[] = []
+    const toObserve: Array<[HTMLElement, HTMLElement]> = []
+    for (const scrollport of scrollports) {
+      if (!scrollport.isConnected) continue
+      const seat = activeSeatOf(scrollport)
+      if (seat === null) continue
+      const top = scrollport.scrollTop
+      const previousTop = lastTops.get(scrollport)
+      lastTops.set(scrollport, top)
+      toObserve.push([scrollport, seat])
+
+      if (mode === 'bottom') {
+        const distance = readTailDistance(scrollport, top, true)
+        if (distance === null || distance <= 0) decisions.push({ scrollport, seat, action: 'show' })
+        else if (distance > TAIL_HIDE_THRESHOLD) decisions.push({ scrollport, seat, action: 'hide' })
+        continue
+      }
+      if (now < seatGestureUntil) continue
+
+      const distance = readTailDistance(scrollport, top, true)
+      if (distance === null || distance <= 0) {
+        decisions.push({ scrollport, seat, action: 'show' })
+        continue
+      }
+      if (previousTop !== undefined && top > previousTop) {
+        decisions.push({ scrollport, seat, action: 'show' })
+      } else if (previousTop !== undefined && top < previousTop && distance > TAIL_HIDE_THRESHOLD) {
+        decisions.push({ scrollport, seat, action: 'hide' })
+      }
+    }
+
+    // Phase 2: apply observers and attribute writes after all reads complete.
+    for (const [scrollport, seat] of toObserve) observeGeometry(scrollport, seat)
+    applyGeometryDecisions(decisions)
+  }
+
   const onScroll = (event: Event): void => {
     if (!current()) return
     const scrollport = event.target
     if (!(scrollport instanceof HTMLElement) || !scrollport.matches(SCROLLPORT_SELECTOR)) return
-    const mode = activeMode(doc)
-    if (mode === null) return
-    const seat = activeSeatOf(scrollport)
-    if (seat === null) return
-
-    const top = scrollport.scrollTop
-    const previousTop = lastTops.get(scrollport)
-    lastTops.set(scrollport, top)
-
-    observeGeometry(scrollport, seat)
-    // Bottom-only is position-based, so forwarded draft scrolls still settle it.
-    if (mode === 'bottom') {
-      applyBottomOnly(scrollport, seat)
-      return
+    if (activeMode(doc) === null) return
+    pendingScrollports.add(scrollport)
+    if (scrollFrame !== undefined) return
+    if (typeof requestAnimationFrame === 'function') {
+      scrollFrame = requestAnimationFrame(flushScrollFrame)
+    } else {
+      flushScrollFrame()
     }
-    if (Date.now() < seatGestureUntil) return
-
-    const distance = tailDistance(scrollport)
-    if (distance === null || distance <= 0) {
-      showSeat(seat)
-      return
-    }
-    if (previousTop !== undefined && top > previousTop) showSeat(seat)
-    else if (previousTop !== undefined && top < previousTop && distance > TAIL_HIDE_THRESHOLD) hideSeat(seat)
   }
 
   const onWheel = (event: WheelEvent): void => {
     if (!current()) return
     const mode = activeMode(doc)
-    if (mode === null) return
+    // Bottom-only mode tracks position only and does not use gesture windows or wheel baselines.
+    if (mode !== 'scroll') return
     // Inertia tails also belong to the draft, even with tiny wheel deltas.
-    if (wheelTargetsSeatDraft(event)) {
+    if (wheelTargetsSeatDraft(event, scrollableCache)) {
       seatGestureUntil = Math.max(seatGestureUntil, Date.now() + SEAT_GESTURE_WINDOW_MS)
       return
     }
     for (const candidate of event.composedPath()) {
       if (!(candidate instanceof HTMLElement) || !candidate.matches(SCROLLPORT_SELECTOR)) continue
       const scrollport = candidate
-      if (wheelBelongsToNestedSurface(event, scrollport)) return
+      if (wheelBelongsToNestedSurface(event, scrollport, scrollableCache)) return
       const seat = activeSeatOf(scrollport)
       if (seat === null) return
       if (!lastTops.has(scrollport)) lastTops.set(scrollport, scrollport.scrollTop)
@@ -417,7 +551,7 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
       return [...record.addedNodes, ...record.removedNodes].some(node =>
         node instanceof Element && (node.matches(hooks) || node.querySelector(hooks) !== null))
     })) return
-    synchronizeGeometry()
+    scheduleSynchronize()
   })
   let observingStructure = false
   const syncStructureObserver = (): void => {
@@ -449,6 +583,15 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
     editing?.dispose()
     stateObserver.disconnect()
     structureObserver.disconnect()
+    if (scrollFrame !== undefined && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(scrollFrame)
+    }
+    scrollFrame = undefined
+    pendingScrollports.clear()
+    if (syncFrame !== undefined && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(syncFrame)
+    }
+    syncFrame = undefined
     releaseGeometryObservers()
     doc.removeEventListener('scroll', onScroll, true)
     doc.removeEventListener('wheel', onWheel, true)

@@ -1058,7 +1058,7 @@ body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settin
    One rung over that promotion keeps the panel on top without relying on the
    portal's document order, and still under the host Modal ceiling (1000) so a
    dialog opened from inside settings keeps covering it. */
-body[data-dsh-orca-link][data-orca-settings-open] > :where([data-document-portal]) > [role='presentation']:has(> [role='dialog'][data-shortcut-modal='settings']) {
+body[data-dsh-orca-link][data-orca-settings-open] > :where([data-document-portal]) > [role='presentation'][data-orca-settings-overlay] {
   z-index: calc(var(--orca-settings-overlay-z) + 1);
 }
 
@@ -2189,7 +2189,7 @@ html[data-windows-titlebar] body[data-dsh-orca-link] [class*='centerCol'] {
    translucent veils, so they stacked over the body-level scene (80% + 22% in
    dark) and the artwork read as a dim smear next to the preview. Restore the
    web layering; the caption strip (`frame::before`) keeps the sidebar fill. */
-html[data-windows-titlebar] body[data-dsh-orca-link] [class*='frame']:has(> [class*='centerCol']) {
+html[data-windows-titlebar] body[data-dsh-orca-link] [data-slot='root'] > [class*='frame'] {
   background: var(--dsw-alias-bg-base);
 }
 
@@ -2538,7 +2538,7 @@ body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:
   background: color-mix(in srgb, var(--orca-blue) 5.5%, transparent);
 }
 
-body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:has(> [class*='folderActive']) {
+body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded][data-orca-workspace-active] {
   border-left-color: var(--orca-blue);
   background: linear-gradient(90deg, color-mix(in srgb, var(--orca-blue) 15%, transparent), color-mix(in srgb, var(--orca-blue) 3.5%, transparent) 72%, transparent);
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--orca-blue) 20%, transparent);
@@ -2547,12 +2547,12 @@ body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:
 /* Folder geometry communicates open/closed; blue communicates the current
    workspace. The small square is deliberately independent from the open
    folder glyph, so an expanded inactive workspace cannot read as selected. */
-body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:has(> [class*='folderActive'])::before {
+body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded][data-orca-workspace-active]::before {
   background: var(--orca-blue);
   box-shadow: 3px 0 0 color-mix(in srgb, var(--orca-blue) 20%, transparent);
 }
 
-body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:has(> [class*='folderActive'])::after {
+body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded][data-orca-workspace-active]::after {
   position: absolute;
   top: 16px;
   left: -1px;
@@ -2564,7 +2564,7 @@ body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:
   pointer-events: none;
 }
 
-body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:has(> [class*='folderActive'])
+body[data-dsh-orca-link] [data-slot='sidebar'] [role='treeitem'][aria-expanded][data-orca-workspace-active]
   svg[data-orca-link-icon^='folder-'] {
   color: var(--orca-blue);
 }
@@ -2651,7 +2651,7 @@ body[data-dsh-orca-link][data-ds-dark-theme] [data-slot='sidebar'] [role='treeit
   background: rgba(77, 145, 255, 0.09);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-slot='sidebar'] [role='treeitem'][aria-expanded]:has(> [class*='folderActive']) {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-slot='sidebar'] [role='treeitem'][aria-expanded][data-orca-workspace-active] {
   background: linear-gradient(90deg, rgba(77, 145, 255, 0.2), rgba(77, 145, 255, 0.06) 72%, transparent);
 }
 
@@ -2692,7 +2692,7 @@ body[data-dsh-orca-link] [data-slot='sidebar'] [role='group'] [role='treeitem'][
   content: none;
 }
 
-body[data-dsh-orca-link] [data-slot='sidebar'] [role='group'] [role='treeitem'][aria-expanded]:has(> [class*='folderActive']) {
+body[data-dsh-orca-link] [data-slot='sidebar'] [role='group'] [role='treeitem'][aria-expanded][data-orca-workspace-active] {
   background: color-mix(in srgb, var(--orca-blue) 7%, transparent);
   color: var(--orca-ink);
 }
@@ -3932,33 +3932,33 @@ body[data-dsh-orca-link]
 
 /* The rail precedes the transcript root; root > scroll > flow stays present
    even when data-chat-following-tail is removed while reading history. */
-body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label]::before {
   border-radius: 0;
   background: rgba(115, 88, 63, 0.56);
 }
 
-body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: #9b8061;
   box-shadow: 0 0 5px rgba(115, 88, 63, 0.46);
 }
 
-body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label][aria-current='true']::before {
   background: #73583f;
   box-shadow:
     0 0 0 1px rgba(255, 252, 246, 0.92),
     0 0 5px rgba(115, 88, 63, 0.38);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label]::before {
   background: color-mix(in srgb, var(--orca-muted) 74%, transparent);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: var(--orca-cyan);
   box-shadow: 0 0 6px color-mix(in srgb, var(--orca-cyan) 72%, transparent);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--orca-cyan);
   box-shadow:
     0 0 0 1px #f7fbff,

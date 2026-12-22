@@ -39,7 +39,7 @@ const CSS = readFileSync(resolve(process.cwd(), 'src/client/orca-link.module.css
 const WIDTH_FIXTURES: { label: string; html: string }[] = JSON.parse(
   readFileSync(process.env.DSH_WIDTH_FIXTURE ?? resolve(process.cwd(), 'tests/fixtures/conversation-width.json'), 'utf8'),
 ).variants
-const TURN_MARK_SELECTOR = "[data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]"
+const TURN_MARK_SELECTOR = "[data-phase='active'] [data-orca-turn-rail] > nav button[type='button'][aria-label]"
 
 let activePanelId: string | null = null
 const panelListeners = new Set<() => void>()
@@ -184,8 +184,12 @@ describe('Orca Link skin apply', () => {
     document.querySelector('[data-chat-following-tail]')!.removeAttribute('data-chat-following-tail')
     expect(document.querySelectorAll(TURN_MARK_SELECTOR)).toHaveLength(3)
     expect(CSS).toContain(TURN_MARK_SELECTOR)
+    expect(CSS).not.toContain(':has(+ * > * > [data-chat-flow])')
     expect(CSS).not.toContain("nav[aria-label='轮次导航']")
     expect(CSS).not.toContain("[aria-label^='跳转到第']")
+    await fiber.dispose()
+    fiber = undefined
+    expect(document.querySelector('[data-orca-turn-rail]')).toBeNull()
   })
 
   it('sets the body attribute and retracts it on dispose', async () => {
@@ -1255,24 +1259,29 @@ describe('Orca Link skin apply', () => {
     expect(scrollTopReads).toBe(1)
     scrollport.dispatchEvent(new WheelEvent('wheel', { bubbles: true, deltaY: -100 }))
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
+    const flushRaf = (): Promise<void> => new Promise(resolve => { requestAnimationFrame(() => resolve()) })
     scrollTop = 500
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
     expect(seat.hasAttribute('data-orca-composer-motion')).toBe(true)
     scrollport.dispatchEvent(new WheelEvent('wheel', { bubbles: true, deltaY: 100 }))
     scrollTop = 600
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
 
     const input = document.querySelector<HTMLElement>('[data-composer-input]')!
     input.focus()
     scrollTop = 500
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
     expect(document.activeElement).not.toBe(input)
 
     scrollTop = 540
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
 
     input.focus()
@@ -1283,9 +1292,11 @@ describe('Orca Link skin apply', () => {
 
     scrollTop = 420
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(true)
     scrollTop = 1_000
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
 
     // The promotion hint must outlive the transition and then release.
@@ -1327,24 +1338,28 @@ describe('Orca Link skin apply', () => {
 
     fiber = await mount()
 
+    const flushRaf = (): Promise<void> => new Promise(resolve => { requestAnimationFrame(() => resolve()) })
     // draft scroller at its edge; the host forwards the delta to the transcript
     input.dispatchEvent(new WheelEvent('wheel', { bubbles: true, deltaY: -120 }))
     scrollTop = 480
     scrollport.dispatchEvent(new Event('scroll')) // forwarded transcript scroll
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
 
     // inertia tails (small deltas) refresh the same gesture window
     input.dispatchEvent(new WheelEvent('wheel', { bubbles: true, deltaY: -6 }))
     scrollTop = 420
     scrollport.dispatchEvent(new Event('scroll'))
+    await flushRaf()
     expect(seat.hasAttribute('data-orca-composer-hidden')).toBe(false)
 
     // once the window closes, transcript scroll-intent steers the seat again
-    vi.useFakeTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     vi.setSystemTime(Date.now() + 250)
     try {
       scrollTop = 360
       scrollport.dispatchEvent(new Event('scroll'))
+      await flushRaf()
     } finally {
       vi.useRealTimers()
     }
