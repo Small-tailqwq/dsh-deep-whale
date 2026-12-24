@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { SkinCustomizationDefinition } from '../src/protocol.ts'
 import { normalizeSkinValues, PreferencesStore, readPreferences } from '../src/client/preferences.ts'
-import { MAX_VISIBILITY_RANGES, normalizeVisibilitySchedule, scheduleVisibility } from '../src/client/schedule.ts'
+import { MAX_VISIBILITY_RANGES, normalizeVisibilitySchedule, scheduleVisibility, toggleVisibilitySchedule } from '../src/client/schedule.ts'
 
 const definition: SkinCustomizationDefinition = {
   protocol: 1,
@@ -39,6 +39,22 @@ describe('generic skin preferences', () => {
     })
   })
 
+  it('maps legacy keys in order when the own value is missing or retired', () => {
+    const renamed: SkinCustomizationDefinition = {
+      ...definition,
+      settings: [{
+        key: 'font', type: 'select', label: 'Font', defaultValue: 'system',
+        options: [{ value: 'system', label: 'System' }, { value: 'serif', label: 'Serif' }, { value: 'mono', label: 'Mono' }],
+        legacyValue: [{ key: 'useMono', map: { true: 'mono' } }, { key: 'font', map: { georgia: 'serif' } }],
+      }],
+    }
+    const font = (input: Record<string, unknown>) => normalizeSkinValues(renamed, input).font
+    expect(font({ font: 'georgia' })).toBe('serif')
+    expect(font({ font: 'georgia', useMono: true })).toBe('mono')
+    expect(font({ font: 'serif', useMono: true })).toBe('serif')
+    expect(font({ font: 'gone', useMono: false })).toBe('system')
+  })
+
   it('migrates the old fixed schema without carrying the obsolete cycle timer', () => {
     const storage = {
       getItem(key: string) {
@@ -53,6 +69,15 @@ describe('generic skin preferences', () => {
 
 describe('visibility schedules', () => {
   const local = (hour: number, minute: number) => new Date(2026, 7, 21, hour, minute)
+
+  it('starts an empty schedule with working hours and keeps configured periods', () => {
+    const empty = { enabled: false, outside: 'visible' as const, ranges: [] }
+    const started = toggleVisibilitySchedule(empty, true)
+    expect(started).toEqual({ enabled: true, outside: 'visible', ranges: [{ start: '09:00', end: '12:00' }, { start: '14:00', end: '17:00' }] })
+    const own = { ...empty, ranges: [{ start: '22:00', end: '07:00' }] }
+    expect(toggleVisibilitySchedule(own, true).ranges).toEqual(own.ranges)
+    expect(toggleVisibilitySchedule(empty, false).ranges).toEqual([])
+  })
 
   it('hides configured work ranges and shows outside them', () => {
     const schedule = normalizeVisibilitySchedule({
