@@ -3,15 +3,15 @@
   "contract": "ui.conversation.body-wrapper",
   "variants": [
     {
-      "label": "dsh-v0.3.0-rc.4",
-      "hostCommit": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
+      "label": "dsh-v0.4.0-alpha.1",
+      "hostCommit": "e018ed8b99eca2bef24dcd5299146e4e9ab002c4",
       "sources": {
-        "packages/client/ui-conversation/src/client/skeleton/ConversationMainPanel.tsx": "ef0f2ad5838f93de29077ad07eb9140e1270742c",
-        "packages/client/ui-conversation/src/client/skeleton/ConversationContent.tsx": "9ba7c151c08efa14118a35b9ddb11f326df0f6ca",
+        "packages/client/ui-conversation/src/client/skeleton/ConversationMainPanel.tsx": "645423bf3abd43e683cf68329d63f0a8cd49ef0a",
+        "packages/client/ui-conversation/src/client/skeleton/ConversationContent.tsx": "8ddbba868846f1357b2cb8a1a68729fc6464d122",
         "packages/client/ui-conversation/src/client/skeleton/ConversationWidthControls.tsx": "3f19bf2510321599c2cb7fc8a1f2d745ec4e5c36",
         "packages/client/ui-conversation/src/client/skeleton/ConversationRoot.module.css": "59b93acc1fe4bca29780aafa91e57c263c9c391b",
-        "packages/client/ui-conversation/src/client/apply.ts": "fb8b1a587bcc4f4bef61554523cd016c7f9f2ed1",
-        "packages/client/ui-renderer/src/client/scoped-slots.tsx": "84685a8230ac6bfd51465ddea77fbf78b49b5fce"
+        "packages/client/ui-conversation/src/client/apply.ts": "51cd5ef180f0595760cde3f23d93cf887ca59319",
+        "packages/client/ui-renderer/src/client/scoped-slots.tsx": "4619cd1acab006873d921ad7de13fdd2b0d0f43a"
       },
       "html": "<div data-phase=\"active\"><div data-conversation-content><div data-slot=\"conversation.hero.frame\" style=\"display: contents\"><div data-conversation-scroll></div></div><div data-slot-factory-children=\"conversation.content:widthControls\" style=\"display: contents\"><div data-width-handle=\"left\" data-side=\"left\"></div><div data-width-handle=\"right\" data-side=\"right\"></div></div></div></div>"
     }

@@ -331,7 +331,7 @@ describe('installMaidStyleCompiler', () => {
       ['sectionHeader', 3], ['sectionLabel', 3], ['toBottom', 2], ['headline', 3],
       ['modes', 2], ['runningContent', 1], ['topStrip', 1], ['titlebar', 1],
       ['projectText', 2], ['previewBadge', 2], ['workspace', 3], ['seat', 3],
-      ['triggerLabel', 2], ['triggerIcon', 2], ['triggerEffort', 2], ['triggerCaption', 2],
+      ['triggerLabel', 2], ['triggerIcon', 2], ['triggerCaption', 2],
       ['markdown', 3], ['fish', 1], ['titleGroup', 2], ['tools', 3], ['standardControls', 1],
       ['itemIcon', 3], ['treeBody', 1], ['searchExpanded', 1], ['heroOptions', 1],
       ['track', 3], ['userRow', 1], ['user', 4], ['selectInput', 2], ['panelIcon', 2],

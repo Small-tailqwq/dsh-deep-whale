@@ -1,16 +1,16 @@
 {
-  "hostVersion": "0.3.0-rc.4",
-  "hostCommit": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
+  "hostVersion": "0.4.0-alpha.1",
+  "hostCommit": "e018ed8b99eca2bef24dcd5299146e4e9ab002c4",
   "errors": [],
   "sources": {
-    "package.json": "40d1db192c5d68cfe8b11a7ca50bd088145aafa3",
+    "package.json": "440d5d1ce3483776e30cd473659b22e6b46b70e8",
     "packages/client/ui-attachment/src/FileCard.module.css": "01b434da976b97992357df45b13844fbed9a09af",
     "packages/client/ui-attachment/src/FileCard.tsx": "2981f4b97b5eae85e8256f520cf296dbe8ac6f7f",
     "packages/client/ui-conversation/src/client/skeleton/ContextMeter.tsx": "37a761a4d650b64623dcf6d0b9fe5bcc9d855925",
-    "packages/client/ui-conversation/src/client/skeleton/InputBar.tsx": "9ccf870eedf4e513f3c0ee99657595c8f05187c1",
-    "packages/client/ui-dockkit/src/client/components/TabPanel.tsx": "5d7257e1a5dc2097d969816785198164d378fbda",
-    "packages/client/ui-primitives/src/client/icons/artwork.ts": "61b3401ab823c1b9a8709f97c84483155ed867df",
-    "packages/client/ui-primitives/src/client/icons/index.tsx": "3edb3e4edbf5b9fb5e7b146d95cac054c77093d2",
+    "packages/client/ui-conversation/src/client/skeleton/InputBar.tsx": "ffe986d257f749a2bca0fec171b1b8f0e441e7c4",
+    "packages/client/ui-dockkit/src/client/components/TabPanel.tsx": "72813ea4f472fae93c0d8cf3287cba8cd49ef157",
+    "packages/client/ui-primitives/src/client/icons/artwork.ts": "0d36c23d2fa10c4bf0dc039a658644de387be24a",
+    "packages/client/ui-primitives/src/client/icons/index.tsx": "4c71610d1ab2d6dfd6d8617b29230e530d5f67bd",
     "packages/client/ui-primitives/src/client/JsonTree.tsx": "a23b358bfbb7dcb7fe0198213b53c8b98ae3451e",
     "packages/client/ui-primitives/src/client/LinkIcon.tsx": "312a71b19317f72bee805a762b801bbd6380bb44",
     "packages/client/ui-primitives/src/client/PermissionIcon.tsx": "065d1e44abb07f26d5d35eb52883b6d38abd3612",
@@ -22,15 +22,15 @@
     "packages/client/ui-secret-mask/src/client/SecretText.tsx": "96d877ad0e0a9d9e69778e6b7218734bc3327c8a",
     "packages/client/ui-settings-account/src/client/LogoutIcon.tsx": "b16117a17dfbe0c0c67d288ee5ed3daab61e9395",
     "packages/client/ui-settings-account/src/client/PlatformOverlay.module.css": "3d07ca18211e9b8b8b3d48fa3df0ee122741ed1d",
-    "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "0358202719d6cb9c4cb740e384690f95ab4fffdb",
+    "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "55feea48a1326bb640c847ca763d7213e4852586",
     "packages/client/ui-settings-models/src/client/ApiKeyInput.tsx": "df5752842998a5cdcc568ead611a58fa421269c7",
     "packages/client/ui-shortcuts/src/client/Icons.tsx": "e86d11558f0c9ef7dc412ac9cf4f72519075c0f1",
     "packages/client/ui-shortcuts/src/client/Reference.tsx": "f08d5bca3f72d4370eab6e93fb89a67d954357d0",
     "packages/client/ui-sidebar-browser/src/client/view/BrowserBody.tsx": "5a001763a9e2082a1dfd37e86f1a46f07846b5f9",
-    "packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx": "6e680cab2308f0d09548c4b540a4d9e64dde48e7",
+    "packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx": "a1575e152e446856576b9a9fec6062d69823150c",
     "packages/client/ui-sidebar-right/src/client/tabs/guide/GuideMoreIcon.tsx": "61f7913aa3dee5dc3c14061f7cca6dae4822a1ea",
     "packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx": "0e8f11348b9dc6e9a6f3fd17f315b1ef6ff689a1",
-    "packages/client/ui-sidebar-terminal/src/client/terminal.tsx": "2ca4d2bed6c2dff92f74705068ed71d1ee4dff2a",
+    "packages/client/ui-sidebar-terminal/src/client/terminal.tsx": "b7bef95d00066db3c5595e63219dd10206daac5e",
     "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx": "913415efa36b2d5a78034b43802b7119791b14a1",
     "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx": "77e7e3390768ea85baacf22111c990bbde43d0c6",
     "packages/client/ui-trajectory/src/client/TrajectoryToolbar.tsx": "2c6a6a8b78b6421d57ed27a5a1fad40aa64671e0",
@@ -40,6 +40,8 @@
     "packages/experimental/timeline/src/client/TimelineIcon.tsx": "209eed3977dc0b9a762e87a2fbe15e363d9ef5fb"
   },
   "symbols": {
+    "dsw-icon-package-add-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-1 -1 26 26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M12 22V12\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M16 17h6\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M19 14v6\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.29 7 12 12l8.71-5\"></path><path vector-effect=\"non-scaling-stroke\" d=\"m7.5 4.27 8.997 5.148\"></path></svg>",
+    "dsw-icon-package-add-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-1 -1 26 26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M12 22V12\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M16 17h6\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M19 14v6\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M3.29 7 12 12l8.71-5\"></path><path vector-effect=\"non-scaling-stroke\" d=\"m7.5 4.27 8.997 5.148\"></path></svg>",
     "dsw-icon-mail-unread-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8.5 3.5H3C2.44772 3.5 2 3.94772 2 4.5V11.5C2 12.0523 2.44772 12.5 3 12.5H13C13.5523 12.5 14 12.0523 14 11.5V7\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 4.5L8 8.5L10.5 6.7\" stroke=\"currentColor\"></path><circle cx=\"12.5\" cy=\"3.5\" r=\"1.5\" fill=\"currentColor\"></circle></svg>",
     "dsw-icon-mail-unread-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8.5 3.5H3C2.44772 3.5 2 3.94772 2 4.5V11.5C2 12.0523 2.44772 12.5 3 12.5H13C13.5523 12.5 14 12.0523 14 11.5V7\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 4.5L8 8.5L10.5 6.7\" stroke=\"currentColor\"></path><circle cx=\"12.5\" cy=\"3.5\" r=\"1.5\" fill=\"currentColor\"></circle></svg>",
     "dsw-icon-mail-read-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2 6.5L7.4 2.45C7.75556 2.18333 8.24444 2.18333 8.6 2.45L14 6.5V12.5C14 13.0523 13.5523 13.5 13 13.5H3C2.44772 13.5 2 13.0523 2 12.5V6.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 7L8 10.5L13.5 7M2.5 13L6 9.5M13.5 13L10 9.5\" stroke=\"currentColor\"></path></svg>",
@@ -72,6 +74,8 @@
     "dsw-icon-check-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M2.25 8.5L5.49732 11.7473C5.90519 12.1552 6.57263 12.1344 6.95426 11.7018L13.75 4\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-branch-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M1.01503 8.0001L5.6964 8.0001C6.41913 8.0001 6.78049 8.0001 7.12115 7.91951C7.4232 7.84804 7.71233 7.73014 7.97821 7.57C8.27809 7.38939 8.5364 7.13669 9.05303 6.63129L11.3281 4.40564\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.01221 7.9999L5.6964 7.9999C6.41913 7.9999 6.78049 7.9999 7.12115 8.08049C7.4232 8.15196 7.71233 8.26986 7.97821 8.43C8.27809 8.61061 8.5364 8.86331 9.05303 9.36871L11.3281 11.5944\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"12.4502\" cy=\"3.3079\" r=\"1.56962\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"12.4502\" cy=\"12.6921\" r=\"1.56962\" stroke=\"currentColor\"></circle></svg>",
     "dsw-icon-branch-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M1.01503 8.0001L5.6964 8.0001C6.41913 8.0001 6.78049 8.0001 7.12115 7.91951C7.4232 7.84804 7.71233 7.73014 7.97821 7.57C8.27809 7.38939 8.5364 7.13669 9.05303 6.63129L11.3281 4.40564\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.01221 7.9999L5.6964 7.9999C6.41913 7.9999 6.78049 7.9999 7.12115 8.08049C7.4232 8.15196 7.71233 8.26986 7.97821 8.43C8.27809 8.61061 8.5364 8.86331 9.05303 9.36871L11.3281 11.5944\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"12.4502\" cy=\"3.3079\" r=\"1.56962\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"12.4502\" cy=\"12.6921\" r=\"1.56962\" stroke=\"currentColor\"></circle></svg>",
+    "dsw-icon-git-branch-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M4.5 5.1V10.9\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.5 5.1C11.5 7.7 8.7 8.6 4.5 9.6\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"4.5\" cy=\"3.5\" r=\"1.6\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"11.5\" cy=\"3.5\" r=\"1.6\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"4.5\" cy=\"12.5\" r=\"1.6\" stroke=\"currentColor\"></circle></svg>",
+    "dsw-icon-git-branch-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M4.5 5.1V10.9\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.5 5.1C11.5 7.7 8.7 8.6 4.5 9.6\" stroke=\"currentColor\"></path><circle vector-effect=\"non-scaling-stroke\" cx=\"4.5\" cy=\"3.5\" r=\"1.6\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"11.5\" cy=\"3.5\" r=\"1.6\" stroke=\"currentColor\"></circle><circle vector-effect=\"non-scaling-stroke\" cx=\"4.5\" cy=\"12.5\" r=\"1.6\" stroke=\"currentColor\"></circle></svg>",
     "dsw-icon-chevron-down-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1 1 14 14\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M4 6L7.29289 9.29289C7.68342 9.68342 8.31658 9.68342 8.70711 9.29289L12 6\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-chevron-down-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1 1 14 14\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M4 6L7.29289 9.29289C7.68342 9.68342 8.31658 9.68342 8.70711 9.29289L12 6\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-chevron-left-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1 1 14 14\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M10 4L6.70711 7.29289C6.31658 7.68342 6.31658 8.31658 6.70711 8.70711L10 12\" stroke=\"currentColor\"></path></svg>",
@@ -146,6 +150,12 @@
     "dsw-icon-download-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 1.95317V10.0469\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.25 6.29688L8 10.0469L11.75 6.29688\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 10.0469V13.158C1.5 13.3937 1.60536 13.6198 1.79289 13.7865C1.98043 13.9532 2.23478 14.0469 2.5 14.0469H13.5C13.7652 14.0469 14.0196 13.9532 14.2071 13.7865C14.3946 13.6198 14.5 13.3937 14.5 13.158V10.0469\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-upload-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 10.0469V1.95317\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.25 5.70317L8 1.95317L11.75 5.70317\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 10.0469V13.158C1.5 13.3937 1.60536 13.6198 1.79289 13.7865C1.98043 13.9532 2.23478 14.0469 2.5 14.0469H13.5C13.7652 14.0469 14.0196 13.9532 14.2071 13.7865C14.3946 13.6198 14.5 13.3937 14.5 13.158V10.0469\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-upload-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 10.0469V1.95317\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M4.25 5.70317L8 1.95317L11.75 5.70317\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M1.5 10.0469V13.158C1.5 13.3937 1.60536 13.6198 1.79289 13.7865C1.98043 13.9532 2.23478 14.0469 2.5 14.0469H13.5C13.7652 14.0469 14.0196 13.9532 14.2071 13.7865C14.3946 13.6198 14.5 13.3937 14.5 13.158V10.0469\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-arrow-big-up-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1.5 1.5 13 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M5.707 10.5V8.5H2.65L8 2.5L13.35 8.5H10.293V10.5H5.707Z\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.8 13.5H10.2\"></path></svg>",
+    "dsw-icon-arrow-big-up-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1.5 1.5 13 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M5.707 10.5V8.5H2.65L8 2.5L13.35 8.5H10.293V10.5H5.707Z\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.8 13.5H10.2\"></path></svg>",
+    "dsw-icon-enable-fill-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1.5 1.5 21 21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-linejoin=\"round\"><path fill=\"currentColor\" d=\"M7.5293 6.6753C7.4768 6.1289 7.93 5.5686 8.2591 5.1793C9.4352 3.7881 11.4391 3.4072 13.1357 3.8975C14.8636 4.3969 15.6263 6.1291 16.3908 7.5952C16.7531 8.2899 17.1769 9.046 17.192 9.8503C17.2016 10.3559 17.0174 10.8474 16.8836 11.3278C16.7224 11.9066 16.5861 12.492 16.4251 13.0709C16.2667 13.6401 16.123 14.2132 15.9905 14.789C15.9285 15.0588 15.9047 15.4386 15.6935 15.6439C15.513 15.8194 15.0838 15.8597 14.9405 15.612C14.8754 15.4993 14.8944 15.3457 14.9104 15.2233C14.9609 14.836 15.1134 14.4683 15.2129 14.0925C15.3641 13.5216 15.468 12.9393 15.6165 12.3677C15.8183 11.5913 16.1325 10.8153 16.1226 10.0009C16.1145 9.3273 15.8148 8.735 15.5423 8.1362C15.1976 7.3788 14.8793 6.5984 14.3688 5.9332C13.346 4.6009 11.4366 4.2748 9.9722 5.0491C9.5702 5.2617 9.2086 5.5486 8.9369 5.915C8.7018 6.2322 8.5339 6.6242 8.2368 6.8912C7.9879 7.1149 7.5664 7.0613 7.5293 6.6753Z\"></path><path fill=\"currentColor\" d=\"M2.5 16.0045C2.4975 15.4986 2.6118 14.9976 2.796 14.5281C2.9561 14.1201 3.1332 13.7071 3.3889 13.3487C3.9708 12.5335 4.7991 11.8852 5.6966 11.4508C6.7026 10.9639 7.7951 10.6875 8.8342 10.2833C9.7088 9.9431 10.583 9.5924 11.4633 9.2689C11.8194 9.138 12.3539 9.087 12.3671 9.6097C12.3746 9.9082 12.0883 10.0737 11.8499 10.1857C11.2716 10.4574 10.6251 10.5751 10.0281 10.8025C7.9055 11.6114 5.1916 12.1834 3.9687 14.3068C3.0821 15.846 3.6354 17.914 5.1517 18.8293C5.5891 19.0933 6.0771 19.2449 6.5878 19.2658C7.0444 19.2845 7.5142 19.1994 7.9669 19.2808C8.2967 19.34 8.573 19.6646 8.3172 19.9862C8.1705 20.1707 7.9162 20.2465 7.6939 20.2851C7.214 20.3682 6.6927 20.3249 6.2137 20.2523C4.143 19.9385 2.5102 18.1106 2.5 16.0045Z\"></path><path fill=\"currentColor\" d=\"M7.7521 15.2566C7.7348 14.9058 8.0608 14.7424 8.3758 14.8098C8.6525 14.869 8.9063 15.0919 9.1296 15.2537C9.2262 15.3236 9.3219 15.3947 9.4178 15.4655C9.5373 15.5537 9.6571 15.6416 9.779 15.7264C10.7317 16.3896 11.6998 17.0316 12.6629 17.6796C13.3414 18.1363 13.9912 18.6894 14.7556 18.9983C15.3469 19.2371 15.9933 19.3101 16.6266 19.3141C18.2883 19.3247 20.1093 18.4754 20.4423 16.6913C20.4971 16.3975 20.5055 16.096 20.4738 15.799C20.4187 15.2827 20.1432 14.8767 19.8932 14.438C19.7731 14.2272 19.6168 13.9335 19.7602 13.6945C20.0411 13.2263 20.6304 13.6868 20.8304 13.9591C21.3432 14.6572 21.5604 15.6291 21.48 16.4825C21.4402 16.9044 21.3379 17.3211 21.1768 17.713C20.2112 20.0617 17.1905 20.7486 14.9423 20.0677C13.4591 19.6184 12.2632 18.5629 10.9966 17.7177C10.1888 17.1787 9.3946 16.6198 8.5861 16.0819C8.304 15.8942 7.7718 15.6544 7.7521 15.2566Z\"></path></svg>",
+    "dsw-icon-enable-fill-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1.5 1.5 21 21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-linejoin=\"round\"><path fill=\"currentColor\" d=\"M7.5293 6.6753C7.4768 6.1289 7.93 5.5686 8.2591 5.1793C9.4352 3.7881 11.4391 3.4072 13.1357 3.8975C14.8636 4.3969 15.6263 6.1291 16.3908 7.5952C16.7531 8.2899 17.1769 9.046 17.192 9.8503C17.2016 10.3559 17.0174 10.8474 16.8836 11.3278C16.7224 11.9066 16.5861 12.492 16.4251 13.0709C16.2667 13.6401 16.123 14.2132 15.9905 14.789C15.9285 15.0588 15.9047 15.4386 15.6935 15.6439C15.513 15.8194 15.0838 15.8597 14.9405 15.612C14.8754 15.4993 14.8944 15.3457 14.9104 15.2233C14.9609 14.836 15.1134 14.4683 15.2129 14.0925C15.3641 13.5216 15.468 12.9393 15.6165 12.3677C15.8183 11.5913 16.1325 10.8153 16.1226 10.0009C16.1145 9.3273 15.8148 8.735 15.5423 8.1362C15.1976 7.3788 14.8793 6.5984 14.3688 5.9332C13.346 4.6009 11.4366 4.2748 9.9722 5.0491C9.5702 5.2617 9.2086 5.5486 8.9369 5.915C8.7018 6.2322 8.5339 6.6242 8.2368 6.8912C7.9879 7.1149 7.5664 7.0613 7.5293 6.6753Z\"></path><path fill=\"currentColor\" d=\"M2.5 16.0045C2.4975 15.4986 2.6118 14.9976 2.796 14.5281C2.9561 14.1201 3.1332 13.7071 3.3889 13.3487C3.9708 12.5335 4.7991 11.8852 5.6966 11.4508C6.7026 10.9639 7.7951 10.6875 8.8342 10.2833C9.7088 9.9431 10.583 9.5924 11.4633 9.2689C11.8194 9.138 12.3539 9.087 12.3671 9.6097C12.3746 9.9082 12.0883 10.0737 11.8499 10.1857C11.2716 10.4574 10.6251 10.5751 10.0281 10.8025C7.9055 11.6114 5.1916 12.1834 3.9687 14.3068C3.0821 15.846 3.6354 17.914 5.1517 18.8293C5.5891 19.0933 6.0771 19.2449 6.5878 19.2658C7.0444 19.2845 7.5142 19.1994 7.9669 19.2808C8.2967 19.34 8.573 19.6646 8.3172 19.9862C8.1705 20.1707 7.9162 20.2465 7.6939 20.2851C7.214 20.3682 6.6927 20.3249 6.2137 20.2523C4.143 19.9385 2.5102 18.1106 2.5 16.0045Z\"></path><path fill=\"currentColor\" d=\"M7.7521 15.2566C7.7348 14.9058 8.0608 14.7424 8.3758 14.8098C8.6525 14.869 8.9063 15.0919 9.1296 15.2537C9.2262 15.3236 9.3219 15.3947 9.4178 15.4655C9.5373 15.5537 9.6571 15.6416 9.779 15.7264C10.7317 16.3896 11.6998 17.0316 12.6629 17.6796C13.3414 18.1363 13.9912 18.6894 14.7556 18.9983C15.3469 19.2371 15.9933 19.3101 16.6266 19.3141C18.2883 19.3247 20.1093 18.4754 20.4423 16.6913C20.4971 16.3975 20.5055 16.096 20.4738 15.799C20.4187 15.2827 20.1432 14.8767 19.8932 14.438C19.7731 14.2272 19.6168 13.9335 19.7602 13.6945C20.0411 13.2263 20.6304 13.6868 20.8304 13.9591C21.3432 14.6572 21.5604 15.6291 21.48 16.4825C21.4402 16.9044 21.3379 17.3211 21.1768 17.713C20.2112 20.0617 17.1905 20.7486 14.9423 20.0677C13.4591 19.6184 12.2632 18.5629 10.9966 17.7177C10.1888 17.1787 9.3946 16.6198 8.5861 16.0819C8.304 15.8942 7.7718 15.6544 7.7521 15.2566Z\"></path></svg>",
+    "dsw-icon-disable-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0.5 0.5 15 15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"8\" r=\"6\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M5.667 8H10.333\"></path></svg>",
+    "dsw-icon-disable-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0.5 0.5 15 15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><circle vector-effect=\"non-scaling-stroke\" cx=\"8\" cy=\"8\" r=\"6\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M5.667 8H10.333\"></path></svg>",
     "dsw-icon-play-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.3329 7.91346C10.3996 7.95195 10.3996 8.04818 10.3329 8.08667L6.78304 10.1362C6.71638 10.1747 6.63304 10.1266 6.63304 10.0496L6.63304 5.95055C6.63304 5.87357 6.71638 5.82546 6.78304 5.86395L10.3329 7.91346Z\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-play-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.3329 7.91346C10.3996 7.95195 10.3996 8.04818 10.3329 8.08667L6.78304 10.1362C6.71638 10.1747 6.63304 10.1266 6.63304 10.0496L6.63304 5.95055C6.63304 5.87357 6.71638 5.82546 6.78304 5.86395L10.3329 7.91346Z\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-pause-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M6.5 5V11\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M9.5 5V11\" stroke=\"currentColor\"></path></svg>",
@@ -275,7 +285,9 @@
     "dsw-icon-agents-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect vector-effect=\"non-scaling-stroke\" x=\"2.6\" y=\"3.35\" width=\"7.6\" height=\"5.4\" rx=\"1.8\" stroke=\"currentColor\"></rect><path vector-effect=\"non-scaling-stroke\" d=\"M6.4 3.35V1.85\" stroke=\"currentColor\"></path><circle cx=\"5.05\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><circle cx=\"7.75\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M2.15 13.85C2.15 11.45 4 10.45 6.4 10.45C8.8 10.45 10.65 11.45 10.65 13.85\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.95 4.45H12.15C12.9 4.45 13.4 4.95 13.4 5.7V7.5C13.4 8.25 12.9 8.75 12.15 8.75H11.95\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.9 10.95C13.05 11.3 13.8 12.2 13.85 13.85\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-agents-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect vector-effect=\"non-scaling-stroke\" x=\"2.6\" y=\"3.35\" width=\"7.6\" height=\"5.4\" rx=\"1.8\" stroke=\"currentColor\"></rect><path vector-effect=\"non-scaling-stroke\" d=\"M6.4 3.35V1.85\" stroke=\"currentColor\"></path><circle cx=\"5.05\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><circle cx=\"7.75\" cy=\"6.05\" r=\"0.65\" fill=\"currentColor\"></circle><path vector-effect=\"non-scaling-stroke\" d=\"M2.15 13.85C2.15 11.45 4 10.45 6.4 10.45C8.8 10.45 10.65 11.45 10.65 13.85\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.95 4.45H12.15C12.9 4.45 13.4 4.95 13.4 5.7V7.5C13.4 8.25 12.9 8.75 12.15 8.75H11.95\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M11.9 10.95C13.05 11.3 13.8 12.2 13.85 13.85\" stroke=\"currentColor\"></path></svg>",
     "dsw-icon-quote-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 5.4C2.5 4.1 3.05 3.25 3.8 2.8\" stroke=\"currentColor\"></path><path d=\"M2 4.9H3.5C3.94183 4.9 4.3 5.25817 4.3 5.7V6.2C4.3 6.64183 3.94183 7 3.5 7H2.5C2.22386 7 2 6.77614 2 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.9 5.4C5.9 4.1 6.45 3.25 7.2 2.8\" stroke=\"currentColor\"></path><path d=\"M5.4 4.9H6.9C7.34183 4.9 7.7 5.25817 7.7 5.7V6.2C7.7 6.64183 7.34183 7 6.9 7H5.9C5.62386 7 5.4 6.77614 5.4 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 3H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 6.5H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 10H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 13.5H14\" stroke=\"currentColor\"></path></svg>",
-    "dsw-icon-quote-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 5.4C2.5 4.1 3.05 3.25 3.8 2.8\" stroke=\"currentColor\"></path><path d=\"M2 4.9H3.5C3.94183 4.9 4.3 5.25817 4.3 5.7V6.2C4.3 6.64183 3.94183 7 3.5 7H2.5C2.22386 7 2 6.77614 2 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.9 5.4C5.9 4.1 6.45 3.25 7.2 2.8\" stroke=\"currentColor\"></path><path d=\"M5.4 4.9H6.9C7.34183 4.9 7.7 5.25817 7.7 5.7V6.2C7.7 6.64183 7.34183 7 6.9 7H5.9C5.62386 7 5.4 6.77614 5.4 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 3H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 6.5H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 10H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 13.5H14\" stroke=\"currentColor\"></path></svg>"
+    "dsw-icon-quote-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linecap=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 5.4C2.5 4.1 3.05 3.25 3.8 2.8\" stroke=\"currentColor\"></path><path d=\"M2 4.9H3.5C3.94183 4.9 4.3 5.25817 4.3 5.7V6.2C4.3 6.64183 3.94183 7 3.5 7H2.5C2.22386 7 2 6.77614 2 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M5.9 5.4C5.9 4.1 6.45 3.25 7.2 2.8\" stroke=\"currentColor\"></path><path d=\"M5.4 4.9H6.9C7.34183 4.9 7.7 5.25817 7.7 5.7V6.2C7.7 6.64183 7.34183 7 6.9 7H5.9C5.62386 7 5.4 6.77614 5.4 6.5V4.9Z\" fill=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 3H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M10.5 6.5H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 10H14\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2.5 13.5H14\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-cube-outline-regular": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 1.5L14 4.9V11.1L8 14.5L2 11.1V4.9L8 1.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2 4.9L8 8.3L14 4.9\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8 8.3V14.5\" stroke=\"currentColor\"></path></svg>",
+    "dsw-icon-cube-outline-medium": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" stroke-linejoin=\"round\"><path vector-effect=\"non-scaling-stroke\" d=\"M8 1.5L14 4.9V11.1L8 14.5L2 11.1V4.9L8 1.5Z\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M2 4.9L8 8.3L14 4.9\" stroke=\"currentColor\"></path><path vector-effect=\"non-scaling-stroke\" d=\"M8 8.3V14.5\" stroke=\"currentColor\"></path></svg>"
   },
   "icons": [
     {
@@ -609,6 +621,20 @@
       "name": "archive"
     },
     {
+      "component": "IconArrowBigUpOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-arrow-big-up-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-arrow-big-up-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-arrow-big-up-outline-medium",
+      "name": "update"
+    },
+    {
+      "component": "IconArrowBigUpOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-arrow-big-up-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-arrow-big-up-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-arrow-big-up-outline-regular",
+      "name": "update"
+    },
+    {
       "component": "IconBranchOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-branch-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-branch-outline-medium\"></use></svg>",
       "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
@@ -903,6 +929,20 @@
       "name": "plugin"
     },
     {
+      "component": "IconCubeOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-cube-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-cube-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-cube-outline-medium",
+      "name": "cube"
+    },
+    {
+      "component": "IconCubeOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-cube-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-cube-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-cube-outline-regular",
+      "name": "cube"
+    },
+    {
       "component": "IconCursorOutlineMedium",
       "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-cursor-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-cursor-outline-medium\"></use></svg>",
       "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
@@ -971,6 +1011,20 @@
       "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-deliver-doc-regular",
       "name": "deliver-doc"
+    },
+    {
+      "component": "IconDisableOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-disable-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-disable-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-disable-outline-medium",
+      "name": "check-neutral"
+    },
+    {
+      "component": "IconDisableOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-disable-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-disable-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-disable-outline-regular",
+      "name": "check-neutral"
     },
     {
       "component": "IconDislikeFillMedium",
@@ -1069,6 +1123,20 @@
       "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-ellipsis-outline-regular",
       "name": "ellipsis"
+    },
+    {
+      "component": "IconEnableFillMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-enable-fill-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-enable-fill-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-enable-fill-medium",
+      "name": "enable"
+    },
+    {
+      "component": "IconEnableFillRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-enable-fill-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-enable-fill-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-enable-fill-regular",
+      "name": "enable"
     },
     {
       "component": "IconEnhanceOutlineMedium",
@@ -1223,6 +1291,20 @@
       "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-gauge-outline-regular",
       "name": "gauge"
+    },
+    {
+      "component": "IconGitBranchOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-git-branch-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-git-branch-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-git-branch-outline-medium",
+      "name": "branch"
+    },
+    {
+      "component": "IconGitBranchOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-git-branch-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-git-branch-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-git-branch-outline-regular",
+      "name": "branch"
     },
     {
       "component": "IconGlobeOutlineMedium",
@@ -1475,6 +1557,20 @@
       "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
       "symbolId": "dsw-icon-nowrap-fill-regular",
       "name": "nowrap"
+    },
+    {
+      "component": "IconPackageAddOutlineMedium",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-package-add-outline-medium\" aria-hidden=\"true\"><use href=\"#dsw-icon-package-add-outline-medium\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-package-add-outline-medium",
+      "name": "package-add"
+    },
+    {
+      "component": "IconPackageAddOutlineRegular",
+      "svg": "<svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-package-add-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-package-add-outline-regular\"></use></svg>",
+      "site": "packages/client/ui-primitives/src/client/icons/index.tsx#productIcon:svg1",
+      "symbolId": "dsw-icon-package-add-outline-regular",
+      "name": "package-add"
     },
     {
       "component": "IconPanelLeftOutlineMedium",
@@ -2360,7 +2456,7 @@
         "packages/client/ui-settings-account/src/client/PlatformOverlay.module.css#spinner"
       ],
       "sources": {
-        "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "0358202719d6cb9c4cb740e384690f95ab4fffdb",
+        "packages/client/ui-settings-account/src/client/PlatformOverlay.tsx": "55feea48a1326bb640c847ca763d7213e4852586",
         "packages/client/ui-settings-account/src/client/PlatformOverlay.module.css": "3d07ca18211e9b8b8b3d48fa3df0ee122741ed1d"
       }
     },

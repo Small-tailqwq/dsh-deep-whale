@@ -25,18 +25,11 @@ const skinSlots = [
   ['conversation.input.model.label', 'single', 'session', true],
 ]
 
-export function skinSlotContracts(target, base) {
-  const issues = [], checked = [], fallback = []
+export function skinSlotContracts(target) {
+  const issues = [], checked = []
   for (const [name, kind, scope, inline = false] of skinSlots) {
     const actual = target.slots.declarations.get(name)
     const render = target.slots.renders.get(name)
-    // The 0.3.0 RC1-RC4 tags predate the headline layer. Some desktop
-    // builds with the same version already have it, so inspect the source.
-    if (name === HEADLINE_SLOT && !actual && !render && !base?.slots.declarations.has(name)
-      && /^0\.3\.0-rc\.[1-4]$/.test(target.version)) {
-      fallback.push(name)
-      continue
-    }
     checked.push(name)
     if (!isDeepStrictEqual(actual, { kind, scope, inline })) {
       issues.push(`Review slot ${name}: expected ${kind}/${scope}${inline ? ' inline' : ''}, found ${JSON.stringify(actual) ?? 'no declaration'}`)
@@ -45,7 +38,7 @@ export function skinSlotContracts(target, base) {
     else if (kind === 'hoc' && !render.children) issues.push('Review slot children: ' + name)
     if (name === FRAME_SLOT && render && !render.hero) issues.push('Review frame hero prop: ' + name)
   }
-  return { checked, fallback, issues }
+  return { checked, issues }
 }
 
 export function visibleBundles(text) {

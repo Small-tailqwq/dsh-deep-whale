@@ -70,9 +70,16 @@ describe('ORCA LINK switch', () => {
   })
 
   it('reads the state from aria-checked, the same source assistive technology uses', () => {
-    expect(TRACK_ON?.selector).toContain("[role='switch'][aria-checked='true']")
-    expect(THUMB_ON?.selector).toContain("[role='switch'][aria-checked='true']")
+    expect(TRACK_ON?.selector).toContain("[role='switch'][class*='switch'][aria-checked='true']")
+    expect(THUMB_ON?.selector).toContain("[role='switch'][class*='switch'][aria-checked='true']")
     expect(CSS).not.toMatch(/\[role='switch'\]\[data-(?:checked|state)/)
+  })
+
+  it('leaves host buttons that only borrow the switch role at their own size', () => {
+    // DSH 0.4.0-alpha.1 marks the plugin page's enable/disable Button this way.
+    for (const rule of [TRACK, TRACK_ON, THUMB, THUMB_ON]) {
+      expect(rule?.selector).toContain("[role='switch'][class*='switch']")
+    }
   })
 
   it('reaches the settings dialog but keeps the hands-off seats native', () => {

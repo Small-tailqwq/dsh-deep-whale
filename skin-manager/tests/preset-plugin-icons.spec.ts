@@ -103,9 +103,11 @@ describe('preset plugin icons', () => {
       const pkg = '@deepseek-ai/dsh-' + name
       document.body.innerHTML = `
         <li data-plugin-package="${pkg}"><div class="x_cardHead"><span class="x_cardIcon"><img></span></div></li>
-        <div data-plugin-detail="${pkg}"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img></span></div></div></div>`
+        <div data-plugin-detail="${pkg}"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img></span></div></div></div>
+        <div data-plugin-package="${pkg}"><button class="x_entry"><span class="x_icon"><img></span></button></div>
+        <div data-plugin-detail="${pkg}"><div class="x_hero"><div class="x_identity"><span class="x_icon"><img></span></div></div></div>`
       const svg = readFileSync(join(root, 'assets/plugin-icons', art + '.svg'), 'utf8')
-      for (const icon of document.querySelectorAll('.x_cardIcon')) {
+      for (const icon of document.querySelectorAll('.x_cardIcon, .x_icon')) {
         const matched = rules.filter(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && icon.matches(rule.selectorText))
         expect(matched, pkg).toHaveLength(1)
         // CSSOM serializes parentheses in unquoted data URLs as CSS escapes.
@@ -115,7 +117,10 @@ describe('preset plugin icons', () => {
     }
   })
 
-  it.each(['maid-atelier', 'orca-link'])('applies %s computer-use artwork and hides native img on built-in ui-cua card and detail', skin => {
+  it.each(['maid-atelier', 'orca-link'].flatMap(skin => [
+    [skin, 'computer-use', 'ui-cua'],
+    [skin, 'session-titles', 'auxiliary-model:session-title'],
+  ]))('applies %s %s artwork and hides native img on built-in %s card and detail', (skin, art, item) => {
     const root = resolve('..', skin)
     const style = document.createElement('style')
     style.textContent = readFileSync(join(root, 'src/client/plugin-icons.generated.module.css'), 'utf8')
@@ -124,10 +129,10 @@ describe('preset plugin icons', () => {
     document.body.setAttribute(attr, '')
     cleanups.push(() => { style.remove(); document.body.removeAttribute(attr) })
     document.body.innerHTML = `
-      <li data-plugin-item="ui-cua"><div class="x_cardHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></li>
-      <div data-plugin-item-detail="ui-cua"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></div></div>`
+      <li data-plugin-item="${item}"><div class="x_cardHead"><span class="x_cardIcon"><img src="/native.svg"></span></div></li>
+      <div data-plugin-item-detail="${item}"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img src="/native.svg"></span></div></div></div>`
     const rules = [...style.sheet!.cssRules] as CSSStyleRule[]
-    const svg = readFileSync(join(root, 'assets/plugin-icons/computer-use.svg'), 'utf8')
+    const svg = readFileSync(join(root, 'assets/plugin-icons', `${art}.svg`), 'utf8')
     const definition = createPresetPluginIcons()
     cleanups.push(() => definition.apply(null))
     definition.apply(enabled)

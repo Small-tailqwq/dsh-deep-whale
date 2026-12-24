@@ -116,7 +116,7 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   installOrcaScene(ctx.slots)
   const disposeComposerMotion = installOrcaComposerMotion(body)
   const disposeComposerCollapse = installOrcaComposerCollapse(body)
-  const disposeHeadlineTypewriter = installHeadlineSlot(body, ctx.slots)
+  const disposeHeadlineTypewriter = installHeadlineSlot(ctx.slots)
   const disposeIcons = installOrcaIcons(body)
   const disposeRailSearch = installOrcaRailSearch(body)
   const disposeWindowResume = installOrcaWindowResume(body)

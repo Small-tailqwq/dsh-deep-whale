@@ -110,7 +110,7 @@ export function run(options) {
       if (!options.base && base.commit !== fixture.hostCommit) throw new Error('Previous release tag no longer matches the icon baseline')
       report.base = { version: base.version, commit: base.commit }
     }
-    report.slots = skinSlotContracts(target, base)
+    report.slots = skinSlotContracts(target)
     issues.push(...report.slots.issues)
     report.tests = scanTestFixtures(fixtureInputs(), target, base)
     for (const item of report.tests.findings.filter(f => f.level === 'review')) {
@@ -166,7 +166,7 @@ export function run(options) {
   }
   for (const issue of issues) console.error(issue)
   console.log(JSON.stringify({ ...report.target, status: report.status, tests: report.tests?.files, sites: report.tests?.sites,
-    slots: report.slots?.checked.length, fallback: report.slots?.fallback,
+    slots: report.slots?.checked.length,
     hints: report.tests?.findings.filter(f => f.level === 'hint').length, pending: report.pending, written: report.written }))
   return report.status === 'ok' ? 0 : report.status === 'error' ? 2 : 1
 }

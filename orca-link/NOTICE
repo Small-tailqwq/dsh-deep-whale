@@ -46,7 +46,7 @@ liveshare presets are original geometric drawings for this skin.
 
 The host SVG test fixtures in tests/fixtures/dsh-icons.json are
 rendered from deepseek-ai/deepseek-harness at commit
-22a53e17f6b4c38096bfa655da76c46f2f9887b3, copyright (c) 2026 DeepSeek,
+e018ed8b99eca2bef24dcd5299146e4e9ab002c4, copyright (c) 2026 DeepSeek,
 under the MIT License reproduced in tests/fixtures/DSH-LICENSE. These test
 fixtures are separate from the character artwork licensed above.
 

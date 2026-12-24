@@ -2041,21 +2041,6 @@ body[data-dsh-maid-atelier][data-maid-panel-page]
   clip-path: inset(0 -100vmax);
 }
 
-/* Convert the host's header collapse into unitless progress: the page sheet
-   stays continuous at rest, then the pinned bar covers the scrolling cards. */
-body[data-dsh-maid-atelier] [data-plugin-bar][data-natural]::before {
-  background: #f9fbff;
-  opacity: clamp(0, tan(atan2(
-    var(--plugin-header-rest-height) - var(--plugin-header-paint-height),
-    var(--plugin-header-rest-height) - var(--plugin-header-compact-height)
-  )), 1);
-  transition: opacity 240ms ease;
-}
-
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plugin-bar][data-natural]::before {
-  background: #0a122a;
-}
-
 /* Host primitives spend `disabled` as a 40% opacity budget, priced against the
    opaque floor the skin gave up. On the sheet a 12px label lands near 2.6:1;
    a third more opacity keeps the state readable while still reading as
@@ -3946,7 +3931,7 @@ body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.
 }
 
 body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
-  button[aria-haspopup='menu'] :is([class*='triggerEffort'], [class*='triggerCaption']) {
+  button[aria-haspopup='menu'] [class*='triggerCaption'] {
   color: #a77c36;
   font-family: var(--dsw-font-family, system-ui, sans-serif);
   font-size: 11px;
@@ -3954,7 +3939,7 @@ body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.
 }
 
 body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
-  button[aria-haspopup='menu']:not([class*='teamMode']) :is([class*='triggerEffort'], [class*='triggerCaption'])::before {
+  button[aria-haspopup='menu']:not([class*='teamMode']) [class*='triggerCaption']::before {
   content: '·';
   margin-right: 4px;
   color: rgba(87, 105, 148, 0.72);
@@ -3971,7 +3956,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot=
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot='conversation.input.model']
-  button[aria-haspopup='menu'] :is([class*='triggerEffort'], [class*='triggerCaption']) {
+  button[aria-haspopup='menu'] [class*='triggerCaption'] {
   color: #e1c17d;
 }
 
@@ -4848,40 +4833,10 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   );
 }
 
-/* Workflow runs use the shared DisclosureRow contract but live outside the
-   tool `data-variant` wrapper. Preserve their native full-width layout while
-   giving a collapsed run header the same translucent wash as other tools. */
-body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
-  :is(
-    [data-workflow-run] > :not([data-open='true']),
-    [data-workflow-run] > :not([data-open='true']) > [data-disclosure-header]
-  ) > [data-disclosure-row] {
-  background: linear-gradient(
-    90deg,
-    rgba(248, 250, 255, 0.72),
-    rgba(248, 250, 255, 0.56) 72%,
-    rgba(248, 250, 255, 0.28)
-  );
-}
-
-body[data-dsh-maid-atelier][data-ds-dark-theme]
-  :is(
-    [data-workflow-run] > :not([data-open='true']),
-    [data-workflow-run] > :not([data-open='true']) > [data-disclosure-header]
-  ) > [data-disclosure-row] {
-  background: linear-gradient(
-    90deg,
-    rgba(10, 20, 48, 0.8),
-    rgba(13, 25, 59, 0.64) 72%,
-    rgba(13, 25, 59, 0.34)
-  );
-}
-
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true']
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true']
   ) {
   overflow: hidden;
   border-radius: 10px;
@@ -4896,8 +4851,7 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
 body[data-dsh-maid-atelier][data-ds-dark-theme]
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true']
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true']
   ) {
   overflow: hidden;
   border-radius: 10px;
@@ -4918,8 +4872,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
 body[data-dsh-maid-atelier]
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true']
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true']
   ) {
   backdrop-filter: blur(12px) saturate(0.92);
 }
@@ -5006,10 +4959,8 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
     [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true'],
     [data-variant]:not([data-variant='think']) > [data-open='true'] > [data-disclosure-header],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header],
-    [data-workflow-run] > [data-open='true'] > [data-disclosure-header]
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header]
   ) > [data-disclosure-row] {
   background: transparent;
   backdrop-filter: none;
@@ -5019,10 +4970,8 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
     [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true'],
     [data-variant]:not([data-variant='think']) > [data-open='true'] > [data-disclosure-header],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header],
-    [data-workflow-run] > [data-open='true'] > [data-disclosure-header]
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header]
   ) > [data-disclosure-row] {
   background: transparent;
   backdrop-filter: none;
@@ -5249,7 +5198,6 @@ body[data-dsh-maid-atelier]
     [data-variant='think'] > [data-open='true'] > :is([data-disclosure-row], [data-disclosure-header]) + *,
     [data-variant]:not([data-variant='think']) > [data-open='true'],
     [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true'],
     :global(.timeline-task-card)
   ) {
   background: transparent;
@@ -6227,8 +6175,7 @@ body[data-dsh-maid-atelier] [class*='titlebar'] [class*='button']:hover {
   body[data-dsh-maid-atelier] [data-maid-table-frame],
   body[data-dsh-maid-atelier] [data-maid-table-frame] > [data-maid-table-expand],
   body[data-dsh-maid-atelier] [data-maid-table-lightbox],
-  body[data-dsh-maid-atelier] [data-maid-table-panel],
-  body[data-dsh-maid-atelier] [data-plugin-bar][data-natural]::before {
+  body[data-dsh-maid-atelier] [data-maid-table-panel] {
     animation: none;
     transition: none;
   }

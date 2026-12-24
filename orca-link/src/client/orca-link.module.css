@@ -244,7 +244,9 @@ body[data-dsh-orca-link] [data-chat-flow] *::after {
    (`[role='dialog'][data-shortcut-modal='settings'] *`), so the switch inside it
    is square either way and excluding the section would give one control two
    designs. Only the hands-off seats keep the host's own switch. */
-body[data-dsh-orca-link] :where([role='switch']):not(
+/* `role="switch"` alone also marks ordinary buttons that toggle state, such as
+   the plugin page's enable action; only the host Switch root is a track. */
+body[data-dsh-orca-link] :where([role='switch'][class*='switch']):not(
   [data-slot='conversation.input.left'] *,
   [data-slot='conversation.input.right'] *,
   [data-slot='sidebar.footer.action'] *
@@ -259,7 +261,7 @@ body[data-dsh-orca-link] :where([role='switch']):not(
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-body[data-dsh-orca-link] :where([role='switch'][aria-checked='true']):not(
+body[data-dsh-orca-link] :where([role='switch'][class*='switch'][aria-checked='true']):not(
   [data-slot='conversation.input.left'] *,
   [data-slot='conversation.input.right'] *,
   [data-slot='sidebar.footer.action'] *
@@ -268,7 +270,7 @@ body[data-dsh-orca-link] :where([role='switch'][aria-checked='true']):not(
   background: color-mix(in srgb, var(--orca-blue) 18%, var(--dsw-input-solid));
 }
 
-body[data-dsh-orca-link] :where([role='switch']):not(
+body[data-dsh-orca-link] :where([role='switch'][class*='switch']):not(
   [data-slot='conversation.input.left'] *,
   [data-slot='conversation.input.right'] *,
   [data-slot='sidebar.footer.action'] *
@@ -283,7 +285,7 @@ body[data-dsh-orca-link] :where([role='switch']):not(
   transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
-body[data-dsh-orca-link] :where([role='switch'][aria-checked='true']):not(
+body[data-dsh-orca-link] :where([role='switch'][class*='switch'][aria-checked='true']):not(
   [data-slot='conversation.input.left'] *,
   [data-slot='conversation.input.right'] *,
   [data-slot='sidebar.footer.action'] *
@@ -505,21 +507,6 @@ body[data-dsh-orca-link] [data-dockkit-tab-menu] {
    owns the floor for all of them, and a second opaque one would only cover it. */
 body[data-dsh-orca-link] [data-plugin-panel] {
   color: var(--orca-ink);
-}
-
-/* Convert the host's header collapse into unitless progress: the page sheet
-   stays continuous at rest, then the pinned bar covers the scrolling cards. */
-body[data-dsh-orca-link] [data-plugin-bar][data-natural]::before {
-  background: #fbf7ef;
-  opacity: clamp(0, tan(atan2(
-    var(--plugin-header-rest-height) - var(--plugin-header-paint-height),
-    var(--plugin-header-rest-height) - var(--plugin-header-compact-height)
-  )), 1);
-  transition: opacity 240ms ease;
-}
-
-body[data-dsh-orca-link][data-ds-dark-theme] [data-plugin-bar][data-natural]::before {
-  background: #0e141e;
 }
 
 /* Panel pages read on one frosted sheet. Stock gives the `main` seat the
@@ -3845,8 +3832,7 @@ body[data-dsh-orca-link] {
   body[data-dsh-orca-link] .pricingLight,
   body[data-dsh-orca-link] .pricingLamp,
   body[data-dsh-orca-link] .pricingTooltip,
-  body[data-dsh-orca-link] :is([data-slot='sidebar'] > :first-child)::before,
-  body[data-dsh-orca-link] [data-plugin-bar][data-natural]::before { transition: none; }
+  body[data-dsh-orca-link] :is([data-slot='sidebar'] > :first-child)::before { transition: none; }
   body[data-dsh-orca-link] [data-slot='sidebar'] > :first-child > :first-child::after,
   body[data-dsh-orca-link] .signalDot,
   body[data-dsh-orca-link][data-orca-settings-open] :is([data-slot='sidebar.settings'] > [role='presentation'], :where(body > [data-document-portal]) > [role='presentation'][data-orca-settings-overlay]) > :first-child,

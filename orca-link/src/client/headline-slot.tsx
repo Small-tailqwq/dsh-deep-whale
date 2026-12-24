@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { HEADLINE_SLOT as SLOT } from '../../../shared/skin-slots.mts'
 import { HEADLINE_TYPEWRITER_ATTRIBUTE, observeOrcaFeature, orcaFeatureEnabled } from './customization.ts'
-import { installOrcaHeadlineTypewriter, playHeadline } from './headline-typewriter.ts'
+import { playHeadline } from './headline-typewriter.ts'
 
 type Props = { children?: ReactNode }
 type Dispose = () => void
@@ -47,20 +47,6 @@ function OrcaHeadline({ children }: Props) {
   </>
 }
 
-export function installHeadlineSlot(body: HTMLElement, slots: HeadlineSlots): Dispose {
-  let legacy: Dispose | undefined
-  let declared = false
-  const unsubscribe = slots.inject(SLOT, () => {
-    // Once the host declares this slot, its lifecycle owns all subsequent
-    // mounts. Embedded and explicitly titled conversations stay untouched.
-    declared = true
-    legacy?.()
-    legacy = undefined
-    return slots.register({ name: SLOT, id: 'orca-link-headline', order: -100 }, OrcaHeadline)
-  })
-  if (!declared) legacy = installOrcaHeadlineTypewriter(body)
-  return () => {
-    unsubscribe()
-    legacy?.()
-  }
+export function installHeadlineSlot(slots: HeadlineSlots): Dispose {
+  return slots.inject(SLOT, () => slots.register({ name: SLOT, id: 'orca-link-headline', order: -100 }, OrcaHeadline))
 }

@@ -67,19 +67,16 @@ function projected(text) {
   ]) })
 }
 
-test('skin slot checks distinguish early RC fallback, missing renders and incompatible layers', () => {
+test('skin slot checks report missing declarations, missing renders and incompatible layers', () => {
   const headline = 'conversation.hero.headline'
-  const version = '0.3.0-rc.2'
-  const check = (text, base) => skinSlotContracts({ ...projected(text), version }, base)
+  const check = text => skinSlotContracts(projected(text))
   const declaration = `const children = { '${headline}': { kind: 'hoc', scope: 'root', inline: true } }`
   const rendered = `${declaration}
     renderSlot('${headline}', {}, { children: title })
     renderSlot('conversation.hero.frame', { hero }, { children: body })`
   const problems = text => check(text).issues.filter(issue => issue.includes(headline))
-  assert.deepEqual(check('').fallback, [headline])
-  assert.deepEqual(check(rendered).fallback, [])
+  assert.match(problems('')[0], /no declaration/)
   assert.deepEqual(problems(rendered), [])
-  assert.ok(check('', projected(rendered)).issues.some(issue => issue.includes(headline)))
   assert.match(problems(declaration + `; ctx.slots.inject('${headline}', setup)`)[0], /missing slot renderer/)
   for (const change of [['hoc', 'single'], ['root', 'session'], ['inline: true', 'inline: false']]) {
     assert.match(problems(rendered.replace(...change))[0], /expected hoc\/root inline/)

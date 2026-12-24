@@ -422,6 +422,9 @@ const ICON_ART: Record<string, string> = {
   ].join(''),
   window: '<path d="M1.75 2.75h12.5v10.5H1.75zM1.75 6.25h12.5M3.75 4.5h2.5"/>',
   'apps-add': '<path d="M2 2h4v4H2zM2 10h4v4H2zM10 10h4v4h-4zM9 4h6M12 1v6"/>',
+  'package-add': '<path d="M13.75 7.5V2.25H2.25v11.5H7.5M2.25 5.75h11.5M8 2.25v3.5M11.75 9.5V14M9.5 11.75H14"/>',
+  update: '<path d="M5.5 10.5V8H3l5-5 5 5h-2.5v2.5zM5.5 13.5h5"/>',
+  enable: '<path d="M5 2.75H2.25v11h11.5v-11H11M8 1.75V8"/>',
   quote: '<path d="M2 5h5v5H4v2H2zM9 5h5v5h-3v2H9z" fill="currentColor" stroke="none"/>',
   'change-open': '<path d="M2.5 2h3v3h-3zM2.5 11h3v3h-3zM10.5 11h3v3h-3zM4 5v6M12 11V4.5H8M10 2.5l-2 2 2 2"/>',
   'change-blocked': '<path d="m2.5 2 3 3m0-3-3 3M2.5 11h3v3h-3zM10.5 11h3v3h-3zM4 6v5M12 11V4.5H8M10 2.5l-2 2 2 2"/>',
@@ -601,6 +604,12 @@ const SYMBOL_ICONS = new Map<string, string>([
   ['wifi-outline', 'wifi'],
   ['wifi-off-outline', 'wifi-off'],
   ['window-outline', 'window'],
+  ['git-branch-outline', 'branch'],
+  ['cube-outline', 'cube'],
+  ['package-add-outline', 'package-add'],
+  ['arrow-big-up-outline', 'update'],
+  ['enable-fill', 'enable'],
+  ['disable-outline', 'check-neutral'],
 ])
 
 /** Inline glyph fragments verified against DSH 0.3.0-rc.3 (181d6850adc0).

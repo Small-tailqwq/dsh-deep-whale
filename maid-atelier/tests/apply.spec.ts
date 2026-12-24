@@ -1414,7 +1414,7 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).toMatch(/button\[class\$='_trigger'\]\[aria-haspopup='dialog'\]\[data-maid-context-fill\]\s*circle\[class\$='_track'\]\s*\{[^}]*stroke: #4d6bab/s)
     expect(CSS).toMatch(/button\[class\$='_trigger'\]\[aria-haspopup='dialog'\]\[data-maid-context-track\]\s*circle\[class\$='_fill'\]\s*\{[^}]*stroke: #d3a957/s)
     expect(CSS).toMatch(/\[role='dialog'\] \[class\$='_header'\][\s\S]*?color: #172347/)
-    expect(CSS).toMatch(/:is\(\[class\*='triggerEffort'\], \[class\*='triggerCaption'\]\)\s*\{[^}]*color: #a77c36/s)
+    expect(CSS).toMatch(/\[class\*='triggerCaption'\]\s*\{[^}]*color: #a77c36/s)
   })
 
   it.each(['data-plan-review-key', 'data-cua-first-use'])('shares the question card glass and palette with %s', (marker) => {
@@ -1820,7 +1820,7 @@ describe('Maid Atelier skin apply', () => {
     expect(modelRule).toContain('max-width: 360px')
     expect(modelRule).toContain('padding: 0 4px 0 8px')
     expect(CSS).not.toMatch(
-      /\[class\*='trailing'\][\s\S]*?:is\(\[class\*='triggerLabel'\], \[class\*='triggerEffort'\]\)\s*\{[^}]*display: none/s,
+      /\[class\*='trailing'\][\s\S]*?:is\(\[class\*='triggerLabel'\], \[class\*='triggerCaption'\]\)\s*\{[^}]*display: none/s,
     )
   })
 
@@ -3409,14 +3409,11 @@ describe('Maid Atelier skin apply', () => {
     document.body.innerHTML = ''
   })
 
-  it('styles both triggerEffort and triggerCaption in gold and omits the middot in teamMode', () => {
+  it('styles the reasoning effort in gold and omits the middot in teamMode', () => {
     document.body.setAttribute('data-dsh-maid-atelier', '')
     document.body.innerHTML = `
       <div data-composer-card>
         <div data-slot="conversation.input.model">
-          <button type="button" aria-haspopup="menu" class="host_trigger" id="legacy-btn">
-            <span class="host_triggerEffort" id="legacy-effort">高</span>
-          </button>
           <button type="button" aria-haspopup="menu" class="host_trigger" id="caption-btn">
             <span class="host_triggerCaption" id="plain-caption">高</span>
           </button>
@@ -3426,16 +3423,14 @@ describe('Maid Atelier skin apply', () => {
         </div>
       </div>
     `
-    const legacy = document.getElementById('legacy-effort')!
     const plain = document.getElementById('plain-caption')!
     const team = document.getElementById('team-caption')!
-    for (const el of [legacy, plain, team]) {
+    for (const el of [plain, team]) {
       expect(declarations(el, false)).toContain('color: #a77c36;')
       expect(declarations(el, true)).toContain('color: #e1c17d;')
     }
     const separatorRule = (CSS.match(/button\[aria-haspopup='menu'\]:not\(\[class\*='teamMode'\]\)[^}]+\}/)?.[0] ?? '')
     expect(separatorRule).toContain("content: '·';")
-    expect(legacy.closest('button')!.matches("button[aria-haspopup='menu']:not([class*='teamMode'])")).toBe(true)
     expect(plain.closest('button')!.matches("button[aria-haspopup='menu']:not([class*='teamMode'])")).toBe(true)
     expect(team.closest('button')!.matches("button[aria-haspopup='menu']:not([class*='teamMode'])")).toBe(false)
     document.body.removeAttribute('data-dsh-maid-atelier')

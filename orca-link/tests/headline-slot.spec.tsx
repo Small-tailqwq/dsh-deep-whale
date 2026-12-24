@@ -19,7 +19,7 @@ it('wraps the localized title and account greeting without writing into either h
   vi.spyOn(Math, 'random').mockReturnValue(0.9)
   const remove = vi.fn()
   let Layer!: ComponentType<{ children?: ReactNode }>
-  const dispose = installHeadlineSlot(document.body, {
+  const dispose = installHeadlineSlot({
     inject(name, setup) {
       expect(name).toBe('conversation.hero.headline')
       return setup()
@@ -63,27 +63,12 @@ it('wraps the localized title and account greeting without writing into either h
   expect(vi.getTimerCount()).toBe(0)
 })
 
-it('retires the legacy observer when the slot is declared late', () => {
-  vi.useFakeTimers()
-  document.body.innerHTML = '<div data-phase="hero"><span class="titleGroup"><span>Original</span></span></div>'
-  let declare!: Parameters<HeadlineSlots['inject']>[1]
-  const dispose = installHeadlineSlot(document.body, {
-    inject(_, setup) { declare = setup; return () => {} },
-    register: () => () => {},
-  })
-  expect(document.body.textContent).toBe('')
-  declare()
-  expect(document.body.textContent).toBe('Original')
-  expect(vi.getTimerCount()).toBe(0)
-  dispose()
-})
-
 it('types, erases and rotates the linked pair through a full slot cycle', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.useFakeTimers()
   vi.spyOn(Math, 'random').mockReturnValue(0.9)
   let Layer!: ComponentType<{ children?: ReactNode }>
-  const dispose = installHeadlineSlot(document.body, {
+  const dispose = installHeadlineSlot({
     inject: (_, setup) => setup(),
     register: (_, component) => { Layer = component; return () => {} },
   })

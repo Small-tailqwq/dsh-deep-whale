@@ -78,7 +78,7 @@ function resolveStatus(body: HTMLElement, root: HTMLElement | null): LinkStatus 
   ) return 'syncing'
   if (
     root.querySelector("svg[data-orca-link-icon='stop']") !== null
-    || root.querySelector("[data-state='running'], [data-state='preparing'], [data-workflow-run][data-run-status='running']") !== null
+    || root.querySelector("[data-state='running'], [data-state='preparing']") !== null
   ) return 'working'
   if (input?.getAttribute('aria-disabled') === 'true') return 'offline'
 
@@ -141,7 +141,6 @@ export function installOrcaLinkStatus(body: HTMLElement): () => void {
       'aria-selected',
       'data-phase',
       'data-state',
-      'data-run-status',
       'data-orca-link-icon',
       'aria-disabled',
       'hidden',
