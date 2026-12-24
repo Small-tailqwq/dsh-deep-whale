@@ -15,12 +15,15 @@ const ATTR_MODEL_EXIT = 'data-dsh-whale-maid-model-exit'
 const ATTR_MODEL = 'data-dsh-whale-model'
 const ATTR_FLASH_GLASSES = 'data-dsh-whale-maid-flash-glasses'
 const ATTR_COMPOSER_MODE = 'data-maid-composer-mode'
-const ATTR_COMPOSER_BOTTOM_ONLY = 'data-maid-composer-bottom-only'
 const ATTR_COMPOSER_EMBEDDED = 'data-maid-composer-embedded'
 const ATTR_PLAIN_PROCESS = 'data-maid-plain-process'
 const ATTR_SIDEBAR_LACE = 'data-maid-sidebar-lace'
+/** Written on body by character-fit.ts while the pair does not fit side by side. */
+const ATTR_CROWDED = 'data-maid-figures-crowded'
+const MODEL_TRIGGER = "[data-composer-card] button[aria-haspopup='menu']"
+const MODEL_LABEL = "[data-composer-card] [data-slot='conversation.input.model.label']"
 
-const WORKSPACE_FONTS = new Set(['serif', 'system', 'conversation'])
+const COMPOSER_MODES = new Set(['persistent', 'scroll', 'bottom', 'capsule'])
 
 // Keep the original banner height unless the user chooses a compact layout.
 const WORKSPACE_ROW_HEIGHT_DEFAULT = 54
@@ -71,9 +74,8 @@ function sceneBrightness(value: SkinSettingValue | undefined): string {
 
 /**
  * The lineup is DeepSeek Flash and DeepSeek Pro, so the display name only
- * decides which side the artwork sits on. Both families carry vision now: the
- * glasses artwork is a separate switch (`flashGlasses`) instead of a `vision`
- * substring match, which used to split an older V4 name into a third family.
+ * decides which side the artwork sits on. Both families carry vision, so the
+ * glasses artwork is a separate switch (`flashGlasses`), not a `vision` match.
  */
 export function modelFamily(name: string): 'pro' | 'flash' | null {
   const compact = name.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -91,15 +93,28 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
   let frame: number | undefined
   let activeState: SkinCustomizationState | null = null
   let mobile = matchesMobile(window)
+  let shown: 'pro' | 'flash' | undefined
+  /** The maid drawn for the current stretch of non-DeepSeek models. */
+  let drawn: 'pro' | 'flash' | undefined
 
   const synchronizeModel = (): void => {
     let family: ReturnType<typeof modelFamily> = null
-    for (const trigger of document.querySelectorAll<HTMLElement>("[data-composer-card] button[aria-haspopup='menu']")) {
+    for (const trigger of document.querySelectorAll<HTMLElement>(MODEL_TRIGGER)) {
       family = modelFamily(`${trigger.title} ${trigger.getAttribute('aria-label') ?? ''} ${trigger.textContent ?? ''}`)
       if (family !== null) break
     }
-    if (family === null) projector.unset(ATTR_MODEL)
-    else projector.set(ATTR_MODEL, family)
+    if (family !== null) {
+      drawn = undefined
+      shown = family
+    } else if (document.querySelector(MODEL_LABEL)?.textContent?.trim()) {
+      drawn ??= Math.random() < 0.5 ? 'pro' : 'flash'
+      shown = drawn
+    }
+    // Without a model on screen (another page, a remount) the last maid stays.
+    if (shown === undefined) projector.unset(ATTR_MODEL)
+    else projector.set(ATTR_MODEL, shown)
+    const glasses = activeState?.values.flashGlasses === true && shown === 'flash' && drawn === undefined
+    projector.set(ATTR_FLASH_GLASSES, glasses ? 'on' : 'off')
   }
 
   const scheduleModelSync = (): void => {
@@ -131,7 +146,6 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
       childList: true,
       subtree: true,
     })
-    synchronizeModel()
   }
 
   const stopModelObserver = (): void => {
@@ -139,18 +153,26 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
     observer = undefined
     if (frame !== undefined) cancelAnimationFrame(frame)
     frame = undefined
+    shown = undefined
     projector.release(ATTR_MODEL)
+    projector.set(ATTR_FLASH_GLASSES, 'off')
   }
 
+  // Phones and columns too narrow for the pair always show one maid; the
+  // switch asks for that at every width. The model matters only then, or while
+  // the glasses are in play.
   const synchronizeModelMode = (): void => {
     if (activeState === null) return
-    const modelExit = mobile
-      ? activeState.values.mobileModelExit !== false
-      : activeState.values.modelExit === true
-    projector.set(ATTR_MODEL_EXIT, modelExit ? 'enabled' : 'disabled')
-    if (modelExit) startModelObserver()
-    else stopModelObserver()
+    const { artwork, modelExit, flashGlasses } = activeState.values
+    const single = mobile || modelExit === true
+    projector.set(ATTR_MODEL_EXIT, single ? 'enabled' : 'disabled')
+    const crowded = document.body.hasAttribute(ATTR_CROWDED)
+    if (artwork === true && (single || crowded || flashGlasses === true)) {
+      startModelObserver()
+      synchronizeModel()
+    } else stopModelObserver()
   }
+  const crowdedObserver = new MutationObserver(synchronizeModelMode)
 
   const onResize = (): void => {
     const nextMobile = matchesMobile(window)
@@ -162,25 +184,27 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
   const apply = (state: SkinCustomizationState | null): void => {
     if (state === null) {
       window.removeEventListener('resize', onResize)
+      crowdedObserver.disconnect()
       activeState = null
       stopModelObserver()
       projector.release()
       properties.release()
       return
     }
-    if (activeState === null) window.addEventListener('resize', onResize)
+    if (activeState === null) {
+      window.addEventListener('resize', onResize)
+      crowdedObserver.observe(document.body, { attributes: true, attributeFilter: [ATTR_CROWDED] })
+    }
     activeState = state
     mobile = matchesMobile(window)
     const artwork = state.values.artwork === true
     const scheduleVisible = state.visibility.sfwMode !== false
     projector.set(ATTR_ART, artwork && scheduleVisible ? 'visible' : 'hidden')
     projector.set(ATTR_FONT, state.values.font === 'serif' ? 'serif' : 'system')
-    const workspaceFont = state.values.workspaceFont
-    projector.set(ATTR_WORKSPACE_FONT, typeof workspaceFont === 'string' && WORKSPACE_FONTS.has(workspaceFont) ? workspaceFont : 'serif')
-    projector.set(ATTR_FLASH_GLASSES, state.values.flashGlasses === true ? 'on' : 'off')
+    projector.set(ATTR_WORKSPACE_FONT, state.values.workspaceFont === 'system' ? 'system' : 'serif')
     synchronizeModelMode()
-    projector.set(ATTR_COMPOSER_MODE, typeof state.values.composerMode === 'string' ? state.values.composerMode : 'persistent')
-    projector.set(ATTR_COMPOSER_BOTTOM_ONLY, state.values.composerBottomOnly === true ? 'on' : 'off')
+    const composer = state.values.composerVisibility
+    projector.set(ATTR_COMPOSER_MODE, typeof composer === 'string' && COMPOSER_MODES.has(composer) ? composer : 'persistent')
     projector.set(ATTR_COMPOSER_EMBEDDED, state.values.composerEmbedded === true ? 'on' : 'off')
     properties.set(WORKSPACE_ROW_HEIGHT_PROPERTY, `${workspaceRowHeight(state.values.workspaceRowHeight)}px`)
     properties.set('--maid-scene-brightness-light', sceneBrightness(state.values.sceneBrightnessLight))
@@ -212,45 +236,21 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         key: 'modelExit',
         group: 'artwork',
         type: 'boolean',
-        label: '桌面端按模型显示',
-        labelEn: 'Match the model on desktop',
-        description: '只显示与所选模型对应的那位女仆。',
-        descriptionEn: 'Show only the maid that matches the selected model.',
+        label: '只显示所选模型的女仆',
+        labelEn: 'Only the maid for the selected model',
+        description: '宽度放不下两位时始终如此。',
+        descriptionEn: 'Always the case when there is no room for both.',
         defaultValue: false,
-        visibleWhen: { key: 'artwork', values: [true] },
-      },
-      {
-        key: 'mobileModelExit',
-        group: 'artwork',
-        type: 'boolean',
-        label: '移动端按模型显示',
-        labelEn: 'Match the model on mobile',
-        description: '宽度不超过 700px 时。',
-        descriptionEn: 'At widths up to 700px.',
-        defaultValue: true,
         visibleWhen: { key: 'artwork', values: [true] },
       },
       {
         key: 'flashGlasses',
         group: 'artwork',
         type: 'boolean',
-        label: 'Flash 戴眼镜',
-        labelEn: 'Glasses for Flash',
-        description: 'Flash 模型使用戴眼镜的立绘。',
-        descriptionEn: 'Use the glasses artwork for the Flash model.',
+        label: '🧐',
+        labelEn: '🧐',
         defaultValue: false,
-        visibleWhen: {
-          // The top-level single-key form is what a manager that predates
-          // `anyOf` reads; it lands on the mobile switch (on by default), so
-          // the control still renders there instead of throwing on an absent
-          // `values`.
-          key: 'mobileModelExit',
-          values: [true],
-          anyOf: [
-            { key: 'modelExit', values: [true] },
-            { key: 'mobileModelExit', values: [true] },
-          ],
-        },
+        visibleWhen: { key: 'artwork', values: [true] },
       },
       {
         key: 'sfwMode',
@@ -296,19 +296,6 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         ],
       },
       {
-        key: 'workspaceFont',
-        group: 'appearance',
-        type: 'select',
-        label: '侧栏字体',
-        labelEn: 'Sidebar font',
-        defaultValue: 'serif',
-        options: [
-          { value: 'serif', label: 'Georgia 衬线', labelEn: 'Georgia serif' },
-          { value: 'system', label: '系统无衬线', labelEn: 'System sans' },
-          { value: 'conversation', label: '与对话字体相同', labelEn: 'Same as conversation' },
-        ],
-      },
-      {
         key: 'sidebarLace',
         group: 'sidebar',
         type: 'boolean',
@@ -334,7 +321,21 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         unit: 'px',
       },
       {
-        key: 'composerMode',
+        key: 'workspaceFont',
+        group: 'sidebar',
+        type: 'select',
+        label: '侧栏字体',
+        labelEn: 'Sidebar font',
+        defaultValue: 'serif',
+        options: [
+          { value: 'serif', label: 'Georgia 衬线', labelEn: 'Georgia serif' },
+          { value: 'system', label: '系统无衬线', labelEn: 'System sans' },
+        ],
+        // The retired "same as conversation" option; that font defaults to system.
+        legacyValue: { key: 'workspaceFont', map: { conversation: 'system' } },
+      },
+      {
+        key: 'composerVisibility',
         group: 'composer',
         type: 'select',
         label: '显示方式',
@@ -342,19 +343,15 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         defaultValue: 'persistent',
         options: [
           { value: 'persistent', label: '始终显示', labelEn: 'Always visible' },
+          { value: 'scroll', label: '上滚时隐藏', labelEn: 'Hide on scroll up' },
+          { value: 'bottom', label: '只在底部显示', labelEn: 'Only at the bottom' },
           { value: 'capsule', label: '空闲时收起为胶囊', labelEn: 'Collapse to a capsule when idle' },
-          { value: 'scroll', label: '上滚隐藏，下滚显示', labelEn: 'Hide on scroll up, show on scroll down' },
         ],
-      },
-      {
-        key: 'composerBottomOnly',
-        group: 'composer',
-        type: 'boolean',
-        label: '只在底部显示',
-        labelEn: 'Only at the bottom',
-        description: '翻看上文时隐藏输入框，优先于「上滚隐藏」。',
-        descriptionEn: 'Hide the composer while reading back; takes precedence over hide on scroll.',
-        defaultValue: false,
+        // Bottom-only used to be a switch that overrode the mode select.
+        legacyValue: [
+          { key: 'composerBottomOnly', map: { true: 'bottom' } },
+          { key: 'composerMode', map: { persistent: 'persistent', scroll: 'scroll', capsule: 'capsule' } },
+        ],
       },
       {
         key: 'composerEmbedded',
@@ -365,6 +362,7 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         description: '子智能体侧栏和代码评审里的对话也按上面的方式显示输入框。',
         descriptionEn: 'The subagent sidebar and code review conversations follow the same visibility.',
         defaultValue: false,
+        visibleWhen: { key: 'composerVisibility', values: ['scroll', 'bottom', 'capsule'] },
       },
     ],
     apply,

@@ -10,6 +10,7 @@ import { normalizeSkinValues } from '../../skin-manager/src/client/preferences.t
 afterEach(() => {
   vi.restoreAllMocks()
   document.body.innerHTML = ''
+  document.body.removeAttribute('data-maid-figures-crowded')
   document.documentElement.style.removeProperty('--maid-workspace-row-height')
   document.documentElement.style.removeProperty('--maid-scene-brightness-light')
   document.documentElement.removeAttribute('data-maid-plain-process')
@@ -20,6 +21,20 @@ afterEach(() => {
     }
   }
 })
+
+function register() {
+  let registration: SkinCustomizationRegistration | undefined
+  const receive = (event: Event) => { registration = (event as CustomEvent<SkinCustomizationRegistration>).detail }
+  window.addEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
+  const dispose = installMaidCustomization()
+  window.removeEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
+  return { definition: registration!.definition, dispose }
+}
+
+/** The host's composer model seat with `name` selected. */
+function selectModel(name: string): void {
+  document.body.innerHTML = `<div data-composer-card><button aria-haspopup="menu"><span data-slot="conversation.input.model.label">${name}</span></button></div>`
+}
 
 describe('maid customization declaration', () => {
   it('keeps sidebar lace enabled by default and supports switching it off and back on', () => {
@@ -120,9 +135,9 @@ describe('maid customization declaration', () => {
     window.addEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
     const dispose = installMaidCustomization()
     const definition = registration!.definition
-    expect(definition.settings.map(setting => setting.key)).toEqual(['artwork', 'modelExit', 'mobileModelExit', 'flashGlasses', 'sfwMode', 'sceneBrightnessLight', 'plainProcess', 'font', 'workspaceFont', 'sidebarLace', 'workspaceRowHeight', 'composerMode', 'composerBottomOnly', 'composerEmbedded'])
+    expect(definition.settings.map(setting => setting.key)).toEqual(['artwork', 'modelExit', 'flashGlasses', 'sfwMode', 'sceneBrightnessLight', 'plainProcess', 'font', 'sidebarLace', 'workspaceRowHeight', 'workspaceFont', 'composerVisibility', 'composerEmbedded'])
     const state = {
-      values: normalizeSkinValues(definition, { artwork: true, sfwMode: { enabled: true, outside: 'visible', ranges: [] }, font: 'serif', modelExit: false, mobileNav: 'topbar', composerMode: 'scroll' }),
+      values: normalizeSkinValues(definition, { artwork: true, sfwMode: { enabled: true, outside: 'visible', ranges: [] }, font: 'serif', modelExit: false, mobileNav: 'topbar', composerVisibility: 'scroll' }),
       visibility: { sfwMode: false },
     }
     document.body.innerHTML = '<div data-composer-card><button aria-haspopup="menu" title="DeepSeek-V4-Flash-Vision-Exp">DeepSeek-V4-Flash-Vision-Ex</button></div>'
@@ -131,18 +146,12 @@ describe('maid customization declaration', () => {
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-art')).toBe('hidden')
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-font')).toBe('serif')
     expect(document.documentElement.getAttribute('data-maid-composer-mode')).toBe('scroll')
-    expect(document.documentElement.getAttribute('data-maid-composer-bottom-only')).toBe('off')
     // A value stored by the retired phone-navigation setting projects nothing.
     expect(document.documentElement.hasAttribute('data-maid-nav-mode')).toBe(false)
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-model-exit')).toBe('disabled')
     width.mockReturnValue(420)
     window.dispatchEvent(new Event('resize'))
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-model-exit')).toBe('enabled')
-    expect(document.documentElement.getAttribute('data-dsh-whale-model')).toBe('flash')
-    definition.apply({ ...state, values: { ...state.values, mobileModelExit: false } })
-    expect(document.documentElement.getAttribute('data-dsh-whale-maid-model-exit')).toBe('disabled')
-    expect(document.documentElement.hasAttribute('data-dsh-whale-model')).toBe(false)
-    definition.apply(state)
     expect(document.documentElement.getAttribute('data-dsh-whale-model')).toBe('flash')
     width.mockReturnValue(1024)
     window.dispatchEvent(new Event('resize'))
@@ -158,18 +167,19 @@ describe('maid customization declaration', () => {
     window.removeEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
   })
 
-  it('exposes the composer presentation modes as a select', () => {
-    let registration: SkinCustomizationRegistration | undefined
-    const receive = (event: Event) => { registration = (event as CustomEvent<SkinCustomizationRegistration>).detail }
-    window.addEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
-    const dispose = installMaidCustomization()
-    const composerMode = registration!.definition.settings.find(setting => setting.key === 'composerMode')
-    expect(composerMode?.type).toBe('select')
-    expect(composerMode && composerMode.type === 'select' ? composerMode.options.map(option => option.value) : []).toEqual(['persistent', 'capsule', 'scroll'])
-    expect(composerMode && composerMode.type === 'select' ? composerMode.options.map(option => option.label) : []).toEqual(['始终显示', '空闲时收起为胶囊', '上滚隐藏，下滚显示'])
-    expect(composerMode && composerMode.type === 'select' ? composerMode.options.map(option => option.labelEn) : []).toEqual(['Always visible', 'Collapse to a capsule when idle', 'Hide on scroll up, show on scroll down'])
+  it('merges the retired composer switches into one select', () => {
+    const { definition, dispose } = register()
+    const composer = definition.settings.find(setting => setting.key === 'composerVisibility')
+    expect(composer && composer.type === 'select' ? composer.options.map(option => option.value) : []).toEqual(['persistent', 'scroll', 'bottom', 'capsule'])
+    const migrated = (input: Record<string, unknown>) => normalizeSkinValues(definition, input).composerVisibility
+    expect(migrated({})).toBe('persistent')
+    expect(migrated({ composerMode: 'capsule' })).toBe('capsule')
+    expect(migrated({ composerMode: 'scroll', composerBottomOnly: false })).toBe('scroll')
+    expect(migrated({ composerMode: 'scroll', composerBottomOnly: true })).toBe('bottom')
+    expect(migrated({ composerBottomOnly: true, composerVisibility: 'persistent' })).toBe('persistent')
+    definition.apply({ values: normalizeSkinValues(definition, { composerBottomOnly: true }), visibility: {} })
+    expect(document.documentElement.getAttribute('data-maid-composer-mode')).toBe('bottom')
     dispose()
-    window.removeEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
   })
 
   it('exposes the workspace typography as its own select', () => {
@@ -182,11 +192,11 @@ describe('maid customization declaration', () => {
     expect(workspaceFont?.type).toBe('select')
     expect(workspaceFont?.defaultValue).toBe('serif')
     expect(workspaceFont && workspaceFont.type === 'select' ? workspaceFont.options.map(option => option.value) : [])
-      .toEqual(['serif', 'system', 'conversation'])
+      .toEqual(['serif', 'system'])
 
     const values = normalizeSkinValues(definition, { workspaceFont: 'conversation' })
     definition.apply({ values, visibility: { sfwMode: true } })
-    expect(document.documentElement.getAttribute('data-dsh-whale-maid-workspace-font')).toBe('conversation')
+    expect(document.documentElement.getAttribute('data-dsh-whale-maid-workspace-font')).toBe('system')
     // An unknown value — a state forged by a manager written against a later
     // declaration — means the skin default rather than a second, unstyled mode.
     definition.apply({ values: { ...values, workspaceFont: 'comic' }, visibility: { sfwMode: true } })
@@ -278,36 +288,53 @@ describe('maid customization declaration', () => {
     expect(modelFamily('GPT-5 Flash')).toBeNull()
   })
 
-  it('gates the flash glasses switch behind the model-artwork switches', () => {
-    let registration: SkinCustomizationRegistration | undefined
-    const receive = (event: Event) => { registration = (event as CustomEvent<SkinCustomizationRegistration>).detail }
-    window.addEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
-    const dispose = installMaidCustomization()
-    const definition = registration!.definition
-    const glasses = definition.settings.find(setting => setting.key === 'flashGlasses')
-    expect(glasses?.type).toBe('boolean')
-    expect(glasses?.defaultValue).toBe(false)
-    // Either switch is enough: the manager evaluates `anyOf`. The top-level
-    // single-key mirror keeps a manager that predates `anyOf` on a complete
-    // condition instead of an absent `values` (which would throw).
-    expect(glasses?.visibleWhen).toEqual({
-      key: 'mobileModelExit',
-      values: [true],
-      anyOf: [
-        { key: 'modelExit', values: [true] },
-        { key: 'mobileModelExit', values: [true] },
-      ],
-    })
-    const state = {
-      values: normalizeSkinValues(definition, { artwork: true, flashGlasses: true, modelExit: false }),
-      visibility: { sfwMode: false },
-    }
-    definition.apply(state)
-    expect(document.documentElement.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('on')
-    definition.apply({ ...state, values: { ...state.values, flashGlasses: false } })
-    expect(document.documentElement.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('off')
+  it('puts the glasses on only while a Flash model is selected, at any width', async () => {
+    const root = document.documentElement
+    const { definition, dispose } = register()
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1024)
+    const state = (input: Record<string, unknown>) => ({ values: normalizeSkinValues(definition, input), visibility: {} })
+    selectModel('DeepSeek Flash')
+    definition.apply(state({ flashGlasses: true }))
+    expect(root.getAttribute('data-dsh-whale-maid-model-exit')).toBe('disabled')
+    expect(root.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('on')
+    selectModel('DeepSeek Pro')
+    await vi.waitFor(() => expect(root.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('off'))
+    // A drawn Flash maid stands in for another vendor's model: no glasses.
+    vi.spyOn(Math, 'random').mockReturnValue(0.9)
+    selectModel('GPT-5')
+    await vi.waitFor(() => expect(root.getAttribute('data-dsh-whale-model')).toBe('flash'))
+    expect(root.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('off')
+    selectModel('DeepSeek Flash')
+    await vi.waitFor(() => expect(root.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('on'))
+    definition.apply(state({ flashGlasses: false }))
+    expect(root.getAttribute('data-dsh-whale-maid-flash-glasses')).toBe('off')
     dispose()
-    window.removeEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
+    expect(root.hasAttribute('data-dsh-whale-maid-flash-glasses')).toBe(false)
+  })
+
+  it('follows the model while the pair is crowded and draws one maid for other models', async () => {
+    const root = document.documentElement
+    const { definition, dispose } = register()
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1024)
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.1)
+    selectModel('GPT-5')
+    definition.apply({ values: normalizeSkinValues(definition, {}), visibility: {} })
+    expect(root.hasAttribute('data-dsh-whale-model')).toBe(false)
+    document.body.setAttribute('data-maid-figures-crowded', '')
+    await vi.waitFor(() => expect(root.getAttribute('data-dsh-whale-model')).toBe('pro'))
+    // The draw holds across re-applies and while the composer is off screen.
+    random.mockReturnValue(0.9)
+    definition.apply({ values: normalizeSkinValues(definition, {}), visibility: {} })
+    expect(root.getAttribute('data-dsh-whale-model')).toBe('pro')
+    document.body.innerHTML = ''
+    definition.apply({ values: normalizeSkinValues(definition, {}), visibility: {} })
+    expect(root.getAttribute('data-dsh-whale-model')).toBe('pro')
+    document.body.removeAttribute('data-maid-figures-crowded')
+    await vi.waitFor(() => expect(root.hasAttribute('data-dsh-whale-model')).toBe(false))
+    dispose()
+    document.body.setAttribute('data-maid-figures-crowded', '')
+    await new Promise(resolve => setTimeout(resolve))
+    expect(root.hasAttribute('data-dsh-whale-model')).toBe(false)
   })
 
   it('keeps every visibility condition readable by a manager that predates anyOf', () => {
@@ -328,7 +355,7 @@ describe('maid customization declaration', () => {
       const value = values[condition.key as string]
       return condition.values!.some(candidate => candidate === value)
     }
-    const values = normalizeSkinValues(definition, { modelExit: true, mobileModelExit: true }) as Record<string, unknown>
+    const values = normalizeSkinValues(definition, { modelExit: true }) as Record<string, unknown>
     let checked = 0
     for (const setting of definition.settings) {
       if (setting.visibleWhen === undefined) continue
@@ -357,7 +384,7 @@ describe('maid customization declaration', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b))
     // Model matching, the glasses option and the schedule only change the
     // artwork, so they hang under its switch.
-    for (const key of ['modelExit', 'mobileModelExit', 'sfwMode']) {
+    for (const key of ['modelExit', 'flashGlasses', 'sfwMode']) {
       expect(definition.settings.find(setting => setting.key === key)?.visibleWhen, key).toEqual({ key: 'artwork', values: [true] })
     }
     dispose()

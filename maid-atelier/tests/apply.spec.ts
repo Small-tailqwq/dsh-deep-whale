@@ -2607,9 +2607,6 @@ describe('Maid Atelier skin apply', () => {
     expect(CSS).toMatch(
       /html\[data-dsh-whale-maid-workspace-font='system'\][\s\S]*?--maid-workspace-font: var\(--dsw-font-family, system-ui, sans-serif\)/,
     )
-    expect(CSS).toMatch(
-      /html\[data-dsh-whale-maid-workspace-font='conversation'\]\[data-dsh-whale-maid-font='system'\][\s\S]*?--maid-workspace-font: var\(--dsw-font-family, system-ui, sans-serif\)/,
-    )
   })
 
   it('retires the sidebar stacking context while the settings dialog is open', () => {
