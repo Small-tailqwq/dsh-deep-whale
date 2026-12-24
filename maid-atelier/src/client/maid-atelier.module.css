@@ -1958,6 +1958,28 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plugin-panel] {
   --dsw-alias-label-caption: #8b9bbd;
 }
 
+/* The host's Statistics view paints no floor of its own: it reads on the
+   column's `--dsw-alias-bg-base`, which is transparent here. Trajectory shares
+   the overlay hook but has no region child, so it keeps its own surfaces. The
+   scrollport carries the floor rather than the table, because the empty state
+   and the narrow layout's step rows have no fill either. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+/* Rows scroll under the sticky header, so it cannot stay translucent. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] > table > thead th {
+  background-color: var(--dsw-alias-bg-overlay);
+}
+
+/* The footer is inset and sits 8px below the scrollport; the shadow extends its
+   floor over both gaps, from the border box, so the view reads as one sheet. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] + div {
+  background-color: var(--dsw-alias-bg-layer-1);
+  box-shadow: 0 0 0 20px var(--dsw-alias-bg-layer-1);
+  clip-path: inset(-8px -20px 0);
+}
+
 /* The `main` seat renders either the conversation (the skin's stage) or a
    global panel page — the plugin manager, a conversation manager, whatever the
    next plugin ships — and both arrive through the one `[data-slot='main']`
