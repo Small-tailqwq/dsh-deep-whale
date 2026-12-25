@@ -4332,6 +4332,28 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-turn-tail] > [data-clock='
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 }
 
+/* The same row under the user's own bubble: clock first, then copy. It keeps the
+   host height, since it holds its space while hidden until hover. */
+body[data-dsh-maid-atelier] [data-clock='start'] {
+  --dsw-alias-label-secondary: #2f4778;
+  --dsw-alias-label-tertiary: #405273;
+  box-sizing: border-box;
+  border: 1px solid rgba(197, 164, 104, 0.42);
+  border-radius: 10px;
+  background: rgba(248, 250, 255, 0.94);
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-clock='start'] {
+  --dsw-alias-label-secondary: #d3ddf2;
+  --dsw-alias-label-tertiary: #b8c5e1;
+  border-color: rgba(211, 180, 119, 0.4);
+  background: rgba(18, 31, 67, 0.94);
+}
+
+body[data-dsh-maid-atelier] [data-clock='start'] > span:first-child {
+  padding-inline: 10px 0;
+}
+
 /* Assistant steps expose a stable flow-kind hook. The three intermediate
    wrappers are the renderer seat, AssistantMarkdown root, and block column.
    Select the MarkdownText root positively: reasoning, images, and other

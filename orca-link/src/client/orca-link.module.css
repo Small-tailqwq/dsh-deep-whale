@@ -693,6 +693,19 @@ body[data-dsh-orca-link]
   padding-inline-start: 26px;
 }
 
+/* The clock and copy row under the user's own bubble takes the same plate. It
+   keeps the host height, since it holds its space while hidden until hover. */
+body[data-dsh-orca-link] [data-clock='start'] {
+  --dsw-alias-label-tertiary: var(--orca-graphite) !important;
+  box-sizing: border-box;
+  border-left: 2px solid var(--orca-line);
+  background: var(--orca-surface-strong);
+}
+
+body[data-dsh-orca-link] [data-clock='start'] > span:first-child {
+  padding-inline: 8px 0;
+}
+
 /* Expanded retry details follow the header as a plain sibling. */
 body[data-dsh-orca-link] [data-retry-row] > [data-open='true'] > [data-disclosure-header] + * {
   margin-top: 4px;
