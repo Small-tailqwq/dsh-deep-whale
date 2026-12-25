@@ -1812,7 +1812,7 @@ window.__ModuleLoader__.load({
 		* the art groups.
 		*
 		* Product icons use the host's semantic symbol IDs. Library-external SVGs
-		* use distinctive drawing fragments from DSH 0.3.0-rc.3 (181d6850adc0).
+		* use distinctive drawing fragments from DSH 0.3.0-rc.4 (22a53e17f6b4).
 		* Unmatched drawings, such as the brand wordmark and hero artwork, keep
 		* their host geometry.
 		*/
@@ -2214,7 +2214,7 @@ window.__ModuleLoader__.load({
 			["wifi-off-outline", "wifi-off"],
 			["window-outline", "window"]
 		]);
-		/** Inline glyph fragments verified against DSH 0.3.0-rc.3 (181d6850adc0).
+		/** Inline glyph fragments verified against DSH 0.3.0-rc.4 (22a53e17f6b4).
 		* Shared contours are keyed by their distinguishing drawing, not the frame.
 		* Full target SVGs, including inline controls, live in tests/fixtures. */
 		const ICON_KEYS = [
