@@ -12,7 +12,7 @@ import { resolve } from 'node:path'
 import { apply } from '../src/client/index.ts'
 
 const CSS = readFileSync(resolve(process.cwd(), 'src/client/maid-atelier.module.css'), 'utf8')
-const TURN_MARK_SELECTOR = "[data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]"
+const TURN_MARK_SELECTOR = "[data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]"
 
 function unpairedFullRoundRules(css: string): string[] {
   const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, ' ')
@@ -253,6 +253,7 @@ describe('Maid Atelier skin apply', () => {
                     </div></div>
                   </nav>
                 </div>
+                <div data-chat-aside=""></div>
                 <div data-chat-following-tail><div class="chat-scroll"><div data-chat-flow></div></div></div>
                 <div><button type="button" aria-label="Return to bottom"></button></div>
               </div>
@@ -271,6 +272,18 @@ describe('Maid Atelier skin apply', () => {
     document.querySelector('[data-chat-following-tail]')!.removeAttribute('data-chat-following-tail')
     expect(document.querySelectorAll(TURN_MARK_SELECTOR)).toHaveLength(3)
     expect(CSS).toContain(TURN_MARK_SELECTOR)
+    // The host preview reads the translucent page-chrome token; the skin must
+    // give it an opaque floor so the transcript cannot show through.
+    const preview = document.createElement('div')
+    preview.setAttribute('role', 'tooltip')
+    document.querySelector('.turn-slot > nav')!.append(preview)
+    const previewSelector = "[data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip']"
+    expect(preview.matches(previewSelector)).toBe(true)
+    for (const [theme, fill] of [['', '#f9fafd'], ['[data-ds-dark-theme]', '#0a1430']] as const) {
+      const start = CSS.indexOf(`body[data-dsh-maid-atelier]${theme} ${previewSelector} {`)
+      expect(start).toBeGreaterThan(-1)
+      expect(CSS.slice(start, CSS.indexOf('}', start))).toContain(`background: ${fill};`)
+    }
     expect(CSS).not.toContain("nav[aria-label='轮次导航']")
     expect(CSS).not.toContain("[aria-label^='跳转到第']")
     expect(CSS).toMatch(

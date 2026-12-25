@@ -6664,36 +6664,47 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] button[class*='toBottom']:active
 
 /* The rail precedes the transcript root; root > scroll > flow stays present
    even when data-chat-following-tail is removed while reading history. */
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
   background: rgba(82, 106, 168, 0.72);
   box-shadow: 0 0 0 1px rgba(248, 246, 240, 0.54);
 }
 
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: var(--maid-gold);
   box-shadow:
     0 0 0 1px var(--maid-porcelain),
     0 0 7px rgba(197, 164, 104, 0.72);
 }
 
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--maid-ink);
   box-shadow:
     0 0 0 1px var(--maid-gold-soft),
     0 0 7px rgba(23, 35, 71, 0.5);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
   background: rgba(142, 165, 218, 0.72);
   box-shadow: 0 0 0 1px rgba(9, 19, 51, 0.9);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before,
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before,
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--maid-gold-soft);
   box-shadow:
     0 0 0 1px var(--maid-porcelain),
     0 0 8px rgba(226, 207, 170, 0.76);
+}
+
+/* The rail preview floats over the transcript, but the host fills it from
+   `--dsw-alias-bg-layer-1`, which this skin keeps translucent for page chrome.
+   Give it an opaque reading floor. */
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip'] {
+  background: #f9fafd;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip'] {
+  background: #0a1430;
 }
 
 @keyframes maidAtelierWidthHandlePulse {
