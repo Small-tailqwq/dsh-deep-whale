@@ -645,6 +645,75 @@ body[data-dsh-orca-link] [data-step-process] > div > button[data-process-activit
   color: var(--orca-ink);
 }
 
+/* Turn status rows: the Turn header, retries, failures, the output-token cap and
+   continuation markers. The host paints them as bare text in faint ink, which
+   the scene's own printed lettering runs through; seat them on the same plate as
+   the process titles. */
+body[data-dsh-orca-link] :is(
+  [data-turn-process],
+  [data-retry-row],
+  [data-generation-continuation],
+  [data-chat-flow-kind='turn-error'],
+  [data-chat-flow-kind='turn-max-tokens']
+) {
+  --dsw-alias-label-tertiary: var(--orca-graphite) !important;
+}
+
+body[data-dsh-orca-link] :is(
+  [data-turn-process] > span,
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row],
+  [data-generation-continuation],
+  [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'] > :is(div, code),
+  [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'] > div
+) {
+  padding-inline: 8px;
+  border-left: 2px solid var(--orca-line);
+  background: var(--orca-surface-strong);
+}
+
+body[data-dsh-orca-link] :is(
+  [data-generation-continuation],
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row]
+) {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* The host stretches this row so its error code sits at the far edge. The copy
+   and the code each take their own plate and the gap between them stays clear.
+   The copy's plate reaches back under the state dot, which stacks above it. */
+body[data-dsh-orca-link]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] {
+  isolation: isolate;
+  padding-inline-start: 10px;
+}
+
+body[data-dsh-orca-link]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > :first-child {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-dsh-orca-link]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > div {
+  justify-self: start;
+  margin-inline-start: -28px;
+  padding-inline-start: 26px;
+}
+
+/* Expanded retry details follow the header as a plain sibling. */
+body[data-dsh-orca-link] [data-retry-row] > [data-open='true'] > [data-disclosure-header] + * {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--orca-line);
+  background: var(--orca-surface-strong);
+}
+
 body[data-dsh-orca-link] [data-slot='settings.launcher'] button[data-collapsed][aria-haspopup='menu'] {
   border: 1px solid var(--orca-line);
   background: var(--orca-surface-strong);
