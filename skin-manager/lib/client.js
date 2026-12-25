@@ -42,6 +42,23 @@ window.__ModuleLoader__.load({
 			outside: "visible",
 			ranges: []
 		};
+		/** Periods a schedule starts with, so switching it on takes effect right away. */
+		const STARTER_RANGES = [{
+			start: "09:00",
+			end: "12:00"
+		}, {
+			start: "14:00",
+			end: "17:00"
+		}];
+		/** Flip a schedule; one without periods gets the starter periods when switched on. */
+		function toggleVisibilitySchedule(value, enabled) {
+			const ranges = enabled && value.ranges.length === 0 ? STARTER_RANGES.map((range) => ({ ...range })) : value.ranges;
+			return {
+				...value,
+				enabled,
+				ranges
+			};
+		}
 		function normalizeTimeRange(value) {
 			if (typeof value !== "object" || value === null) return null;
 			const { start, end } = value;
@@ -171,13 +188,16 @@ window.__ModuleLoader__.load({
 			return normalizeVisibilitySchedule(value, setting.defaultValue);
 		}
 		function settingSourceValue(setting, source) {
-			if (Object.hasOwn(source, setting.key)) return source[setting.key];
-			const legacy = setting.legacyValue;
-			if (legacy === void 0) return void 0;
-			const legacyValue = source[legacy.key];
-			if (typeof legacyValue !== "boolean" && typeof legacyValue !== "string" && typeof legacyValue !== "number") return;
-			const key = String(legacyValue);
-			return Object.hasOwn(legacy.map, key) ? legacy.map[key] : void 0;
+			const own = Object.hasOwn(source, setting.key) ? source[setting.key] : void 0;
+			const retired = setting.type === "select" && !setting.options.some((option) => option.value === own);
+			if (Object.hasOwn(source, setting.key) && !retired) return own;
+			for (const legacy of [setting.legacyValue ?? []].flat()) {
+				const legacyValue = source[legacy.key];
+				if (typeof legacyValue !== "boolean" && typeof legacyValue !== "string" && typeof legacyValue !== "number") continue;
+				const key = String(legacyValue);
+				if (Object.hasOwn(legacy.map, key)) return legacy.map[key];
+			}
+			return own;
 		}
 		function normalizeSkinValues(definition, value) {
 			const source = object(value);
@@ -1406,10 +1426,7 @@ window.__ModuleLoader__.load({
 					checked: value.enabled,
 					label: settingLabel(setting, lang),
 					description: description ?? settingDescription(setting, lang),
-					onChange: (enabled) => onChange({
-						...value,
-						enabled
-					})
+					onChange: (enabled) => onChange(toggleVisibilitySchedule(value, enabled))
 				}), value.enabled && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 					className: skin_manager_module_css_default.children,
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("label", {
