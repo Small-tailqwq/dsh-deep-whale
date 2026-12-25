@@ -1,3 +1,4 @@
+import { findTurnRail } from '../../../shared/turn-rail.ts'
 import { hasMutationOutsideTranscript } from './mutation-filter.ts'
 
 const TURN_RAIL_ATTRIBUTE = 'data-orca-turn-rail'
@@ -18,7 +19,7 @@ export function installOrcaTurnRailMark(body: HTMLElement): () => void {
     const next = new Set<Element>()
     for (const flow of body.querySelectorAll("[data-phase='active'] [data-chat-flow]")) {
       const root = flow.closest("[data-phase='active']")
-      const rail = flow.parentElement?.parentElement?.previousElementSibling ?? null
+      const rail = findTurnRail(flow)
       if (root && rail && root.contains(rail)) next.add(rail)
     }
     for (const [el, original] of originals) {

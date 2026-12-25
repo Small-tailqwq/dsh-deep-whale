@@ -3951,6 +3951,19 @@ body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] [data-orca-tu
     0 0 7px color-mix(in srgb, var(--orca-cyan) 76%, transparent);
 }
 
+/* The rail preview floats over the transcript, but the host fills it from
+   `--dsw-alias-bg-layer-1`, which this skin keeps translucent for page chrome.
+   Give it an opaque reading floor, and lift the response excerpt off the
+   caption ink, which is too faint for body text on that floor. */
+body[data-dsh-orca-link] [data-phase='active'] [data-orca-turn-rail] > nav > [role='tooltip'] {
+  --dsw-alias-label-caption: var(--dsw-alias-label-secondary);
+  background: #fbf7ef;
+}
+
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] [data-orca-turn-rail] > nav > [role='tooltip'] {
+  background: #0f151f;
+}
+
 @keyframes orcaLinkWidthHandleSignal {
   0%,
   100% {

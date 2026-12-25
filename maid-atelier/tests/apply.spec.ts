@@ -255,6 +255,7 @@ describe('Maid Atelier skin apply', () => {
                     </div></div>
                   </nav>
                 </div>
+                <div data-chat-aside=""></div>
                 <div data-chat-following-tail><div class="chat-scroll"><div data-chat-flow></div></div></div>
                 <div><button type="button" aria-label="Return to bottom"></button></div>
               </div>
@@ -275,6 +276,19 @@ describe('Maid Atelier skin apply', () => {
     document.querySelector('[data-chat-following-tail]')!.removeAttribute('data-chat-following-tail')
     expect(rail.hasAttribute('data-maid-turn-rail')).toBe(true)
     expect(CSS).toContain("[data-phase='active'] [data-maid-turn-rail] > nav button[type='button'][aria-label]")
+    // The host preview reads the translucent page-chrome token; the skin must
+    // give it an opaque floor so the transcript cannot show through.
+    expect(document.querySelector('[data-chat-aside]')!.hasAttribute('data-maid-turn-rail')).toBe(false)
+    const preview = document.createElement('div')
+    preview.setAttribute('role', 'tooltip')
+    document.querySelector('.turn-slot > nav')!.append(preview)
+    const previewSelector = "[data-phase='active'] [data-maid-turn-rail] > nav > [role='tooltip']"
+    expect(preview.matches(previewSelector)).toBe(true)
+    for (const [theme, fill] of [['', '#f9fafd'], ['[data-ds-dark-theme]', '#0a1430']] as const) {
+      const start = CSS.indexOf(`body[data-dsh-maid-atelier]${theme} ${previewSelector} {`)
+      expect(start).toBeGreaterThan(-1)
+      expect(CSS.slice(start, CSS.indexOf('}', start))).toContain(`background: ${fill};`)
+    }
     expect(CSS).not.toContain(TURN_MARK_SELECTOR)
     expect(CSS).not.toContain("nav[aria-label='轮次导航']")
     expect(CSS).not.toContain("[aria-label^='跳转到第']")

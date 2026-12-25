@@ -6489,6 +6489,17 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] [data-maid
     0 0 8px rgba(226, 207, 170, 0.76);
 }
 
+/* The rail preview floats over the transcript, but the host fills it from
+   `--dsw-alias-bg-layer-1`, which this skin keeps translucent for page chrome.
+   Give it the same opaque reading floor as the changed-files preview. */
+body[data-dsh-maid-atelier] [data-phase='active'] [data-maid-turn-rail] > nav > [role='tooltip'] {
+  background: #f9fafd;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] [data-maid-turn-rail] > nav > [role='tooltip'] {
+  background: #0a1430;
+}
+
 @keyframes maidAtelierWidthHandlePulse {
   0%,
   100% {

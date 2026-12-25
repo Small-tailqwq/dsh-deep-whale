@@ -6,6 +6,7 @@
  */
 import { createElement, type ReactNode } from 'react'
 import { installPanelPageState, type PanelContext } from '../../../shared/panel-page-state.ts'
+import { findTurnRail } from '../../../shared/turn-rail.ts'
 import { HEADLINE_SLOT, INPUT_OVERLAY_SLOT, type SkinSlots } from '../../../shared/skin-slots.mts'
 import {
   MAID_ATELIER_BOW_CLEAN,
@@ -1103,11 +1104,8 @@ export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
     }
     const nextRails = new Set<Element>()
     for (const flow of document.querySelectorAll("[data-phase='active'] [data-chat-flow]")) {
-      const parent = flow.parentElement?.parentElement
-      const prev = parent?.previousElementSibling ?? null
-      if (prev !== null && prev.closest("[data-phase='active']") !== null) {
-        nextRails.add(prev)
-      }
+      const rail = findTurnRail(flow)
+      if (rail !== null && rail.closest("[data-phase='active']") !== null) nextRails.add(rail)
     }
     for (const el of document.querySelectorAll(`[${TURN_RAIL_FLAG}]`)) {
       if (!nextRails.has(el)) el.removeAttribute(TURN_RAIL_FLAG)
