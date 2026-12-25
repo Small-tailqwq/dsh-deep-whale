@@ -4,7 +4,7 @@ A DeepSeek Harness (DSH) plugin for switching between installed skins and tuning
 
 ![皮肤管理器功能预览](https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/skin-manager/docs/preview.zh.svg)
 
-当前适配官方 `dsh-v0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
+当前适配官方 `dsh-v0.3.0-rc.4`（`22a53e17f6b4c38096bfa655da76c46f2f9887b3`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
 
 `skin-manager` 是常驻的通用皮肤管理模块。它在 DSH 设置页注册“皮肤管理”一级页面，并提供：
 
