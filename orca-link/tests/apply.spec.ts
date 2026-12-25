@@ -173,6 +173,7 @@ describe('Orca Link skin apply', () => {
               </div></div>
             </nav>
           </div>
+          <div data-chat-aside=""></div>
           <div data-chat-following-tail><div class="chat-scroll"><div data-chat-flow></div></div></div>
           <div><button type="button" aria-label="Return to bottom"></button></div>
         </div>
@@ -184,6 +185,19 @@ describe('Orca Link skin apply', () => {
     document.querySelector('[data-chat-following-tail]')!.removeAttribute('data-chat-following-tail')
     expect(document.querySelectorAll(TURN_MARK_SELECTOR)).toHaveLength(3)
     expect(CSS).toContain(TURN_MARK_SELECTOR)
+    // The host preview reads the translucent page-chrome token; the skin must
+    // give it an opaque floor so the transcript cannot show through.
+    expect(document.querySelector('[data-chat-aside]')!.hasAttribute('data-orca-turn-rail')).toBe(false)
+    const preview = document.createElement('div')
+    preview.setAttribute('role', 'tooltip')
+    document.querySelector('.turn-slot > nav')!.append(preview)
+    const previewSelector = "[data-phase='active'] [data-orca-turn-rail] > nav > [role='tooltip']"
+    expect(preview.matches(previewSelector)).toBe(true)
+    for (const [theme, fill] of [['', '#fbf7ef'], ['[data-ds-dark-theme]', '#0f151f']] as const) {
+      const start = CSS.indexOf(`body[data-dsh-orca-link]${theme} ${previewSelector} {`)
+      expect(start).toBeGreaterThan(-1)
+      expect(CSS.slice(start, CSS.indexOf('}', start))).toContain(`background: ${fill};`)
+    }
     expect(CSS).not.toContain(':has(+ * > * > [data-chat-flow])')
     expect(CSS).not.toContain("nav[aria-label='轮次导航']")
     expect(CSS).not.toContain("[aria-label^='跳转到第']")
