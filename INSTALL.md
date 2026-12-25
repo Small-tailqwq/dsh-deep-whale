@@ -1,6 +1,6 @@
 # Install dsh-deep-whale
 
-For official DSH, choose the desktop or CLI Web steps below. These skins target 0.3.0-rc.2 through stable 0.3.0. For other host versions, choose a compatible skin release. If you use dsh-web (`@linxin666/dsh-web-all`), use its built-in skin center.
+For official DSH, choose the desktop or CLI Web steps below. The `0.3.0-rc.2` packages below target DSH 0.3.0-rc.2 through stable 0.3.0. On the DSH 0.4 preview, follow the same steps with `0.4.0-alpha.1` as the version for the manager and every skin; those skins target DSH 0.4.0-alpha.1 through stable 0.4.0. For other host versions, choose a compatible skin release. If you use dsh-web (`@linxin666/dsh-web-all`), use its built-in skin center.
 
 **One skin** can run on its own. The manager adds customization, version compatibility approval and switching. **For multiple skins, install the manager first** and keep it enabled so only one skin runs at a time.
 

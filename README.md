@@ -32,6 +32,15 @@
 
 ## 安装
 
+> [!IMPORTANT]
+> **DSH 0.4 预览版**请装下面的 `0.4.0-alpha.1`，安装步骤不变，只换版本号；管理器和皮肤要一起换。这一版的皮肤不支持 DSH 0.3，0.3 用户继续用后文的 `0.3.0-rc.2`。
+>
+> ```text
+> @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1
+> @smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1
+> @smalltailqwq/dsh-client-ui-skin-orca-link@0.4.0-alpha.1
+> ```
+
 > [!NOTE]
 > 如果你用的是 dsh-web（装过 `@linxin666/dsh-web-all`），请直接在 dsh-web 自带的皮肤中心里安装 `maid-atelier` 和 `orca-link`，不要再运行下面的命令。两边的皮肤是分别适配的，装在同一个 profile 里会让界面显示错乱。
 
@@ -136,7 +145,7 @@ dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-man
 
 **升级 DSH 后皮肤不见了**
 
-每套皮肤声明支持的 DSH 版本范围（当前支持 0.3.0-rc.2 至 0.3.0 正式版）。DSH 升级到更新的版本而皮肤还没跟上时，DSH 会自动停用皮肤、恢复官方界面，免得皮肤把输入框之类的控件挡住。
+每套皮肤声明支持的 DSH 版本范围（皮肤 `0.3.0-rc.2` 支持 DSH 0.3.0-rc.2 至 0.3.0 正式版，皮肤 `0.4.0-alpha.1` 支持 DSH 0.4.0-alpha.1 至 0.4.0 正式版）。DSH 升级到更新的版本而皮肤还没跟上时，DSH 会自动停用皮肤、恢复官方界面，免得皮肤把输入框之类的控件挡住。
 
 先按上面的更新说明更新皮肤。如果还没有新版，又想先用着旧皮肤，可以打开「设置 → 皮肤管理」：被停用的皮肤会显示「未声明支持当前的 DSH x.y.z，已被自动停用」，点「切换」并确认即可。这个放行只针对当前的皮肤版本和 DSH 版本，任意一方升级后会重新检查；用得不顺手随时切回「官方默认」。
 

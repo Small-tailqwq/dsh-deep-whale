@@ -32,6 +32,15 @@ Click an image for the full size.
 
 ## Installation
 
+> [!IMPORTANT]
+> **On the DSH 0.4 preview**, install the `0.4.0-alpha.1` packages below. The steps are the same, only the version changes; update the manager together with the skins. These skins do not support DSH 0.3, so stay on `0.3.0-rc.2` as shown later if you use 0.3.
+>
+> ```text
+> @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1
+> @smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1
+> @smalltailqwq/dsh-client-ui-skin-orca-link@0.4.0-alpha.1
+> ```
+
 > [!NOTE]
 > If you use dsh-web (you installed `@linxin666/dsh-web-all`), install `maid-atelier` and `orca-link` from dsh-web's own skin center instead of running the commands below. The two distributions are adapted separately, and mixing them in one profile breaks the layout.
 
@@ -136,7 +145,7 @@ Refresh the page afterwards; no DSH restart is needed.
 
 **The skin disappeared after upgrading DSH**
 
-Each skin declares its supported DSH version range (currently 0.3.0-rc.2 through the stable 0.3.0 release). When DSH moves ahead of a skin, DSH disables the skin and falls back to the official UI, so an outdated skin can't hide controls such as the input box.
+Each skin declares its supported DSH version range (skins `0.3.0-rc.2` cover DSH 0.3.0-rc.2 through stable 0.3.0; skins `0.4.0-alpha.1` cover DSH 0.4.0-alpha.1 through stable 0.4.0). When DSH moves ahead of a skin, DSH disables the skin and falls back to the official UI, so an outdated skin can't hide controls such as the input box.
 
 Update the skins first. If no update is out yet and you'd like to keep using the old skin, open **Settings → Skins**: the disabled skin shows “Not declared for DSH x.y.z; disabled automatically”. Click **Switch** and confirm. This approval covers only the current skin version and DSH version and is checked again when either changes; you can switch back to **Official Default** at any time.
 

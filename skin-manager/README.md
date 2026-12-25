@@ -4,7 +4,7 @@ A DeepSeek Harness (DSH) plugin for switching between installed skins and tuning
 
 ![皮肤管理器功能预览](https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/skin-manager/docs/preview.zh.svg)
 
-当前适配官方 `dsh-v0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
+当前适配官方 `dsh-v0.4.0-alpha.1`（`e018ed8b99eca2bef24dcd5299146e4e9ab002c4`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
 
 `skin-manager` 是常驻的通用皮肤管理模块。它在 DSH 设置页注册“皮肤管理”一级页面，并提供：
 
@@ -26,10 +26,10 @@ A DeepSeek Harness (DSH) plugin for switching between installed skins and tuning
 与皮肤一起，从 npm 安装：
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.4.0-alpha.1'
 ```
 
-两款皮肤支持 DSH 0.3.0-rc.2 至 0.3.0 正式版，已在 0.3.0-rc.3 上验证。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
+两款皮肤支持 DSH 0.4.0-alpha.1 至 0.4.0 正式版，已在 0.4.0-alpha.1 上验证。DSH 0.3 请安装 `0.3.0-rc.2`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
 
 首次安装后重启一次 DSH；首次重启时管理器兜底检测到两套及以上皮肤同时启用会原子回退官方默认，之后在“设置 → 皮肤管理”切换。本地开发时对 skin-manager 与皮肤目录分别以绝对路径 link，不要与 npm 安装混跑（同一包名，后 add 覆盖）。
 

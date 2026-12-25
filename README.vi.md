@@ -32,6 +32,15 @@ Nhấp vào ảnh để xem kích thước đầy đủ.
 
 ## Cài đặt
 
+> [!IMPORTANT]
+> **Nếu dùng bản xem trước DSH 0.4**, hãy cài các gói `0.4.0-alpha.1` dưới đây. Các bước không đổi, chỉ thay số phiên bản; cập nhật trình quản lý cùng lúc với giao diện. Các giao diện này không hỗ trợ DSH 0.3, nên người dùng 0.3 tiếp tục dùng `0.3.0-rc.2` như bên dưới.
+>
+> ```text
+> @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1
+> @smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1
+> @smalltailqwq/dsh-client-ui-skin-orca-link@0.4.0-alpha.1
+> ```
+
 > [!NOTE]
 > Nếu bạn dùng dsh-web (đã cài `@linxin666/dsh-web-all`), hãy cài `maid-atelier` và `orca-link` từ trung tâm giao diện của chính dsh-web, đừng chạy các lệnh bên dưới. Hai bản được điều chỉnh riêng, cài lẫn vào cùng một profile sẽ làm giao diện hiển thị sai.
 
@@ -136,7 +145,7 @@ Cập nhật xong chỉ cần tải lại trang, không cần khởi động l�
 
 **Giao diện biến mất sau khi nâng cấp DSH**
 
-Mỗi giao diện khai báo phạm vi phiên bản DSH hỗ trợ (hiện từ 0.3.0-rc.2 đến bản chính thức 0.3.0). Khi DSH mới hơn giao diện, DSH sẽ tự tắt giao diện và trở về giao diện chính thức, tránh việc giao diện cũ che mất các điều khiển như ô nhập.
+Mỗi giao diện khai báo phạm vi phiên bản DSH hỗ trợ (giao diện `0.3.0-rc.2` hỗ trợ DSH từ 0.3.0-rc.2 đến bản chính thức 0.3.0; giao diện `0.4.0-alpha.1` hỗ trợ DSH từ 0.4.0-alpha.1 đến bản chính thức 0.4.0). Khi DSH mới hơn giao diện, DSH sẽ tự tắt giao diện và trở về giao diện chính thức, tránh việc giao diện cũ che mất các điều khiển như ô nhập.
 
 Hãy cập nhật giao diện trước. Nếu chưa có bản mới mà vẫn muốn dùng tạm bản cũ, mở «Cài đặt → Quản lý giao diện»: giao diện bị tắt sẽ được ghi chú là chưa khai báo hỗ trợ phiên bản DSH hiện tại. Nhấn «Chuyển» và xác nhận. Việc cho phép này chỉ áp dụng cho phiên bản giao diện và phiên bản DSH hiện tại, sẽ được kiểm tra lại khi một trong hai thay đổi; bạn có thể quay về «Mặc định chính thức» bất cứ lúc nào.
 
