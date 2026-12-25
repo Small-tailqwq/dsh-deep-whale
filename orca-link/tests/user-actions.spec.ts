@@ -12,10 +12,13 @@ const declarationsFor = (element: Element): string => rules
   .map(rule => rule.body)
   .join('\n')
 
-// MessageIconActions of DSH 0.4.0-alpha.1 under a user bubble.
-it('plates the clock and copy row under the user bubble', () => {
+// MessageIconActions of DSH 0.4.0-alpha.1, under a user bubble and at a Turn's tail.
+it.each([
+  ['user bubble', '<div data-chat-flow-kind="user"><div data-clock="start"><span>19:02</span><button></button></div></div>'],
+  ['assistant reply', '<div data-turn-tail="1"><div data-clock="end"><button></button><span><span>19:02</span></span></div></div>'],
+])('plates the clock and action row under the %s', (_owner, markup) => {
   document.body.setAttribute('data-dsh-orca-link', '')
-  document.body.innerHTML = '<div data-chat-flow><div data-chat-flow-kind="user"><div data-clock="start"><span>19:02</span><button></button></div></div></div>'
+  document.body.innerHTML = `<div data-chat-flow>${markup}</div>`
   const row = declarationsFor(document.querySelector('[data-clock]')!)
   expect(row).toContain('background: var(--orca-surface-strong)')
   expect(row).toContain('--dsw-alias-label-tertiary: var(--orca-graphite)')
