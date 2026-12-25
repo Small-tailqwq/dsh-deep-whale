@@ -33,10 +33,10 @@ DSH 的女仆工坊皮肤：两位鲸鱼娘女仆站在对话区两侧，配深�
 推荐连同皮肤管理器一起，从 npm 安装：
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest'
 ```
 
-支持 DSH 0.4.0-alpha.1 至 0.4.0 正式版，已在 0.4.0-alpha.1 上验证。DSH 0.3 请安装 `0.3.0-rc.2`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
+`@latest` 适用于 DSH 0.3 系列；DSH 0.4 预览版请把命令里的 `@latest` 都换成 `@next`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
 
 首次安装后重启一次 DSH，然后在「设置 → 皮肤管理」中选择「深海女仆工坊」。之后切换皮肤不用再重启。
 

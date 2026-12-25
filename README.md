@@ -33,13 +33,14 @@
 ## 安装
 
 > [!IMPORTANT]
-> **DSH 0.4 预览版**请装下面的 `0.4.0-alpha.1`，安装步骤不变，只换版本号；管理器和皮肤要一起换。这一版的皮肤不支持 DSH 0.3，0.3 用户继续用后文的 `0.3.0-rc.2`。
+> 皮肤分两条线，各对应一个 npm 标签和一个仓库分支。按你的 DSH 版本选，管理器和皮肤要用同一条线：
 >
-> ```text
-> @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1
-> @smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1
-> @smalltailqwq/dsh-client-ui-skin-orca-link@0.4.0-alpha.1
-> ```
+> | npm 标签 | GitHub 分支 | 适用的 DSH |
+> |---|---|---|
+> | `latest` | `main` | 0.3 系列 |
+> | `next` | `dev` | 0.4 预览版 |
+>
+> 下面的安装方法以 `latest` 和 `main` 为例；用 0.4 预览版时，把 `@latest` 换成 `@next`，`#main` 换成 `#dev`。
 
 > [!NOTE]
 > 如果你用的是 dsh-web（装过 `@linxin666/dsh-web-all`），请直接在 dsh-web 自带的皮肤中心里安装 `maid-atelier` 和 `orca-link`，不要再运行下面的命令。两边的皮肤是分别适配的，装在同一个 profile 里会让界面显示错乱。
@@ -50,9 +51,9 @@
 
    | 插件 | npm 包名 |
    |---|---|
-   | [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2` |
-   | [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2` |
-   | [皮肤管理器](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2` |
+   | [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest` |
+   | [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@latest` |
+   | [皮肤管理器](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest` |
 
 2. **只装一套皮肤**时，管理器可选；不装就无法使用配置面板、图形化版本兼容放行和自动多皮肤互斥管理。**同时装多套皮肤必须安装并保持管理器启用**，否则皮肤同时启用会让界面错乱。管理器一旦安装，即使只用一套皮肤也应保持启用。安装完成后按提示启用插件，然后**重启一次 DSH**。
 3. 如果安装了皮肤管理器，重启后打开「设置 → 皮肤管理」。首次启动若仍显示官方界面，到这里选择要启用的皮肤即可。
@@ -65,7 +66,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-请带上版本号。不写版本号时，DSH 内置的 pnpm 默认只选发布满 24 小时的版本，可能装到旧版；GitHub 来源没有这个限制。
+DSH 内置的 pnpm 默认跳过发布不满 24 小时的版本，这时按标签安装可能装到旧版。想马上用新版，就把标签换成 npm 页面上的完整版本号；GitHub 来源没有这个限制。
 
 桌面版通过应用管理自己的 `desktop` profile，不需要先配置 `dsh` 命令。下面的 `web` 命令不会给桌面版安装皮肤。
 
@@ -87,12 +88,12 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 
 ```sh
 # Linux / macOS / WSL
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
 ```powershell
 # PowerShell
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
 **从 GitHub 安装**
@@ -119,10 +120,10 @@ dsh plugin --profile web add 'github:Small-tailqwq/dsh-deep-whale#main&path:/ski
 
 **在插件页更新（桌面版、Web 版通用）：**从 npm 安装的皮肤，在侧栏「插件」里打开它的详情，展开「版本」，勾选「显示预发布版本」，再点目标版本的「更新到」。DSH 不会主动提示预发布版的更新。也可以卸载后按上面的步骤重新安装，完成后重启 DSH。
 
-**npm 来源，用命令行：**把上面安装命令里的版本号换成新版本，重新运行即可。版本号见各包的 npm 页面，例如：
+**npm 来源，用命令行：**重新运行上面的安装命令，会装上对应标签的新版本，例如：
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
 预发布版安装后会固定在该版本，`dsh plugin update` 不会升级它。
@@ -145,7 +146,7 @@ dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-man
 
 **升级 DSH 后皮肤不见了**
 
-每套皮肤声明支持的 DSH 版本范围（皮肤 `0.3.0-rc.2` 支持 DSH 0.3.0-rc.2 至 0.3.0 正式版，皮肤 `0.4.0-alpha.1` 支持 DSH 0.4.0-alpha.1 至 0.4.0 正式版）。DSH 升级到更新的版本而皮肤还没跟上时，DSH 会自动停用皮肤、恢复官方界面，免得皮肤把输入框之类的控件挡住。
+每套皮肤声明支持的 DSH 版本范围。DSH 升级到更新的版本而皮肤还没跟上时，DSH 会自动停用皮肤、恢复官方界面，免得皮肤把输入框之类的控件挡住。
 
 先按上面的更新说明更新皮肤。如果还没有新版，又想先用着旧皮肤，可以打开「设置 → 皮肤管理」：被停用的皮肤会显示「未声明支持当前的 DSH x.y.z，已被自动停用」，点「切换」并确认即可。这个放行只针对当前的皮肤版本和 DSH 版本，任意一方升级后会重新检查；用得不顺手随时切回「官方默认」。
 

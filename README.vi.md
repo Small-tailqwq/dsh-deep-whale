@@ -33,13 +33,14 @@ Nhấp vào ảnh để xem kích thước đầy đủ.
 ## Cài đặt
 
 > [!IMPORTANT]
-> **Nếu dùng bản xem trước DSH 0.4**, hãy cài các gói `0.4.0-alpha.1` dưới đây. Các bước không đổi, chỉ thay số phiên bản; cập nhật trình quản lý cùng lúc với giao diện. Các giao diện này không hỗ trợ DSH 0.3, nên người dùng 0.3 tiếp tục dùng `0.3.0-rc.2` như bên dưới.
+> Giao diện được phát hành theo hai nhánh, mỗi nhánh có một tag npm và một branch riêng. Hãy chọn theo phiên bản DSH của bạn, và dùng cùng một nhánh cho trình quản lý và giao diện:
 >
-> ```text
-> @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.4.0-alpha.1
-> @smalltailqwq/dsh-client-ui-skin-maid-atelier@0.4.0-alpha.1
-> @smalltailqwq/dsh-client-ui-skin-orca-link@0.4.0-alpha.1
-> ```
+> | Tag npm | Branch GitHub | Phiên bản DSH |
+> |---|---|---|
+> | `latest` | `main` | dòng 0.3 |
+> | `next` | `dev` | bản xem trước 0.4 |
+>
+> Các bước bên dưới dùng `latest` và `main`. Với bản xem trước 0.4, thay `@latest` bằng `@next` và `#main` bằng `#dev`.
 
 > [!NOTE]
 > Nếu bạn dùng dsh-web (đã cài `@linxin666/dsh-web-all`), hãy cài `maid-atelier` và `orca-link` từ trung tâm giao diện của chính dsh-web, đừng chạy các lệnh bên dưới. Hai bản được điều chỉnh riêng, cài lẫn vào cùng một profile sẽ làm giao diện hiển thị sai.
@@ -50,9 +51,9 @@ Nhấp vào ảnh để xem kích thước đầy đủ.
 
    | Plugin | Tên package npm |
    |---|---|
-   | [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2` |
-   | [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2` |
-   | [Trình quản lý giao diện](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2` |
+   | [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest` |
+   | [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@latest` |
+   | [Trình quản lý giao diện](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest` |
 
 2. Nếu chỉ cài **một giao diện**, trình quản lý là tùy chọn; không có nó thì bạn không dùng được bảng tùy chỉnh, chức năng cho phép phiên bản không tương thích qua giao diện đồ họa và quản lý tự động việc loại trừ giữa nhiều giao diện. Nếu cài **nhiều giao diện, bắt buộc phải cài và giữ trình quản lý được bật** để tránh các giao diện chạy cùng lúc và làm rối bố cục. Khi đã cài trình quản lý, hãy giữ nó được bật ngay cả khi chỉ dùng một giao diện. Bật plugin khi được nhắc sau khi cài, rồi **khởi động lại DSH một lần**.
 3. Nếu đã cài trình quản lý giao diện, hãy mở «Cài đặt → Quản lý giao diện» sau khi khởi động lại. Nếu lần khởi động đầu vẫn hiển thị giao diện chính thức, chọn giao diện bạn muốn bật tại đây.
@@ -65,7 +66,7 @@ github:Small-tailqwq/dsh-deep-whale#main&path:/maid-atelier
 github:Small-tailqwq/dsh-deep-whale#main&path:/orca-link
 ```
 
-Hãy ghi kèm số phiên bản. Nếu không, pnpm đi kèm DSH mặc định chỉ chọn các phiên bản npm đã phát hành ít nhất 24 giờ, nên có thể cài phải bản cũ. Nguồn GitHub không có giới hạn này.
+pnpm đi kèm DSH mặc định bỏ qua các phiên bản npm phát hành chưa đủ 24 giờ, nên trong thời gian đó cài theo tag có thể nhận bản cũ. Muốn dùng ngay bản mới, hãy thay tag bằng số phiên bản đầy đủ trên trang npm. Nguồn GitHub không có giới hạn này.
 
 Ứng dụng desktop tự quản lý profile `desktop`; bạn không cần thiết lập lệnh `dsh`. Các lệnh dùng `web` bên dưới không cài giao diện vào ứng dụng desktop.
 
@@ -87,12 +88,12 @@ Nếu không chắc, hãy chọn npm. Chỉ cần sao chép lệnh phù hợp v�
 
 ```sh
 # Linux / macOS / WSL
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
 ```powershell
 # PowerShell
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest'; dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
 **Cài từ GitHub**
@@ -119,10 +120,10 @@ Sau đó **khởi động lại DSH một lần**. Nếu đã cài trình quản
 
 **Từ trang plugin (desktop và Web):** với giao diện cài từ npm, mở nó trong **Plugins**, mở rộng **Versions**, chọn **Show prereleases**, rồi bấm nút cập nhật ở phiên bản cần dùng. DSH không tự thông báo bản cập nhật prerelease. Bạn cũng có thể gỡ giao diện, cài lại theo các bước trên rồi khởi động lại DSH.
 
-**Nguồn npm, bằng dòng lệnh:** chạy lại lệnh cài đặt ở trên với số phiên bản mới (xem trên trang npm của từng package). Ví dụ:
+**Nguồn npm, bằng dòng lệnh:** chạy lại lệnh cài đặt ở trên để nhận bản mới nhất của tag đó. Ví dụ:
 
 ```sh
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
 Bản prerelease được cố định đúng phiên bản đã cài, nên `dsh plugin update` không nâng cấp nó.
@@ -145,7 +146,7 @@ Cập nhật xong chỉ cần tải lại trang, không cần khởi động l�
 
 **Giao diện biến mất sau khi nâng cấp DSH**
 
-Mỗi giao diện khai báo phạm vi phiên bản DSH hỗ trợ (giao diện `0.3.0-rc.2` hỗ trợ DSH từ 0.3.0-rc.2 đến bản chính thức 0.3.0; giao diện `0.4.0-alpha.1` hỗ trợ DSH từ 0.4.0-alpha.1 đến bản chính thức 0.4.0). Khi DSH mới hơn giao diện, DSH sẽ tự tắt giao diện và trở về giao diện chính thức, tránh việc giao diện cũ che mất các điều khiển như ô nhập.
+Mỗi giao diện khai báo phạm vi phiên bản DSH hỗ trợ. Khi DSH mới hơn giao diện, DSH sẽ tự tắt giao diện và trở về giao diện chính thức, tránh việc giao diện cũ che mất các điều khiển như ô nhập.
 
 Hãy cập nhật giao diện trước. Nếu chưa có bản mới mà vẫn muốn dùng tạm bản cũ, mở «Cài đặt → Quản lý giao diện»: giao diện bị tắt sẽ được ghi chú là chưa khai báo hỗ trợ phiên bản DSH hiện tại. Nhấn «Chuyển» và xác nhận. Việc cho phép này chỉ áp dụng cho phiên bản giao diện và phiên bản DSH hiện tại, sẽ được kiểm tra lại khi một trong hai thay đổi; bạn có thể quay về «Mặc định chính thức» bất cứ lúc nào.
 
