@@ -118,6 +118,8 @@ Then **restart DSH once**. If you installed the manager, open **Settings → Ski
 
 ## Updating
 
+Update the skins and the skin manager together. An older manager may not read settings a newer skin has renamed, such as composer visibility, and shows their defaults instead. Updating the manager too brings your earlier choices back, except for settings you have changed since.
+
 **From the plugin page (desktop and Web):** for a skin installed from npm, open it under **Plugins**, expand **Versions**, tick **Show prereleases**, then click the update button on the version you want. DSH does not announce prerelease updates on its own. You can also uninstall the skin, reinstall it with the steps above, and restart DSH.
 
 **npm installs, from the command line:** rerun the install command above to get the newest release on that tag. For example:

@@ -118,6 +118,8 @@ Sau đó **khởi động lại DSH một lần**. Nếu đã cài trình quản
 
 ## Cập nhật
 
+Hãy cập nhật giao diện và trình quản lý giao diện cùng lúc. Trình quản lý cũ có thể không đọc được các thiết lập đã đổi tên trong giao diện mới (ví dụ cách hiển thị ô nhập) và sẽ dùng giá trị mặc định. Sau khi cập nhật cả trình quản lý, các lựa chọn trước đó sẽ trở lại, trừ những thiết lập bạn đã chọn lại.
+
 **Từ trang plugin (desktop và Web):** với giao diện cài từ npm, mở nó trong **Plugins**, mở rộng **Versions**, chọn **Show prereleases**, rồi bấm nút cập nhật ở phiên bản cần dùng. DSH không tự thông báo bản cập nhật prerelease. Bạn cũng có thể gỡ giao diện, cài lại theo các bước trên rồi khởi động lại DSH.
 
 **Nguồn npm, bằng dòng lệnh:** chạy lại lệnh cài đặt ở trên để nhận bản mới nhất của tag đó. Ví dụ:

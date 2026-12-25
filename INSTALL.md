@@ -57,6 +57,8 @@ Restart DSH once after adding packages. With the manager enabled, open **Setting
 
 ## Update
 
+Update the skins and the skin manager together. An older manager may not read settings a newer skin has renamed, such as composer visibility, and shows their defaults instead. Updating the manager too brings your earlier choices back, except for settings you have changed since.
+
 **Plugin page (desktop and Web)** — For npm installs, open the plugin under **Plugins**, expand **Versions**, tick **Show prereleases** and update to the version you want. Alternatively, uninstall the plugin, add it again, enable it and restart DSH.
 
 **CLI Web, npm** — Rerun the `add` commands above to get the newest release on that tag, then refresh the page. Prereleases are pinned to the installed version, so `dsh plugin update` does not upgrade them.
