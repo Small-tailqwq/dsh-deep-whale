@@ -52,9 +52,9 @@ export function installOrcaCustomization(root: HTMLElement = document.documentEl
       'data-dsh-whale-orca-settings-layout',
       state.values.centerSettings === true ? 'centered' : 'docked',
     )
-    projector.set(COMPOSER_SCROLL_HIDE_ATTRIBUTE, state.values.scrollHideComposer === false ? 'off' : 'on')
-    // 与其它声明相反：这个开关默认关闭，所以缺省值不是 'on'。
-    projector.set(COMPOSER_BOTTOM_ONLY_ATTRIBUTE, state.values.composerBottomOnly === true ? 'on' : 'off')
+    const composer = state.values.composerVisibility ?? 'scroll'
+    projector.set(COMPOSER_SCROLL_HIDE_ATTRIBUTE, composer === 'scroll' ? 'on' : 'off')
+    projector.set(COMPOSER_BOTTOM_ONLY_ATTRIBUTE, composer === 'bottom' ? 'on' : 'off')
     projector.set(COMPOSER_HANDLES_ATTRIBUTE, state.values.composerHandles === false ? 'off' : 'on')
     projector.set(HEADLINE_TYPEWRITER_ATTRIBUTE, state.values.headlineTypewriter === false ? 'off' : 'on')
     projector.set(READABILITY_ATTRIBUTE, state.values.readability === true ? 'on' : 'off')
@@ -99,8 +99,8 @@ export function installOrcaCustomization(root: HTMLElement = document.documentEl
         key: 'sfwMode',
         group: 'scene',
         type: 'visibility-schedule',
-        label: '定时隐藏立绘',
-        labelEn: 'Hide the artwork on a schedule',
+        label: '定时隐藏场景',
+        labelEn: 'Hide the scene on a schedule',
         description: '左上角小人一并隐藏。',
         descriptionEn: 'The corner character hides with it.',
         defaultValue: { enabled: false, outside: 'visible', ranges: [] },
@@ -109,10 +109,8 @@ export function installOrcaCustomization(root: HTMLElement = document.documentEl
         key: 'readability',
         group: 'scene',
         type: 'boolean',
-        label: '可读性优化',
-        labelEn: 'Readability',
-        description: '对话时淡化背景立绘。',
-        descriptionEn: 'Fades the artwork behind a conversation.',
+        label: '对话界面淡化背景',
+        labelEn: 'Fade the background in conversations',
         defaultValue: false,
         visibleWhen: { key: 'background', values: [true] },
       },
@@ -145,27 +143,22 @@ export function installOrcaCustomization(root: HTMLElement = document.documentEl
         defaultValue: false,
       },
       {
-        key: 'composerBottomOnly',
+        key: 'composerVisibility',
         group: 'composer',
-        type: 'boolean',
-        label: '只在底部显示',
-        labelEn: 'Only at the bottom',
-        description: '翻看上文时隐藏输入框。',
-        descriptionEn: 'Hide the composer while reading back.',
-        defaultValue: false,
-      },
-      {
-        key: 'scrollHideComposer',
-        group: 'composer',
-        type: 'boolean',
-        label: '上滚时隐藏',
-        labelEn: 'Hide on scroll up',
-        description: '下滚或回到底部时重新显示。',
-        descriptionEn: 'Shows again on scroll down or at the bottom.',
-        defaultValue: true,
-        // Bottom-only already hides the composer whenever the reader leaves the
-        // tail, so the scroll-direction rule has nothing left to decide.
-        disabledWhen: 'composerBottomOnly',
+        type: 'select',
+        label: '显示方式',
+        labelEn: 'Visibility',
+        defaultValue: 'scroll',
+        options: [
+          { value: 'persistent', label: '始终显示', labelEn: 'Always visible' },
+          { value: 'scroll', label: '上滚时隐藏', labelEn: 'Hide on scroll up' },
+          { value: 'bottom', label: '只在底部显示', labelEn: 'Only at the bottom' },
+        ],
+        // These used to be two switches, with bottom-only taking precedence.
+        legacyValue: [
+          { key: 'composerBottomOnly', map: { true: 'bottom' } },
+          { key: 'scrollHideComposer', map: { false: 'persistent', true: 'scroll' } },
+        ],
       },
       {
         key: 'composerHandles',

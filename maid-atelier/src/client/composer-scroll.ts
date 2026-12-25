@@ -2,27 +2,26 @@ import { installComposerEditing } from '../../../shared/composer-editing.ts'
 import { conversationPhaseOf, EMBEDDED_ATTRIBUTE } from './composer-phase.ts'
 
 /**
- * Composer visibility presentation, driven by two skin-manager settings
- * (attributes on <html>, owned by installMaidCustomization):
+ * Composer visibility presentation, driven by the `composerVisibility` setting
+ * (an attribute on <html>, owned by installMaidCustomization):
  *
- * - `composerMode` ('scroll'): scrolling up through the transcript fades the
+ * - 'scroll': scrolling up through the transcript fades the
  *   docked composer out, scrolling back down (or reaching the bottom) fades
  *   it in. Ported from the ORCA LINK approach (see
  *   orca-link/src/client/composer-motion.ts).
- * - `composerBottomOnly`: position instead of direction — the composer is
+ * - 'bottom': position instead of direction — the composer is
  *   shown only while the reader sits at the newest message and disappears
- *   while reading back. Turning it on takes over the 'scroll' mode entirely.
+ *   while reading back.
  *
  * The module only presents a reversible visibility state on the host's
  * stable data hooks; it never submits prompts or creates sessions. When
- * neither switch is on (or the manager has not applied a state yet), every
+ * neither mode is selected (or the manager has not applied a state yet), every
  * listener stays inert and no seat state is touched.
  */
 const SCROLLPORT_SELECTOR = '[data-conversation-scroll]'
 const COMPOSER_SEAT_SELECTOR = '[data-composer-seat]'
 const CHAT_FLOW_SELECTOR = '[data-chat-flow]'
 const MODE_ATTRIBUTE = 'data-maid-composer-mode'
-const BOTTOM_ONLY_ATTRIBUTE = 'data-maid-composer-bottom-only'
 const HIDDEN_ATTRIBUTE = 'data-maid-composer-hidden'
 const INTERACTIVE_ATTRIBUTE = 'data-maid-composer-interactive'
 const NESTED_SCROLL_SURFACE_SELECTOR = [
@@ -75,10 +74,10 @@ function scrollEnabled(doc: Document): boolean {
 
 /** 「输入框置底」只跟随「是否停在最新消息处」，不再跟随滚动方向。 */
 function bottomOnlyEnabled(doc: Document): boolean {
-  return doc.documentElement.getAttribute(BOTTOM_ONLY_ATTRIBUTE) === 'on'
+  return doc.documentElement.getAttribute(MODE_ATTRIBUTE) === 'bottom'
 }
 
-/** 当前生效的显隐模式；置底优先，两者皆无时模块保持惰性。 */
+/** 当前生效的显隐模式；两者皆无时模块保持惰性。 */
 function activeMode(doc: Document): 'bottom' | 'scroll' | null {
   if (bottomOnlyEnabled(doc)) return 'bottom'
   return scrollEnabled(doc) ? 'scroll' : null
@@ -535,8 +534,7 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
   const stateObserver = new MutationObserver((records) => {
     if (!current()) return
     if (!records.some(record => record.type === 'attributes'
-      && (record.attributeName === MODE_ATTRIBUTE || record.attributeName === BOTTOM_ONLY_ATTRIBUTE
-        || record.attributeName === EMBEDDED_ATTRIBUTE))) return
+      && (record.attributeName === MODE_ATTRIBUTE || record.attributeName === EMBEDDED_ATTRIBUTE))) return
     const mode = activeMode(doc)
     // Leaving the embedded scope must release seats it no longer drives.
     if (mode === null || records.some(record => record.attributeName === EMBEDDED_ATTRIBUTE)) clearSeatStates()
@@ -545,7 +543,7 @@ export function installMaidComposerScroll(body: HTMLElement): () => void {
   })
   stateObserver.observe(doc.documentElement, {
     attributes: true,
-    attributeFilter: [MODE_ATTRIBUTE, BOTTOM_ONLY_ATTRIBUTE, EMBEDDED_ATTRIBUTE],
+    attributeFilter: [MODE_ATTRIBUTE, EMBEDDED_ATTRIBUTE],
   })
 
   const structureObserver = new MutationObserver((records) => {

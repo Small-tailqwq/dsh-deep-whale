@@ -4,6 +4,7 @@ import {
   SKIN_CUSTOMIZATION_REGISTER_EVENT,
   type SkinCustomizationRegistration,
 } from '../../skin-manager/src/protocol.ts'
+import { normalizeSkinValues } from '../../skin-manager/src/client/preferences.ts'
 import { installOrcaCustomization } from '../src/client/customization.ts'
 
 afterEach(() => {
@@ -28,8 +29,7 @@ describe('ORCA LINK customization declaration', () => {
       'pricingLight',
       'headlineTypewriter',
       'centerSettings',
-      'composerBottomOnly',
-      'scrollHideComposer',
+      'composerVisibility',
       'composerHandles',
     ])
     definition.apply({
@@ -39,7 +39,7 @@ describe('ORCA LINK customization declaration', () => {
         background: true,
         pricingLight: false,
         centerSettings: true,
-        scrollHideComposer: false,
+        composerVisibility: 'persistent',
         composerHandles: true,
         headlineTypewriter: false,
         readability: true,
@@ -123,9 +123,10 @@ describe('ORCA LINK customization declaration', () => {
     const order = definition.settings.map(setting => groups.indexOf(setting.group ?? ''))
     expect(order.every(index => index >= 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
-    // Bottom-only already hides the composer away from the tail; the scroll
-    // rule is locked while it is on.
-    expect(definition.settings.find(setting => setting.key === 'scrollHideComposer')?.disabledWhen).toBe('composerBottomOnly')
+    const migrated = (input: Record<string, unknown>) => normalizeSkinValues(definition, input).composerVisibility
+    expect(migrated({})).toBe('scroll')
+    expect(migrated({ scrollHideComposer: false })).toBe('persistent')
+    expect(migrated({ scrollHideComposer: false, composerBottomOnly: true })).toBe('bottom')
     expect(definition.settings.find(setting => setting.key === 'mirrorCharacter')?.visibleWhen).toEqual({ key: 'character', values: [true] })
     dispose()
     window.removeEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)

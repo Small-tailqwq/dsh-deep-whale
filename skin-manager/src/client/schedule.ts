@@ -8,6 +8,18 @@ export const DEFAULT_VISIBILITY_SCHEDULE: VisibilitySchedule = {
   ranges: [],
 }
 
+/** Periods a schedule starts with, so switching it on takes effect right away. */
+const STARTER_RANGES: readonly TimeRange[] = [
+  { start: '09:00', end: '12:00' },
+  { start: '14:00', end: '17:00' },
+]
+
+/** Flip a schedule; one without periods gets the starter periods when switched on. */
+export function toggleVisibilitySchedule(value: VisibilitySchedule, enabled: boolean): VisibilitySchedule {
+  const ranges = enabled && value.ranges.length === 0 ? STARTER_RANGES.map(range => ({ ...range })) : value.ranges
+  return { ...value, enabled, ranges }
+}
+
 export function normalizeTimeRange(value: unknown): TimeRange | null {
   if (typeof value !== 'object' || value === null) return null
   const { start, end } = value as Partial<TimeRange>

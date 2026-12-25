@@ -9,6 +9,7 @@ import type {
   VisibilitySchedule,
 } from '../protocol.ts'
 import { layoutSettings, settingLock, settingVisible, SkinCustomizationRegistry, type SettingNode } from './runtime.ts'
+import { toggleVisibilitySchedule } from './schedule.ts'
 import { currentUiLang, definitionTitle, groupLabel, optionLabel, settingDescription, settingLabel, skinManagerCopy, useUiLang } from './locale.ts'
 import { activeSkins, isDesktopShell, waitForSkins } from './switch-settle.ts'
 import { switchDesktopSkin } from './desktop-switch.ts'
@@ -164,7 +165,7 @@ export function ScheduleEditor({ setting, value, description, onChange }: {
         checked={value.enabled}
         label={settingLabel(setting, lang)}
         description={description ?? settingDescription(setting, lang)}
-        onChange={enabled => onChange({ ...value, enabled })}
+        onChange={enabled => onChange(toggleVisibilitySchedule(value, enabled))}
       />
       {value.enabled && (
         <div className={css.children}>

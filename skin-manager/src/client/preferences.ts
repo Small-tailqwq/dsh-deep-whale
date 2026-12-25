@@ -93,15 +93,16 @@ function normalizeSetting(setting: SkinSetting, value: unknown): SkinSettingValu
 }
 
 function settingSourceValue(setting: SkinSetting, source: Record<string, unknown>): unknown {
-  if (Object.hasOwn(source, setting.key)) return source[setting.key]
-  const legacy = setting.legacyValue
-  if (legacy === undefined) return undefined
-  const legacyValue = source[legacy.key]
-  if (typeof legacyValue !== 'boolean' && typeof legacyValue !== 'string' && typeof legacyValue !== 'number') {
-    return undefined
+  const own = Object.hasOwn(source, setting.key) ? source[setting.key] : undefined
+  const retired = setting.type === 'select' && !setting.options.some(option => option.value === own)
+  if (Object.hasOwn(source, setting.key) && !retired) return own
+  for (const legacy of [setting.legacyValue ?? []].flat()) {
+    const legacyValue = source[legacy.key]
+    if (typeof legacyValue !== 'boolean' && typeof legacyValue !== 'string' && typeof legacyValue !== 'number') continue
+    const key = String(legacyValue)
+    if (Object.hasOwn(legacy.map, key)) return legacy.map[key]
   }
-  const key = String(legacyValue)
-  return Object.hasOwn(legacy.map, key) ? legacy.map[key] : undefined
+  return own
 }
 
 export function normalizeSkinValues(

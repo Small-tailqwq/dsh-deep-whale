@@ -5,7 +5,6 @@ import { installMaidComposerScroll } from '../src/client/composer-scroll.ts'
 const SCROLLPORT_HEIGHT = 300
 const SCROLLPORT_CONTENT_HEIGHT = 800
 const SWITCH = 'data-maid-composer-mode'
-const BOTTOM_SWITCH = 'data-maid-composer-bottom-only'
 // Mirrors the module's settle window and max wait for geometry reads.
 const GEOMETRY_SETTLE_MS = 120
 const GEOMETRY_MAX_WAIT_MS = 500
@@ -71,8 +70,7 @@ function mount(mode: string = 'scroll', bottomOnly = false): Fixture {
   phaseBody.append(scrollport)
   root.append(phaseBody)
   document.body.append(root)
-  document.documentElement.setAttribute(SWITCH, mode)
-  if (bottomOnly) document.documentElement.setAttribute(BOTTOM_SWITCH, 'on')
+  document.documentElement.setAttribute(SWITCH, bottomOnly ? 'bottom' : mode)
   return { root, scrollport, seat, input, dispose: installMaidComposerScroll(document.body) }
 }
 
@@ -137,13 +135,11 @@ beforeEach(() => {
   })
   document.body.innerHTML = ''
   document.documentElement.removeAttribute(SWITCH)
-  document.documentElement.removeAttribute(BOTTOM_SWITCH)
 })
 
 afterEach(() => {
   vi.unstubAllGlobals()
   document.documentElement.removeAttribute(SWITCH)
-  document.documentElement.removeAttribute(BOTTOM_SWITCH)
 })
 
 describe('maid composer scroll-intent', () => {
@@ -478,11 +474,11 @@ describe('maid composer bottom-only', () => {
     scrollTo(scrollport, 200)
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
 
-    document.documentElement.setAttribute(BOTTOM_SWITCH, 'on')
+    document.documentElement.setAttribute(SWITCH, 'bottom')
     await nextMicrotask()
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
 
-    document.documentElement.setAttribute(BOTTOM_SWITCH, 'off')
+    document.documentElement.setAttribute(SWITCH, 'persistent')
     await nextMicrotask()
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
     dispose()
@@ -617,7 +613,7 @@ describe('maid composer bottom-only', () => {
       const transcriptObserver = observed.get(scrollport)
       expect(transcriptObserver).toBeDefined()
 
-      document.documentElement.setAttribute(BOTTOM_SWITCH, 'off')
+      document.documentElement.setAttribute(SWITCH, 'persistent')
       await nextMicrotask()
       expect(disconnect.mock.contexts).toContain(transcriptObserver)
       dispose()

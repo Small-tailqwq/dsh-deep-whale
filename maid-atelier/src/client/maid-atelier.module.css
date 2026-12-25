@@ -296,8 +296,11 @@ body[data-dsh-maid-atelier]
   height: 92%;
 }
 
-body[data-dsh-maid-atelier] [data-maid-character='vision'] {
-  opacity: 0;
+/* The glasses layer is the right maid in another outfit, so it swaps in place. */
+html:not([data-dsh-whale-maid-flash-glasses='on'])
+  body[data-dsh-maid-atelier] [data-maid-character='vision'],
+html[data-dsh-whale-maid-flash-glasses='on']
+  body[data-dsh-maid-atelier] [data-maid-character='right'] {
   visibility: hidden;
 }
 
@@ -410,9 +413,8 @@ html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash']
    the chat area without shortening it — the viewport rules further down cannot
    see that — so the client entry measures the room between the two boxes and
    marks the body while they no longer fit. One maid then leaves the way the
-   model-exit rules above already do it, and the model still decides which one:
-   `pro` keeps the left maid, anything else keeps the right/vision one, so no
-   state leaves the stage empty and the two features never contradict. */
+   model-exit rules above already do it: `pro` keeps the left maid, anything else
+   the right/vision one, so no state leaves the stage empty. */
 html[data-dsh-whale-model='pro']
   body[data-dsh-maid-atelier][data-maid-figures-crowded]
   :is([data-maid-character='right'], [data-maid-character='vision']) {
@@ -425,23 +427,6 @@ html:not([data-dsh-whale-model='pro'])
   [data-maid-character='left'] {
   translate: -100vw 0;
   opacity: 0;
-}
-
-/* Flash with the glasses switch on swaps both sides for the glasses layer. The
-   switch itself is declared with `visibleWhen`, so it only exists while one of
-   the artwork-by-model switches is on. */
-html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash'][data-dsh-whale-maid-flash-glasses='on']
-  body[data-dsh-maid-atelier]
-  :is([data-maid-character='left'], [data-maid-character='right']) {
-  opacity: 0;
-  visibility: hidden;
-}
-
-html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash'][data-dsh-whale-maid-flash-glasses='on']
-  body[data-dsh-maid-atelier]
-  [data-maid-character='vision'] {
-  opacity: 1;
-  visibility: visible;
 }
 
 @media (max-width: 700px) {
@@ -457,7 +442,7 @@ html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash'][dat
 
   html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='pro']
     body[data-dsh-maid-atelier] [data-maid-character='left'],
-  html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash']
+  html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash']:not([data-dsh-whale-maid-flash-glasses='on'])
     body[data-dsh-maid-atelier] [data-maid-character='right'],
   html[data-dsh-whale-maid-model-exit='enabled'][data-dsh-whale-model='flash'][data-dsh-whale-maid-flash-glasses='on']
     body[data-dsh-maid-atelier] [data-maid-character='vision'] {
@@ -1945,6 +1930,28 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plugin-panel] {
   --dsw-alias-label-secondary: #bdc9e3;
   --dsw-alias-label-tertiary: #96a6c9;
   --dsw-alias-label-caption: #8b9bbd;
+}
+
+/* The host's Statistics view paints no floor of its own: it reads on the
+   column's `--dsw-alias-bg-base`, which is transparent here. Trajectory shares
+   the overlay hook but has no region child, so it keeps its own surfaces. The
+   scrollport carries the floor rather than the table, because the empty state
+   and the narrow layout's step rows have no fill either. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+/* Rows scroll under the sticky header, so it cannot stay translucent. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] > table > thead th {
+  background-color: var(--dsw-alias-bg-overlay);
+}
+
+/* The footer is inset and sits 8px below the scrollport; the shadow extends its
+   floor over both gaps, from the border box, so the view reads as one sheet. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] + div {
+  background-color: var(--dsw-alias-bg-layer-1);
+  box-shadow: 0 0 0 20px var(--dsw-alias-bg-layer-1);
+  clip-path: inset(-8px -20px 0);
 }
 
 /* The `main` seat renders either the conversation (the skin's stage) or a
@@ -6038,8 +6045,6 @@ body[data-dsh-maid-atelier] [data-skin-chrome='titlebar-brand'] svg {
 
 /* The sidebar font remains independent of conversation typography by default. */
 html[data-dsh-whale-maid-workspace-font='system']
-  body[data-dsh-maid-atelier],
-html[data-dsh-whale-maid-workspace-font='conversation'][data-dsh-whale-maid-font='system']
   body[data-dsh-maid-atelier] {
   --maid-workspace-font: var(--dsw-font-family, system-ui, sans-serif);
 }
