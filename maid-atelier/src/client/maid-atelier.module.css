@@ -4785,6 +4785,111 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   --dsw-alias-label-tertiary: #b8c5e1;
 }
 
+/* Turn status rows: retries, failures, the output-token cap and continuation
+   markers. The host paints them as bare text in the flow, and they report why a
+   Turn stopped, so they read on a denser wash than the tool rows do. */
+body[data-dsh-maid-atelier] :is(
+    [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-generation-continuation],
+    [data-retry-row]
+  ) {
+  --dsw-alias-label-secondary: #2f4778;
+  --dsw-alias-label-tertiary: #405273;
+  --maid-status-wash: rgba(248, 250, 255, 0.76);
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] :is(
+    [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-generation-continuation],
+    [data-retry-row]
+  ) {
+  --dsw-alias-label-secondary: #d3ddf2;
+  --dsw-alias-label-tertiary: #b8c5e1;
+  --maid-status-wash: rgba(10, 20, 48, 0.8);
+}
+
+body[data-dsh-maid-atelier] :is(
+  [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'] > :is(div, code),
+  [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'] > div,
+  [data-generation-continuation],
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row]
+) {
+  padding-inline: 8px;
+  border-radius: 8px;
+  background: var(--maid-status-wash);
+  backdrop-filter: blur(8px) saturate(0.92);
+}
+
+/* The host stretches this row so its error code sits at the far edge. The copy
+   and the code each take their own plate and the gap between them stays clear.
+   The copy's plate reaches back under the state dot, which stacks above it. */
+body[data-dsh-maid-atelier]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] {
+  isolation: isolate;
+  padding-inline-start: 8px;
+}
+
+body[data-dsh-maid-atelier]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > :first-child {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-dsh-maid-atelier]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > div {
+  justify-self: start;
+  margin-inline-start: -26px;
+  padding-inline-start: 26px;
+}
+
+body[data-dsh-maid-atelier] :is(
+  [data-generation-continuation],
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row]
+) {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Expanded retry details follow the header as a plain sibling. */
+body[data-dsh-maid-atelier] [data-retry-row] > [data-open='true'] > [data-disclosure-header] + * {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--maid-status-wash);
+}
+
+/* The Turn header spans the column above a hairline, so only its label takes
+   the wash. The plain-process preference asks for text without one. */
+body[data-dsh-maid-atelier] [data-turn-process] {
+  color: #405273;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-turn-process] {
+  color: #b8c5e1;
+}
+
+body[data-dsh-maid-atelier] [data-turn-process]:not(:disabled):hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+html:not([data-maid-plain-process='on']) body[data-dsh-maid-atelier] [data-turn-process] > span {
+  padding-inline: 8px;
+  border-radius: 8px;
+  background: rgba(248, 250, 255, 0.76);
+  backdrop-filter: blur(8px) saturate(0.92);
+}
+
+html:not([data-maid-plain-process='on']) body[data-dsh-maid-atelier][data-ds-dark-theme] [data-turn-process] > span {
+  background: rgba(10, 20, 48, 0.8);
+}
+
 /* Structured manual and automatic checkpoints bypass CommandStatusRow. */
 body[data-dsh-maid-atelier] button[data-compaction-seq] {
   box-sizing: border-box;
@@ -4907,7 +5012,7 @@ body[data-dsh-maid-atelier]
 /* Direct toolviews share the native disclosure header without a data-variant
    wrapper. Keep their reading strip on the row so accessories and portaled
    actions retain their own positioning. Standalone shell rows have no row.
-   Skill, CUA and retry rows may start with a hidden status span. Follow
+   Skill and CUA rows may start with a hidden status span. Follow
    the disclosure header so the strip never lands on that span or the body.
    A program call (PTC run_code) heads its nested rows with the same bare
    DisclosureRow, open or closed; only that header row takes the strip, so the
@@ -4915,7 +5020,7 @@ body[data-dsh-maid-atelier]
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) :is(
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header] > [data-disclosure-row],
   :is(
-    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-program-call], [data-team-command], [data-subcalls-omitted],
     [data-tool]:not([data-variant], [data-tool='present'])
   ) > * > [data-disclosure-header] > [data-disclosure-row],
   [data-variant='bash']:not(:has([data-disclosure-row])),
@@ -4940,7 +5045,7 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) :is(
 body[data-dsh-maid-atelier][data-ds-dark-theme] :is(
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header] > [data-disclosure-row],
   :is(
-    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-program-call], [data-team-command], [data-subcalls-omitted],
     [data-tool]:not([data-variant], [data-tool='present'])
   ) > * > [data-disclosure-header] > [data-disclosure-row],
   [data-variant='bash']:not(:has([data-disclosure-row])),
