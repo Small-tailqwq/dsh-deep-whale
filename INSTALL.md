@@ -1,6 +1,6 @@
 # Install dsh-deep-whale
 
-For official DSH, choose the desktop or CLI Web steps below. These skins target 0.3.0-rc.2 through stable 0.3.0. For other host versions, choose a compatible skin release. If you use dsh-web (`@linxin666/dsh-web-all`), use its built-in skin center.
+For official DSH, choose the desktop or CLI Web steps below. The skins ship in two lines: npm tag `latest` (GitHub branch `main`) for DSH 0.3, and `next` (branch `dev`) for the DSH 0.4 preview. The steps below use `latest` and `main`; on the 0.4 preview, replace `@latest` with `@next` and `#main` with `#dev`. Use the same line for the manager and every skin. If you use dsh-web (`@linxin666/dsh-web-all`), use its built-in skin center.
 
 **One skin** can run on its own. The manager adds customization, version compatibility approval and switching. **For multiple skins, install the manager first** and keep it enabled so only one skin runs at a time.
 
@@ -10,9 +10,9 @@ Open **Plugins → Add plugin** in the sidebar. Add the packages you want one at
 
 | Plugin | npm package name |
 |---|---|
-| [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2` |
-| [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2` |
-| [Skin Manager](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2` |
+| [maid-atelier](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-maid-atelier) | `@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest` |
+| [orca-link](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-orca-link) | `@smalltailqwq/dsh-client-ui-skin-orca-link@latest` |
+| [Skin Manager](https://www.npmjs.com/package/@smalltailqwq/dsh-client-ui-skin-deep-whale-manager) | `@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest` |
 
 For the latest code from GitHub, paste one of these entries at a time into the same field.
 
@@ -43,9 +43,9 @@ Choose npm or GitHub. Run only the lines for packages you need. If they are alre
 
 ```sh
 # npm
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@0.3.0-rc.2'
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@0.3.0-rc.2'
-dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@0.3.0-rc.2'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest'
+dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 
 # GitHub main
 dsh plugin --profile web add 'github:Small-tailqwq/dsh-deep-whale#main&path:/skin-manager'
@@ -59,7 +59,7 @@ Restart DSH once after adding packages. With the manager enabled, open **Setting
 
 **Plugin page (desktop and Web)** — For npm installs, open the plugin under **Plugins**, expand **Versions**, tick **Show prereleases** and update to the version you want. Alternatively, uninstall the plugin, add it again, enable it and restart DSH.
 
-**CLI Web, npm** — Rerun the `add` commands above with the new version number, then refresh the page. Prereleases are pinned to the installed version, so `dsh plugin update` does not upgrade them.
+**CLI Web, npm** — Rerun the `add` commands above to get the newest release on that tag, then refresh the page. Prereleases are pinned to the installed version, so `dsh plugin update` does not upgrade them.
 
 **CLI Web, GitHub** — Keep only the names of installed packages in this command, then refresh the page.
 
@@ -67,6 +67,6 @@ Restart DSH once after adding packages. With the manager enabled, open **Setting
 dsh plugin --profile web update '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager' '@smalltailqwq/dsh-client-ui-skin-maid-atelier' '@smalltailqwq/dsh-client-ui-skin-orca-link'
 ```
 
-Include the version number when installing from npm. Without one, DSH's bundled pnpm only picks releases at least 24 hours old by default. GitHub installs have no such limit.
+DSH's bundled pnpm skips npm releases less than 24 hours old by default, so a tag may install an older release during that time. To get a new release right away, use its full version number instead of the tag. GitHub installs have no such limit.
 
 See the [README](README.en.md) for local installs, switching, troubleshooting and credits. Artwork is licensed under CC BY-NC-SA 4.0 for noncommercial use.

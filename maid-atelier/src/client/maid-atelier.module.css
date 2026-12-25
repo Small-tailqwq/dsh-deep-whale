@@ -1958,6 +1958,28 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plugin-panel] {
   --dsw-alias-label-caption: #8b9bbd;
 }
 
+/* The host's Statistics view paints no floor of its own: it reads on the
+   column's `--dsw-alias-bg-base`, which is transparent here. Trajectory shares
+   the overlay hook but has no region child, so it keeps its own surfaces. The
+   scrollport carries the floor rather than the table, because the empty state
+   and the narrow layout's step rows have no fill either. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+/* Rows scroll under the sticky header, so it cannot stay translucent. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] > table > thead th {
+  background-color: var(--dsw-alias-bg-overlay);
+}
+
+/* The footer is inset and sits 8px below the scrollport; the shadow extends its
+   floor over both gaps, from the border box, so the view reads as one sheet. */
+body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] + div {
+  background-color: var(--dsw-alias-bg-layer-1);
+  box-shadow: 0 0 0 20px var(--dsw-alias-bg-layer-1);
+  clip-path: inset(-8px -20px 0);
+}
+
 /* The `main` seat renders either the conversation (the skin's stage) or a
    global panel page — the plugin manager, a conversation manager, whatever the
    next plugin ships — and both arrive through the one `[data-slot='main']`
@@ -4342,6 +4364,28 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-turn-tail] > [data-clock='
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 }
 
+/* The same row under the user's own bubble: clock first, then copy. It keeps the
+   host height, since it holds its space while hidden until hover. */
+body[data-dsh-maid-atelier] [data-clock='start'] {
+  --dsw-alias-label-secondary: #2f4778;
+  --dsw-alias-label-tertiary: #405273;
+  box-sizing: border-box;
+  border: 1px solid rgba(197, 164, 104, 0.42);
+  border-radius: 10px;
+  background: rgba(248, 250, 255, 0.94);
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-clock='start'] {
+  --dsw-alias-label-secondary: #d3ddf2;
+  --dsw-alias-label-tertiary: #b8c5e1;
+  border-color: rgba(211, 180, 119, 0.4);
+  background: rgba(18, 31, 67, 0.94);
+}
+
+body[data-dsh-maid-atelier] [data-clock='start'] > span:first-child {
+  padding-inline: 10px 0;
+}
+
 /* Assistant steps expose a stable flow-kind hook. The three intermediate
    wrappers are the renderer seat, AssistantMarkdown root, and block column.
    Select the MarkdownText root positively: reasoning, images, and other
@@ -4791,6 +4835,111 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   --dsw-alias-label-tertiary: #b8c5e1;
 }
 
+/* Turn status rows: retries, failures, the output-token cap and continuation
+   markers. The host paints them as bare text in the flow, and they report why a
+   Turn stopped, so they read on a denser wash than the tool rows do. */
+body[data-dsh-maid-atelier] :is(
+    [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-generation-continuation],
+    [data-retry-row]
+  ) {
+  --dsw-alias-label-secondary: #2f4778;
+  --dsw-alias-label-tertiary: #405273;
+  --maid-status-wash: rgba(248, 250, 255, 0.76);
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] :is(
+    [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'],
+    [data-generation-continuation],
+    [data-retry-row]
+  ) {
+  --dsw-alias-label-secondary: #d3ddf2;
+  --dsw-alias-label-tertiary: #b8c5e1;
+  --maid-status-wash: rgba(10, 20, 48, 0.8);
+}
+
+body[data-dsh-maid-atelier] :is(
+  [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'] > :is(div, code),
+  [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'] > div,
+  [data-generation-continuation],
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row]
+) {
+  padding-inline: 8px;
+  border-radius: 8px;
+  background: var(--maid-status-wash);
+  backdrop-filter: blur(8px) saturate(0.92);
+}
+
+/* The host stretches this row so its error code sits at the far edge. The copy
+   and the code each take their own plate and the gap between them stays clear.
+   The copy's plate reaches back under the state dot, which stacks above it. */
+body[data-dsh-maid-atelier]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] {
+  isolation: isolate;
+  padding-inline-start: 8px;
+}
+
+body[data-dsh-maid-atelier]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > :first-child {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-dsh-maid-atelier]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > div {
+  justify-self: start;
+  margin-inline-start: -26px;
+  padding-inline-start: 26px;
+}
+
+body[data-dsh-maid-atelier] :is(
+  [data-generation-continuation],
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row]
+) {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Expanded retry details follow the header as a plain sibling. */
+body[data-dsh-maid-atelier] [data-retry-row] > [data-open='true'] > [data-disclosure-header] + * {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--maid-status-wash);
+}
+
+/* The Turn header spans the column above a hairline, so only its label takes
+   the wash. The plain-process preference asks for text without one. */
+body[data-dsh-maid-atelier] [data-turn-process] {
+  color: #405273;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-turn-process] {
+  color: #b8c5e1;
+}
+
+body[data-dsh-maid-atelier] [data-turn-process]:not(:disabled):hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+html:not([data-maid-plain-process='on']) body[data-dsh-maid-atelier] [data-turn-process] > span {
+  padding-inline: 8px;
+  border-radius: 8px;
+  background: rgba(248, 250, 255, 0.76);
+  backdrop-filter: blur(8px) saturate(0.92);
+}
+
+html:not([data-maid-plain-process='on']) body[data-dsh-maid-atelier][data-ds-dark-theme] [data-turn-process] > span {
+  background: rgba(10, 20, 48, 0.8);
+}
+
 /* Structured manual and automatic checkpoints bypass CommandStatusRow. */
 body[data-dsh-maid-atelier] button[data-compaction-seq] {
   box-sizing: border-box;
@@ -4947,7 +5096,7 @@ body[data-dsh-maid-atelier]
 /* Direct toolviews share the native disclosure header without a data-variant
    wrapper. Keep their reading strip on the row so accessories and portaled
    actions retain their own positioning. Standalone shell rows have no row.
-   Skill, CUA and retry rows may start with a hidden status span. Follow
+   Skill and CUA rows may start with a hidden status span. Follow
    the disclosure header so the strip never lands on that span or the body.
    A program call (PTC run_code) heads its nested rows with the same bare
    DisclosureRow, open or closed; only that header row takes the strip, so the
@@ -4955,7 +5104,7 @@ body[data-dsh-maid-atelier]
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) :is(
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header] > [data-disclosure-row],
   :is(
-    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-program-call], [data-team-command], [data-subcalls-omitted],
     [data-tool]:not([data-variant], [data-tool='present'])
   ) > * > [data-disclosure-header] > [data-disclosure-row],
   [data-variant='bash']:not(:has([data-disclosure-row])),
@@ -4980,7 +5129,7 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme]) :is(
 body[data-dsh-maid-atelier][data-ds-dark-theme] :is(
   [data-slot='tool.call.toolview'] > * > [data-disclosure-header] > [data-disclosure-row],
   :is(
-    [data-program-call], [data-team-command], [data-retry-row], [data-subcalls-omitted],
+    [data-program-call], [data-team-command], [data-subcalls-omitted],
     [data-tool]:not([data-variant], [data-tool='present'])
   ) > * > [data-disclosure-header] > [data-disclosure-row],
   [data-variant='bash']:not(:has([data-disclosure-row])),
@@ -5138,12 +5287,13 @@ body[data-dsh-maid-atelier] [data-slot='conversation.chat.turnTail']:has(> :not(
   align-self: stretch;
 }
 
-/* Deliveries already paint their own host cards (the changed-files card and
-   the presented file rows), so an outer reading pane would frame them twice
-   and read as a stray white border. Keep the pane for plugin rows that arrive
-   without a surface of their own, such as the cost meter. */
+/* Deliveries paint their own cards. Scope the pane to each filled plugin
+   item so a delivery never removes the cost meter's background. */
 body[data-dsh-maid-atelier]
-  [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)):not(:has([data-changed-files], [data-presented-files-row])) {
+  [data-slot='conversation.chat.turnTail']
+  > [data-slot-item]:not(:empty):not(:has([data-changed-files], [data-presented-files-row])) {
+  display: block !important;
+  min-width: 0;
   margin-top: 4px;
   padding: 0.25em 0.5em;
   border-radius: 10px;
@@ -5160,7 +5310,8 @@ body[data-dsh-maid-atelier]
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-slot='conversation.chat.turnTail']:has(> :not([data-slot-item]:empty)):not(:has([data-changed-files], [data-presented-files-row])) {
+  [data-slot='conversation.chat.turnTail']
+  > [data-slot-item]:not(:empty):not(:has([data-changed-files], [data-presented-files-row])) {
   color: #c7d2e9;
   background: linear-gradient(
     135deg,
@@ -6513,36 +6664,47 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] button[class*='toBottom']:active
 
 /* The rail precedes the transcript root; root > scroll > flow stays present
    even when data-chat-following-tail is removed while reading history. */
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
   background: rgba(82, 106, 168, 0.72);
   box-shadow: 0 0 0 1px rgba(248, 246, 240, 0.54);
 }
 
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: var(--maid-gold);
   box-shadow:
     0 0 0 1px var(--maid-porcelain),
     0 0 7px rgba(197, 164, 104, 0.72);
 }
 
-body[data-dsh-maid-atelier] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--maid-ink);
   box-shadow:
     0 0 0 1px var(--maid-gold-soft),
     0 0 7px rgba(23, 35, 71, 0.5);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
   background: rgba(142, 165, 218, 0.72);
   box-shadow: 0 0 0 1px rgba(9, 19, 51, 0.9);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before,
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before,
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--maid-gold-soft);
   box-shadow:
     0 0 0 1px var(--maid-porcelain),
     0 0 8px rgba(226, 207, 170, 0.76);
+}
+
+/* The rail preview floats over the transcript, but the host fills it from
+   `--dsw-alias-bg-layer-1`, which this skin keeps translucent for page chrome.
+   Give it an opaque reading floor. */
+body[data-dsh-maid-atelier] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip'] {
+  background: #f9fafd;
+}
+
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip'] {
+  background: #0a1430;
 }
 
 @keyframes maidAtelierWidthHandlePulse {

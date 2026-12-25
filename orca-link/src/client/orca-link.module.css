@@ -522,6 +522,28 @@ body[data-dsh-orca-link][data-ds-dark-theme] [data-plugin-bar][data-natural]::be
   background: #0e141e;
 }
 
+/* The host's Statistics view paints no floor of its own: it reads on the
+   column's `--dsw-alias-bg-base`, which is nearly clear here. Trajectory shares
+   the overlay hook but has no region child, so it keeps its own surfaces. The
+   scrollport carries the floor rather than the table, because the empty state
+   and the narrow layout's step rows have no fill either. */
+body[data-dsh-orca-link] [data-conversation-composer-overlay] > [role='region'] {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+/* Rows scroll under the sticky header, so it cannot stay translucent. */
+body[data-dsh-orca-link] [data-conversation-composer-overlay] > [role='region'] > table > thead th {
+  background-color: var(--dsw-alias-bg-overlay);
+}
+
+/* The footer is inset and sits 8px below the scrollport; the shadow extends its
+   floor over both gaps, from the border box, so the view reads as one sheet. */
+body[data-dsh-orca-link] [data-conversation-composer-overlay] > [role='region'] + div {
+  background-color: var(--dsw-alias-bg-layer-1);
+  box-shadow: 0 0 0 20px var(--dsw-alias-bg-layer-1);
+  clip-path: inset(-8px -20px 0);
+}
+
 /* Panel pages read on one frosted sheet. Stock gives the `main` seat the
    column's `--dsw-alias-bg-base` as its floor; this skin makes that token
    nearly transparent so the scene shows through, which left every panel page
@@ -621,6 +643,98 @@ body[data-dsh-orca-link] [data-step-process] > div > button[data-process-activit
 body[data-dsh-orca-link] [data-step-process] > div > button[data-process-activity]:is(:hover, :focus-visible, [aria-expanded='true']) {
   border-left-color: var(--orca-blue);
   color: var(--orca-ink);
+}
+
+/* Turn status rows: the Turn header, retries, failures, the output-token cap and
+   continuation markers. The host paints them as bare text in faint ink, which
+   the scene's own printed lettering runs through; seat them on the same plate as
+   the process titles. */
+body[data-dsh-orca-link] :is(
+  [data-turn-process],
+  [data-retry-row],
+  [data-generation-continuation],
+  [data-chat-flow-kind='turn-error'],
+  [data-chat-flow-kind='turn-max-tokens']
+) {
+  --dsw-alias-label-tertiary: var(--orca-graphite) !important;
+}
+
+body[data-dsh-orca-link] :is(
+  [data-turn-process] > span,
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row],
+  [data-generation-continuation],
+  [data-chat-flow-kind='turn-error'] > [data-slot='conversation.chat.node'] > [role='status'] > :is(div, code),
+  [data-chat-flow-kind='turn-max-tokens'] > [data-slot='conversation.chat.node'] > [role='status'] > div
+) {
+  padding-inline: 8px;
+  border-left: 2px solid var(--orca-line);
+  background: var(--orca-surface-strong);
+}
+
+body[data-dsh-orca-link] :is(
+  [data-generation-continuation],
+  [data-retry-row] > * > [data-disclosure-header] > [data-disclosure-row]
+) {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* The host stretches this row so its error code sits at the far edge. The copy
+   and the code each take their own plate and the gap between them stays clear.
+   The copy's plate reaches back under the state dot, which stacks above it. */
+body[data-dsh-orca-link]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] {
+  isolation: isolate;
+  padding-inline-start: 10px;
+}
+
+body[data-dsh-orca-link]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > :first-child {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-dsh-orca-link]
+  :is([data-chat-flow-kind='turn-error'], [data-chat-flow-kind='turn-max-tokens'])
+  > [data-slot='conversation.chat.node'] > [role='status'] > div {
+  justify-self: start;
+  margin-inline-start: -28px;
+  padding-inline-start: 26px;
+}
+
+/* The clock and action rows under the user's bubble and the assistant's reply
+   take the same plate. They keep the host height, since they hold their space
+   while hidden until hover. */
+body[data-dsh-orca-link] :is([data-clock='start'], [data-turn-tail] > [data-clock='end']) {
+  --dsw-alias-label-tertiary: var(--orca-graphite) !important;
+  box-sizing: border-box;
+  border-left: 2px solid var(--orca-line);
+  background: var(--orca-surface-strong);
+}
+
+body[data-dsh-orca-link] [data-clock='start'] > span:first-child {
+  padding-inline: 8px 0;
+}
+
+/* The reply's row would stretch across the column; hug its content instead. */
+body[data-dsh-orca-link] [data-turn-tail] > [data-clock='end'] {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: 0;
+  padding-right: 8px;
+}
+
+/* Expanded retry details follow the header as a plain sibling. */
+body[data-dsh-orca-link] [data-retry-row] > [data-open='true'] > [data-disclosure-header] + * {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--orca-line);
+  background: var(--orca-surface-strong);
 }
 
 body[data-dsh-orca-link] [data-slot='settings.launcher'] button[data-collapsed][aria-haspopup='menu'] {
@@ -3970,37 +4084,50 @@ body[data-dsh-orca-link]
 
 /* The rail precedes the transcript root; root > scroll > flow stays present
    even when data-chat-following-tail is removed while reading history. */
-body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
   border-radius: 0;
   background: rgba(115, 88, 63, 0.56);
 }
 
-body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: #9b8061;
   box-shadow: 0 0 5px rgba(115, 88, 63, 0.46);
 }
 
-body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-orca-link]:not([data-ds-dark-theme]) [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
   background: #73583f;
   box-shadow:
     0 0 0 1px rgba(255, 252, 246, 0.92),
     0 0 5px rgba(115, 88, 63, 0.38);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]::before {
   background: color-mix(in srgb, var(--orca-muted) 74%, transparent);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label]:is(:hover, :focus-visible)::before {
   background: var(--orca-cyan);
   box-shadow: 0 0 6px color-mix(in srgb, var(--orca-cyan) 72%, transparent);
 }
 
-body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(+ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav button[type='button'][aria-label][aria-current='true']::before {
   background: var(--orca-cyan);
   box-shadow:
     0 0 0 1px #f7fbff,
     0 0 7px color-mix(in srgb, var(--orca-cyan) 76%, transparent);
+}
+
+/* The rail preview floats over the transcript, but the host fills it from
+   `--dsw-alias-bg-layer-1`, which this skin keeps translucent for page chrome.
+   Give it an opaque reading floor, and lift the response
+   excerpt off the caption ink, which is too faint for body text on that floor. */
+body[data-dsh-orca-link] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip'] {
+  --dsw-alias-label-caption: var(--dsw-alias-label-secondary);
+  background: #fbf7ef;
+}
+
+body[data-dsh-orca-link][data-ds-dark-theme] [data-phase='active'] :has(~ * > * > [data-chat-flow]) > nav > [role='tooltip'] {
+  background: #0f151f;
 }
 
 @keyframes orcaLinkWidthHandleSignal {
