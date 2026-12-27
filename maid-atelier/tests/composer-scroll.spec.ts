@@ -5,7 +5,6 @@ import { installMaidComposerScroll } from '../src/client/composer-scroll.ts'
 const SCROLLPORT_HEIGHT = 300
 const SCROLLPORT_CONTENT_HEIGHT = 800
 const SWITCH = 'data-maid-composer-mode'
-const BOTTOM_SWITCH = 'data-maid-composer-bottom-only'
 // Mirrors the module's settle window and max wait for geometry reads.
 const GEOMETRY_SETTLE_MS = 120
 const GEOMETRY_MAX_WAIT_MS = 500
@@ -51,7 +50,7 @@ function overflowBox(height: number, contentHeight: number): HTMLElement {
   return box
 }
 
-function mount(mode: string = 'scroll', bottomOnly = false): Fixture {
+function mount(mode: string = 'scroll'): Fixture {
   const root = document.createElement('div')
   root.dataset.phase = 'active'
   const scrollport = document.createElement('div')
@@ -72,7 +71,6 @@ function mount(mode: string = 'scroll', bottomOnly = false): Fixture {
   root.append(phaseBody)
   document.body.append(root)
   document.documentElement.setAttribute(SWITCH, mode)
-  if (bottomOnly) document.documentElement.setAttribute(BOTTOM_SWITCH, 'on')
   return { root, scrollport, seat, input, dispose: installMaidComposerScroll(document.body) }
 }
 
@@ -85,8 +83,8 @@ function mountToBottomButton(scrollport: HTMLElement): HTMLButtonElement {
 }
 
 /** Seat 内挂一个溢出的草稿滚动盒（宿主 InputBar 的 capped `.scroll`）。 */
-function mountWithDraft(mode: string = 'scroll', bottomOnly = false): Fixture & { draft: HTMLElement } {
-  const fixture = mount(mode, bottomOnly)
+function mountWithDraft(mode: string = 'scroll'): Fixture & { draft: HTMLElement } {
+  const fixture = mount(mode)
   const draft = overflowBox(300, 700)
   fixture.input.remove()
   draft.append(fixture.input)
@@ -112,13 +110,11 @@ beforeEach(() => {
   vi.stubGlobal('ResizeObserver', FixtureResizeObserver)
   document.body.innerHTML = ''
   document.documentElement.removeAttribute(SWITCH)
-  document.documentElement.removeAttribute(BOTTOM_SWITCH)
 })
 
 afterEach(() => {
   vi.unstubAllGlobals()
   document.documentElement.removeAttribute(SWITCH)
-  document.documentElement.removeAttribute(BOTTOM_SWITCH)
 })
 
 describe('maid composer scroll-intent', () => {
@@ -202,9 +198,9 @@ describe('maid composer scroll-intent', () => {
     dispose()
   })
 
-  it.each([false, true])('keeps a quoted draft visible until a transcript click (bottom-only: %s)', async (bottomOnly) => {
+  it.each(['scroll', 'bottom'])('keeps a quoted draft visible until a transcript click in %s mode', async mode => {
     const clock = vi.spyOn(Date, 'now').mockReturnValue(1000)
-    const { scrollport, seat, input, dispose } = mount('scroll', bottomOnly)
+    const { scrollport, seat, input, dispose } = mount(mode)
     try {
       scrollTo(scrollport, 400)
       scrollTo(scrollport, 200)
@@ -382,7 +378,7 @@ describe('maid composer scroll-intent', () => {
 
 describe('maid composer bottom-only', () => {
   it('uses the transcript tail independently of the back-to-bottom control', () => {
-    const { scrollport, seat, dispose } = mount('persistent', true)
+    const { scrollport, seat, dispose } = mount('bottom')
     const toBottom = mountToBottomButton(scrollport)
 
     scrollTo(scrollport, 200)
@@ -396,8 +392,8 @@ describe('maid composer bottom-only', () => {
     dispose()
   })
 
-  it('takes over the scroll mode: direction no longer drives the seat', () => {
-    const { scrollport, seat, dispose } = mount('scroll', true)
+  it('uses position even when scrolling down', () => {
+    const { scrollport, seat, dispose } = mount('bottom')
     mountToBottomButton(scrollport)
 
     scrollTo(scrollport, 200) // 上滚回顾：位置在最新消息之外
@@ -412,7 +408,7 @@ describe('maid composer bottom-only', () => {
   })
 
   it('settles a forwarded draft scroll by position inside the gesture window', () => {
-    const { scrollport, seat, input, dispose } = mountWithDraft('scroll', true)
+    const { scrollport, seat, input, dispose } = mountWithDraft('bottom')
     scrollTo(scrollport, SCROLLPORT_CONTENT_HEIGHT - SCROLLPORT_HEIGHT)
 
     // draft scroller at its edge; the host forwards the delta to the transcript
@@ -428,11 +424,11 @@ describe('maid composer bottom-only', () => {
     scrollTo(scrollport, 200)
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
 
-    document.documentElement.setAttribute(BOTTOM_SWITCH, 'on')
+    document.documentElement.setAttribute(SWITCH, 'bottom')
     await nextMicrotask()
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
 
-    document.documentElement.setAttribute(BOTTOM_SWITCH, 'off')
+    document.documentElement.setAttribute(SWITCH, 'persistent')
     await nextMicrotask()
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(false)
     dispose()
@@ -441,7 +437,7 @@ describe('maid composer bottom-only', () => {
   it('reconciles an ask height change without another scroll event', () => {
     vi.useFakeTimers()
     try {
-      const { scrollport, seat, dispose } = mount('persistent', true)
+      const { scrollport, seat, dispose } = mount('bottom')
       scrollTo(scrollport, 200)
       expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
 
@@ -472,7 +468,7 @@ describe('maid composer bottom-only', () => {
   it('reads geometry once a resize burst settles, never inside the delivery', () => {
     vi.useFakeTimers()
     try {
-      const { scrollport, seat, dispose } = mount('persistent', true)
+      const { scrollport, seat, dispose } = mount('bottom')
       scrollTo(scrollport, 200)
       expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
 
@@ -509,7 +505,7 @@ describe('maid composer bottom-only', () => {
   it('still reads within the max wait while the layout keeps moving', () => {
     vi.useFakeTimers()
     try {
-      const { scrollport, seat, dispose } = mount('persistent', true)
+      const { scrollport, seat, dispose } = mount('bottom')
       scrollTo(scrollport, 200)
       const flow = scrollport.querySelector<HTMLElement>('[data-chat-flow]')!
       const reads = vi.fn(() => DOMRect.fromRect({ height: 290 }))
@@ -534,7 +530,7 @@ describe('maid composer bottom-only', () => {
     })
     const disconnect = vi.spyOn(FixtureResizeObserver.prototype, 'disconnect')
     try {
-      const first = mount('persistent', true)
+      const first = mount('bottom')
       scrollTo(first.scrollport, 200)
       const firstObserver = observed.get(first.scrollport)
       expect(firstObserver).toBeDefined()
@@ -561,13 +557,13 @@ describe('maid composer bottom-only', () => {
     const observe = vi.spyOn(FixtureResizeObserver.prototype, 'observe')
     const disconnect = vi.spyOn(FixtureResizeObserver.prototype, 'disconnect')
     try {
-      const { scrollport, dispose } = mount('persistent', true)
+      const { scrollport, dispose } = mount('bottom')
       scrollTo(scrollport, 200)
       observe.mock.calls.forEach(([target], i) => { observed.set(target, observe.mock.contexts[i] as FixtureResizeObserver) })
       const transcriptObserver = observed.get(scrollport)
       expect(transcriptObserver).toBeDefined()
 
-      document.documentElement.setAttribute(BOTTOM_SWITCH, 'off')
+      document.documentElement.setAttribute(SWITCH, 'persistent')
       await nextMicrotask()
       expect(disconnect.mock.contexts).toContain(transcriptObserver)
       dispose()
@@ -578,7 +574,7 @@ describe('maid composer bottom-only', () => {
   })
 
   it('forgets the seat of a replaced conversation instead of holding its tree', () => {
-    const first = mount('persistent', true)
+    const first = mount('bottom')
     mountToBottomButton(first.scrollport)
     scrollTo(first.scrollport, 200)
     expect(first.seat.hasAttribute('data-maid-composer-hidden')).toBe(true)
@@ -598,7 +594,7 @@ describe('maid composer bottom-only', () => {
   })
 
   it('dispose clears the bottom-only seat state', () => {
-    const { scrollport, seat, dispose } = mount('persistent', true)
+    const { scrollport, seat, dispose } = mount('bottom')
     mountToBottomButton(scrollport)
     scrollTo(scrollport, 200)
     expect(seat.hasAttribute('data-maid-composer-hidden')).toBe(true)

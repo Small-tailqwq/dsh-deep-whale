@@ -1035,46 +1035,35 @@ html[data-platform='darwin'] body[data-dsh-maid-atelier]
   background: linear-gradient(180deg, rgba(92, 119, 187, 0.62), rgba(18, 40, 92, 0.75));
 }
 
-/* macOS renders the brand as a span, so the button wordmark rules below miss it. */
-html[data-platform='darwin'] body[data-dsh-maid-atelier] [data-slot='sidebar'] span[class*='brand'][class*='wide'] {
-  --dsw-alias-label-primary-inverted: #10204d;
-  color: #f3e3c0;
-  filter: drop-shadow(0 1px 2px rgba(2, 8, 28, 0.72));
-}
-
-html[data-platform='darwin'] body[data-dsh-maid-atelier] [data-slot='sidebar'] span[class*='brand'][class*='wide'] svg > rect {
-  fill: #d7b46a;
-}
-
-/* Reuse the product's exact 182x24 vector wordmark. Porcelain ink keeps the
-   DeepSeek paths crisp on navy, while the HARNESS plate uses the same gold
-   accent as the surrounding frame and knocks its lettering back to navy. */
-body[data-dsh-maid-atelier] button[class*='brand'] {
+/* The host sizes the mark and name independently, inside a button or a
+   macOS drag surface. Leave the collapsed toggle's own ink intact. */
+body[data-dsh-maid-atelier]:not([data-maid-sidebar-size='rail'])
+  :is([data-slot='sidebar.brand.mark'], [data-slot='sidebar.brand.name']) {
   color: #f3e3c0;
   --dsw-alias-label-primary-inverted: #10204d;
 }
 
-body[data-dsh-maid-atelier] button[class*='brand'] > svg {
+body[data-dsh-maid-atelier]:not([data-maid-sidebar-size='rail'])
+  :is([data-slot='sidebar.brand.mark'], [data-slot='sidebar.brand.name']) > svg {
   display: block;
-  width: min(182px, 100%);
-  height: auto;
   flex: none;
   overflow: visible;
   filter: drop-shadow(0 1px 2px rgba(2, 8, 28, 0.72));
   transition: color 150ms ease, filter 150ms ease;
 }
 
-body[data-dsh-maid-atelier] button[class*='brand'] > svg > rect {
+body[data-dsh-maid-atelier] [data-slot='sidebar.brand.name'] > svg > rect {
   fill: #d7b46a;
   transition: fill 150ms ease;
 }
 
-body[data-dsh-maid-atelier] button[class*='brand']:is(:hover, :focus-visible) > svg {
+body[data-dsh-maid-atelier] button:not([data-sidebar-toggle]):is(:hover, :focus-visible)
+  :is([data-slot='sidebar.brand.mark'], [data-slot='sidebar.brand.name']) > svg {
   color: #fff4d9;
   filter: drop-shadow(0 1px 3px rgba(2, 8, 28, 0.82));
 }
 
-body[data-dsh-maid-atelier] button[class*='brand']:is(:hover, :focus-visible) > svg > rect {
+body[data-dsh-maid-atelier] button:is(:hover, :focus-visible) [data-slot='sidebar.brand.name'] > svg > rect {
   fill: #e6c77e;
 }
 
@@ -1958,23 +1947,20 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plugin-panel] {
   --dsw-alias-label-caption: #8b9bbd;
 }
 
-/* The host's Statistics view paints no floor of its own: it reads on the
-   column's `--dsw-alias-bg-base`, which is transparent here. Trajectory shares
-   the overlay hook but has no region child, so it keeps its own surfaces. The
-   scrollport carries the floor rather than the table, because the empty state
-   and the narrow layout's step rows have no fill either. */
-body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] {
+/* Statistics owns its scrollport and footer in the conversation view slot.
+   Paint the scrollport even when the table has no rows. */
+body[data-dsh-maid-atelier] [data-slot='conversation.view'] > [data-slot-item][data-plugin='@deepseek-ai/dsh-experimental-client-ui-stats'] > div > [role='region'] {
   background-color: var(--dsw-alias-bg-layer-1);
 }
 
 /* Rows scroll under the sticky header, so it cannot stay translucent. */
-body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] > table > thead th {
+body[data-dsh-maid-atelier] [data-slot='conversation.view'] > [data-slot-item][data-plugin='@deepseek-ai/dsh-experimental-client-ui-stats'] > div > [role='region'] > table > thead th {
   background-color: var(--dsw-alias-bg-overlay);
 }
 
 /* The footer is inset and sits 8px below the scrollport; the shadow extends its
    floor over both gaps, from the border box, so the view reads as one sheet. */
-body[data-dsh-maid-atelier] [data-conversation-composer-overlay] > [role='region'] + div {
+body[data-dsh-maid-atelier] [data-slot='conversation.view'] > [data-slot-item][data-plugin='@deepseek-ai/dsh-experimental-client-ui-stats'] > div > [role='region'] + div {
   background-color: var(--dsw-alias-bg-layer-1);
   box-shadow: 0 0 0 20px var(--dsw-alias-bg-layer-1);
   clip-path: inset(-8px -20px 0);
@@ -2072,21 +2058,6 @@ body[data-dsh-maid-atelier][data-maid-panel-page]
   [data-dshm-stuck='true'] {
   box-shadow: 0 0 0 100vmax var(--dshm-stuck-bg);
   clip-path: inset(0 -100vmax);
-}
-
-/* Convert the host's header collapse into unitless progress: the page sheet
-   stays continuous at rest, then the pinned bar covers the scrolling cards. */
-body[data-dsh-maid-atelier] [data-plugin-bar][data-natural]::before {
-  background: #f9fbff;
-  opacity: clamp(0, tan(atan2(
-    var(--plugin-header-rest-height) - var(--plugin-header-paint-height),
-    var(--plugin-header-rest-height) - var(--plugin-header-compact-height)
-  )), 1);
-  transition: opacity 240ms ease;
-}
-
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-plugin-bar][data-natural]::before {
-  background: #0a122a;
 }
 
 /* Host primitives spend `disabled` as a 40% opacity budget, priced against the
@@ -2188,7 +2159,6 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [data-dsh-better-sidebar] {
 
 body[data-dsh-maid-atelier] [data-slot='sidebar'] [class*='sectionHeader']:not(:where(dialog *, [role='dialog']:not([data-slot='sidebar'] > *) *, [role='alertdialog'] *, [role='menu'] *, [data-menu-material] *)) {
   color: #d9bd83;
-  font-family: var(--maid-workspace-font);
   letter-spacing: 0.025em;
   text-shadow: 0 1px 2px rgba(2, 7, 24, 0.62);
 }
@@ -2253,7 +2223,6 @@ body[data-dsh-maid-atelier] [class*='sidebarCol'] [class*='search'][class*='sear
 
 body[data-dsh-maid-atelier] [data-slot='sidebar'] [class*='searchInput']:not(:where(dialog *, [role='dialog']:not([data-slot='sidebar'] > *) *, [role='alertdialog'] *, [role='menu'] *, [data-menu-material] *)) {
   color: #f8f3e8;
-  font-family: var(--maid-workspace-font);
 }
 
 body[data-dsh-maid-atelier] [data-slot='sidebar'] [class*='searchInput']:not(:where(dialog *, [role='dialog']:not([data-slot='sidebar'] > *) *, [role='alertdialog'] *, [role='menu'] *, [data-menu-material] *))::placeholder {
@@ -2511,7 +2480,6 @@ body[data-dsh-maid-atelier] [data-maid-workspace-row] {
   border-radius: 0;
   background: transparent;
   color: #f4ead5;
-  font-family: var(--maid-workspace-font);
   overflow: visible;
 }
 
@@ -2804,7 +2772,6 @@ body[data-dsh-maid-atelier] [data-maid-session-row] {
   border-radius: 0;
   background: transparent;
   color: #d7c8a8;
-  font-family: var(--maid-workspace-font);
   box-shadow: none;
 }
 
@@ -3091,7 +3058,7 @@ body[data-dsh-maid-atelier] [data-phase='hero']
 }
 
 body[data-dsh-maid-atelier] [data-phase='hero']
-  [class*='headline'][data-maid-hero-headline] > [class*='fish'] {
+  [class*='headline'][data-maid-hero-headline] > [class*='fishHitbox'] {
   position: static !important;
   inset: auto;
   box-sizing: border-box;
@@ -3132,12 +3099,15 @@ body[data-dsh-maid-atelier] [data-phase='hero']
   align-self: center;
 }
 
+/* Embedded and explicitly titled homes still render a direct text span. */
+body[data-dsh-maid-atelier] [data-maid-hero-title],
 body[data-dsh-maid-atelier] [data-phase='hero']
-  [class*='titleGroup'] > span:not([class*='previewBadge']) {
+  [class*='titleGroup'] > span:not([data-slot], [class*='previewBadge']) {
   position: static !important;
   grid-column: 2;
   grid-row: 2;
   align-self: center;
+  text-align: center;
   font-weight: 600;
   letter-spacing: 0.012em;
 }
@@ -3154,7 +3124,7 @@ body[data-dsh-maid-atelier] [data-phase='hero'] [class*='previewBadge'] {
 }
 
 body[data-dsh-maid-atelier][data-ds-dark-theme] [data-phase='hero']
-  [class*='headline'][data-maid-hero-headline] > [class*='fish'] {
+  [class*='headline'][data-maid-hero-headline] > [class*='fishHitbox'] {
   color: #6f86be;
   background: rgba(238, 242, 251, 0.76);
 }
@@ -3164,8 +3134,9 @@ body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline']:not(:where([
   text-shadow: 0 2px 5px rgba(3, 9, 28, 0.82), 0 0 20px rgba(116, 142, 205, 0.26);
 }
 
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-maid-hero-title],
 body[data-dsh-maid-atelier][data-ds-dark-theme]
-  [data-phase='hero'] [class*='titleGroup'] > span:not([class*='previewBadge']) {
+  [data-phase='hero'] [class*='titleGroup'] > span:not([data-slot], [class*='previewBadge']) {
   color: #fffaf0;
   font-weight: 650;
   letter-spacing: 0.02em;
@@ -3188,7 +3159,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   box-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] [class*='fish'] {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [class*='headline'] :is([class*='fish'], [class*='fishHitbox']) {
   color: var(--maid-indigo);
   filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.42));
 }
@@ -3640,9 +3611,15 @@ body[data-dsh-maid-atelier] [data-composer-card]::after {
   pointer-events: none;
 }
 
-body[data-dsh-maid-atelier] [data-composer-card] > * {
+/* Keep the native zero-height overlay anchored to the card edge. The
+   previous in-flow anchor contributed one flex gap above the editor. */
+body[data-dsh-maid-atelier] [data-composer-card] > :not([data-composer-overlay]) {
   position: relative;
   z-index: 2;
+}
+
+body[data-dsh-maid-atelier] [data-composer-card][data-composer-session] {
+  padding-top: 46px;
 }
 
 /* The 123:75 source tile becomes one 54x33px unit. Keep exactly one unit on the
@@ -3651,7 +3628,7 @@ body[data-dsh-maid-atelier] [data-composer-card] > * {
    contour: the left slice ends farther down a scallop than the right slice. */
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace'] {
+  [data-skin-chrome='composer-lace'] {
   position: absolute;
   inset: -20px -14px auto;
   height: 63px;
@@ -3661,13 +3638,13 @@ body[data-dsh-maid-atelier]
 
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']::before,
+  [data-skin-chrome='composer-lace']::before,
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']::after,
+  [data-skin-chrome='composer-lace']::after,
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']
+  [data-skin-chrome='composer-lace']
   > [data-maid-composer-lace-center] {
   content: '';
   position: absolute;
@@ -3679,16 +3656,16 @@ body[data-dsh-maid-atelier]
 
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']::before,
+  [data-skin-chrome='composer-lace']::before,
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']::after {
+  [data-skin-chrome='composer-lace']::after {
   width: max(0px, calc(50% - 80px));
 }
 
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']::before {
+  [data-skin-chrome='composer-lace']::before {
   left: 53px;
   background-image: var(--maid-composer-lace-art);
   background-position: left -4px top;
@@ -3696,7 +3673,7 @@ body[data-dsh-maid-atelier]
 
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']::after {
+  [data-skin-chrome='composer-lace']::after {
   right: 53px;
   background-image: var(--maid-composer-lace-art);
   background-position: right 1px top;
@@ -3704,7 +3681,7 @@ body[data-dsh-maid-atelier]
 
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace']
+  [data-skin-chrome='composer-lace']
   > [data-maid-composer-lace-center] {
   left: calc(50% - 27px);
   width: 54px;
@@ -3721,7 +3698,7 @@ body[data-dsh-maid-atelier]
    coordinate system (its mask class is the only fixed surface in the slot). */
 body[data-dsh-maid-atelier]
   [data-composer-card]
-  > [data-slot='conversation.input.attachments']
+  [data-slot='conversation.input.attachments']
   > :not([class*='mask']) {
   position: relative;
   z-index: 2;
@@ -3955,7 +3932,7 @@ body[data-dsh-maid-atelier] [data-phase='active'] [data-composer-card] button[cl
 
 /* Model identity remains one control, but name and reasoning effort have
    separate visual jobs: navy identifies the route, gold identifies compute. */
-body[data-dsh-maid-atelier] [data-composer-card] [class*='trailing']
+body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
   button[aria-haspopup='menu'] {
   height: 32px;
   max-width: 360px;
@@ -3968,38 +3945,38 @@ body[data-dsh-maid-atelier] [data-composer-card] [class*='trailing']
   letter-spacing: 0.01em;
 }
 
-body[data-dsh-maid-atelier] [data-composer-card] [class*='trailing']
-  button[aria-haspopup='menu'] [class*='triggerLabel'] {
+body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
+  button[aria-haspopup='menu'] [data-slot='conversation.input.model.label'] {
   color: #314979;
 }
 
-body[data-dsh-maid-atelier] [data-composer-card] [class*='trailing']
-  button[aria-haspopup='menu'] [class*='triggerEffort'] {
+body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
+  button[aria-haspopup='menu'] [class*='triggerCaption'] {
   color: #a77c36;
   font-family: var(--dsw-font-family, system-ui, sans-serif);
   font-size: 11px;
   font-weight: 650;
 }
 
-body[data-dsh-maid-atelier] [data-composer-card] [class*='trailing']
-  button[aria-haspopup='menu'] [class*='triggerEffort']::before {
+body[data-dsh-maid-atelier] [data-composer-card] [data-slot='conversation.input.model']
+  button[aria-haspopup='menu']:not([class*='teamMode']) [class*='triggerCaption']::before {
   content: '·';
   margin-right: 4px;
   color: rgba(87, 105, 148, 0.72);
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [class*='trailing']
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot='conversation.input.model']
   button[aria-haspopup='menu'] {
   color: #e7ecf7;
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [class*='trailing']
-  button[aria-haspopup='menu'] [class*='triggerLabel'] {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot='conversation.input.model']
+  button[aria-haspopup='menu'] [data-slot='conversation.input.model.label'] {
   color: #e7ecf7;
 }
 
-body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [class*='trailing']
-  button[aria-haspopup='menu'] [class*='triggerEffort'] {
+body[data-dsh-maid-atelier][data-ds-dark-theme] [data-composer-card] [data-slot='conversation.input.model']
+  button[aria-haspopup='menu'] [class*='triggerCaption'] {
   color: #e1c17d;
 }
 
@@ -4116,6 +4093,10 @@ body[data-dsh-maid-atelier] [data-composer-card]
 }
 
 @media (max-width: 700px) {
+  body[data-dsh-maid-atelier] [data-composer-card][data-composer-session] {
+    padding-top: 34px;
+  }
+
   body[data-dsh-maid-atelier] [data-composer-card] {
     padding-top: 26px;
     gap: 8px;
@@ -4147,13 +4128,13 @@ body[data-dsh-maid-atelier] [data-composer-card]
      slices overlap instead of exposing the dark composer plate between them. */
   body[data-dsh-maid-atelier]
     [data-composer-card]
-    > [data-skin-chrome='composer-lace']::before,
+    [data-skin-chrome='composer-lace']::before,
   body[data-dsh-maid-atelier]
     [data-composer-card]
-    > [data-skin-chrome='composer-lace']::after,
+    [data-skin-chrome='composer-lace']::after,
   body[data-dsh-maid-atelier]
     [data-composer-card]
-    > [data-skin-chrome='composer-lace']
+    [data-skin-chrome='composer-lace']
     > [data-maid-composer-lace-center] {
     top: 28px;
   }
@@ -4162,7 +4143,7 @@ body[data-dsh-maid-atelier] [data-composer-card]
      unchanged corner contour at the same height. */
   body[data-dsh-maid-atelier]
     [data-composer-card]
-    > [data-skin-chrome='composer-lace']::before {
+    [data-skin-chrome='composer-lace']::before {
     background-position: left -6px top;
   }
 
@@ -4395,8 +4376,9 @@ body[data-dsh-maid-atelier]
   box-sizing: border-box;
   align-self: flex-start;
   width: fit-content;
-  /* Keep the bubble inside the resizable message column. */
-  max-width: min(100%, calc(var(--dsh-chat-content-width, 680px) - 32px));
+  /* ChatView resets --dsh-chat-content-width below the column. Use the actual
+     row width and keep the 32px inset above the host's 680px default minimum. */
+  max-width: min(100%, calc(max(100%, 680px) - 32px));
   padding: 14px 18px;
   border: 1px solid rgba(197, 164, 104, 0.42);
   border-radius: 18px 18px 18px 7px;
@@ -4995,42 +4977,10 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   );
 }
 
-/* Workflow runs use the shared DisclosureRow contract but live outside the
-   tool `data-variant` wrapper. Preserve their native full-width layout while
-   giving a collapsed run header the same translucent wash as other tools. */
-body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
-  :is(
-    [data-workflow-run] > :not([data-open='true']),
-    [data-workflow-run] > :not([data-open='true']) > [data-disclosure-header]
-  ) > [data-disclosure-row] {
-  background: linear-gradient(
-    90deg,
-    rgba(248, 250, 255, 0.32),
-    rgba(248, 250, 255, 0.2) 72%,
-    rgba(248, 250, 255, 0.08)
-  );
-  backdrop-filter: blur(8px) saturate(0.92);
-}
-
-body[data-dsh-maid-atelier][data-ds-dark-theme]
-  :is(
-    [data-workflow-run] > :not([data-open='true']),
-    [data-workflow-run] > :not([data-open='true']) > [data-disclosure-header]
-  ) > [data-disclosure-row] {
-  background: linear-gradient(
-    90deg,
-    rgba(10, 20, 48, 0.58),
-    rgba(13, 25, 59, 0.4) 72%,
-    rgba(13, 25, 59, 0.16)
-  );
-  backdrop-filter: blur(8px) saturate(0.92);
-}
-
 body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true']
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true']
   ) {
   overflow: hidden;
   border-radius: 10px;
@@ -5045,8 +4995,7 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
 body[data-dsh-maid-atelier][data-ds-dark-theme]
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true']
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true']
   ) {
   overflow: hidden;
   border-radius: 10px;
@@ -5067,8 +5016,7 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
 body[data-dsh-maid-atelier]
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true']
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true']
   ) {
   backdrop-filter: blur(12px) saturate(0.92);
 }
@@ -5155,10 +5103,8 @@ body[data-dsh-maid-atelier]:not([data-ds-dark-theme])
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
     [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true'],
     [data-variant]:not([data-variant='think']) > [data-open='true'] > [data-disclosure-header],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header],
-    [data-workflow-run] > [data-open='true'] > [data-disclosure-header]
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header]
   ) > [data-disclosure-row] {
   background: transparent;
   backdrop-filter: none;
@@ -5168,10 +5114,8 @@ body[data-dsh-maid-atelier][data-ds-dark-theme]
   :is(
     [data-variant]:not([data-variant='think']) > [data-open='true'],
     [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true'],
     [data-variant]:not([data-variant='think']) > [data-open='true'] > [data-disclosure-header],
-    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header],
-    [data-workflow-run] > [data-open='true'] > [data-disclosure-header]
+    [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'] > [data-disclosure-header]
   ) > [data-disclosure-row] {
   background: transparent;
   backdrop-filter: none;
@@ -5402,7 +5346,6 @@ body[data-dsh-maid-atelier]
     [data-variant='think'] > [data-open='true'] > :is([data-disclosure-row], [data-disclosure-header]) + *,
     [data-variant]:not([data-variant='think']) > [data-open='true'],
     [data-chat-flow-kind='context'] > [data-slot='conversation.chat.node'] > [data-open='true'],
-    [data-workflow-run] > [data-open='true'],
     :global(.timeline-task-card)
   ) {
   background: transparent;
@@ -6215,8 +6158,7 @@ body[data-dsh-maid-atelier] [data-skin-chrome='titlebar-brand'] svg {
   filter: drop-shadow(0 1px 2px rgba(2, 8, 28, 0.62));
 }
 
-/* Pair the hidden phone scrollbar with removal of its outer margin and the
-   overlay composer's width compensation, keeping both views on one axis. */
+/* Keep the phone scrollport centred when the scrollbar is hidden. */
 @media (max-width: 700px) {
   body[data-dsh-maid-atelier] [data-conversation-scroll] {
     margin-right: 0;
@@ -6226,11 +6168,6 @@ body[data-dsh-maid-atelier] [data-skin-chrome='titlebar-brand'] svg {
   body[data-dsh-maid-atelier]
     [data-conversation-scroll]::-webkit-scrollbar {
     display: none;
-  }
-
-  body[data-dsh-maid-atelier]
-    [data-conversation-scroll]:has([data-conversation-composer-overlay]) > [data-composer-seat] {
-    right: 0;
   }
 }
 
@@ -6242,52 +6179,44 @@ html[data-dsh-whale-maid-workspace-font='conversation'][data-dsh-whale-maid-font
   --maid-workspace-font: var(--dsw-font-family, system-ui, sans-serif);
 }
 
-/* Optional conversation typography from #22. Code keeps its existing
-   monospace contract. The Lexical editor is the sole draft text surface. */
-html[data-dsh-whale-maid-font='serif']
-  body[data-dsh-maid-atelier]
-  :is([data-chat-flow], [class*='userRow'] [class*='bubble']:not([role='tooltip'])) {
-  --dsw-font-family: Georgia, 'Times New Roman', 'Songti SC',
-    'Noto Serif SC', 'Noto Serif CJK SC', STSong, SimSun, serif;
-  font-family: var(--dsw-font-family, system-ui, sans-serif);
+/* Workspace headings, search and rows share one font. Keep nested menus,
+   dialogs and other occupants of the sidebar on their own type scale. */
+body[data-dsh-maid-atelier] [data-slot='sidebar.workspaces']
+  :is([data-sidebar-workspace-header], [data-sidebar-workspace-header] input[type='text'],
+      [role='treeitem'][data-row-key], [data-maid-workspace-row], [data-maid-session-row]):not(:where(dialog *, [role='dialog']:not([data-slot='sidebar'] > *) *, [role='alertdialog'] *, [role='menu'] *, [data-menu-material] *)) {
+  font-family: var(--maid-workspace-font);
 }
 
-html[data-dsh-whale-maid-font='serif']
-  body[data-dsh-maid-atelier]
-  [data-chat-flow]
-  div[class*='markdown'],
-html[data-dsh-whale-maid-font='serif']
-  body[data-dsh-maid-atelier]
-  [data-chat-flow]
-  div[class*='markdown']
-  :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th),
-html[data-dsh-whale-maid-font='serif']
-  body[data-dsh-maid-atelier]
-  [data-composer-card]
-  :is(
-    [data-composer-input],
-    textarea,
-    button,
-    [class*='triggerLabel']
-  ) {
-  font-family: Georgia, 'Times New Roman', 'Songti SC',
+/* The flow, composer and workspace are independent outlets. Do not replace
+   their renderers or let the prose font reach the code renderer. */
+html[data-dsh-whale-maid-font='serif'] body[data-dsh-maid-atelier] {
+  --maid-prose-font: Georgia, 'Times New Roman', 'Songti SC',
     'Noto Serif SC', 'Noto Serif CJK SC', STSong, SimSun, serif;
 }
 
-html[data-dsh-whale-maid-font='serif']
-  body[data-dsh-maid-atelier]
-  [data-chat-flow]
-  div[class*='markdown']
-  :is(code, pre, kbd, samp) {
-  font-family: var(
-    --ds-font-family-code,
-    ui-monospace,
-    'SF Mono',
-    Menlo,
-    Consolas,
-    monospace
-  );
+html[data-dsh-whale-maid-font='serif'] body[data-dsh-maid-atelier]
+  :is([data-chat-flow], [data-slot='conversation.chat.flow'], [data-message-bubble]) {
+  --dsw-font-family: var(--maid-prose-font);
+  font-family: var(--maid-prose-font);
 }
+
+html[data-dsh-whale-maid-font='serif'] body[data-dsh-maid-atelier]
+  :is([data-slot='conversation.chat.flow'], [data-chat-flow]) :is([data-text-interaction-source], [data-markdown-variant], div[class*='markdown']) {
+  &, & :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th) {
+    font-family: var(--maid-prose-font);
+  }
+
+  & :is(code, pre, kbd, samp) {
+    font-family: var(--ds-font-family-code, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+  }
+}
+
+html[data-dsh-whale-maid-font='serif'] body[data-dsh-maid-atelier]
+  [data-slot='conversation.composer.bar'] [data-composer-card]
+  :is([data-composer-input], textarea, button, [data-slot='conversation.input.model.label']) {
+  font-family: var(--maid-prose-font);
+}
+
 /* The curtain is seated in the conversation column, whose top edge already
    follows the frame's title-bar row in browser and desktop surfaces. */
 body[data-dsh-maid-atelier] [data-skin-chrome='top-trim'] {
@@ -6381,8 +6310,7 @@ body[data-dsh-maid-atelier] [class*='titlebar'] [class*='button']:hover {
   body[data-dsh-maid-atelier] [data-maid-table-frame],
   body[data-dsh-maid-atelier] [data-maid-table-frame] > [data-maid-table-expand],
   body[data-dsh-maid-atelier] [data-maid-table-lightbox],
-  body[data-dsh-maid-atelier] [data-maid-table-panel],
-  body[data-dsh-maid-atelier] [data-plugin-bar][data-natural]::before {
+  body[data-dsh-maid-atelier] [data-maid-table-panel] {
     animation: none;
     transition: none;
   }
@@ -6459,7 +6387,7 @@ body[data-dsh-maid-atelier]
   :is([data-phase='active'], [data-content-phase='active'])
   [data-composer-seat][data-maid-composer-capsule]
   [data-composer-card]
-  > [data-skin-chrome='composer-lace'] {
+  [data-skin-chrome='composer-lace'] {
   display: none;
 }
 

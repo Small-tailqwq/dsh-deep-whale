@@ -72,6 +72,26 @@ test('the built lace switch reclaims the list fade and footer even after the sid
   }
 })
 
+test('maid reply bubbles follow the resized column after ChatView resets the inherited width', async t => {
+  const page = await layout(t, 'maid-atelier', [
+    '<body data-dsh-maid-atelier><div class="host_column" style="--dsh-chat-content-width:880px">',
+    '<div data-slot="conversation.chat.flow" style="display:contents;--dsh-chat-content-width:initial">',
+    '<div data-chat-flow-kind="assistant-step"><div data-slot="conversation.chat.node" style="display:contents">',
+    '<div class="host_root"><div class="host_body" style="display:flex;flex-direction:column">',
+    '<div class="host_markdown">', 'A long reply. '.repeat(40), '</div>',
+    '</div></div></div></div></div></div>',
+  ].join(''))
+  const widths = await page.evaluate(() => {
+    const column = document.querySelector('.host_column')
+    const reply = document.querySelector('.host_markdown')
+    return [358, 680, 880, 1112, 358].map(width => {
+      column.style.width = width + 'px'
+      return reply.getBoundingClientRect().width
+    })
+  })
+  assert.deepEqual(widths, [358, 648, 848, 1080, 358])
+})
+
 test('the built portal rules stack only settings above the app and honor layout and reduced motion', async t => {
   const page = await layout(t, 'orca-link', [
     '<body data-dsh-orca-link data-orca-settings-open><div id="root"><div class="AppFrame_sidebarCol">',

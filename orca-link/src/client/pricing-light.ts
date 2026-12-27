@@ -288,8 +288,7 @@ const PRICE_LIGHT_SELECTOR = '[data-orca-link-price-light]'
 const SIDEBAR_PANE_SELECTOR = "[data-slot='sidebar'] > :first-child"
 /** ModelSelect is rendered inside this stable composer slot wrapper. */
 const MODEL_CONTROL_SELECTOR = "[data-slot='conversation.input.model'] button[aria-haspopup='menu']"
-/** The rendered name is preferred; title/ARIA cover host label-class changes. */
-const MODEL_LABEL_SELECTOR = "[class*='triggerLabel']"
+const MODEL_LABEL_SELECTOR = "[data-slot='conversation.input.model.label']"
 /** Set on the light while the selected model is not a DeepSeek model. */
 const OTHER_MODEL_ATTRIBUTE = 'data-orca-link-price-other-model'
 const PRICING_VISIBILITY_ATTRIBUTE = 'data-dsh-whale-orca-pricing'
@@ -373,10 +372,12 @@ export function isDeepSeekModelLabel(label: string): boolean | undefined {
   return /deepseek/i.test(text)
 }
 
-/** Read the host model control even if its CSS-module label class changes. */
+/** A plugin can replace the label with an alias while the host retains the model id. */
 function readModelLabel(control: HTMLElement): string {
-  const visibleLabel = control.querySelector<HTMLElement>(MODEL_LABEL_SELECTOR)?.textContent
-  const candidates = [visibleLabel, control.getAttribute('title'), control.getAttribute('aria-label'), control.textContent]
+  const label = control.querySelector<HTMLElement>(MODEL_LABEL_SELECTOR)
+  const model = label?.closest<HTMLElement>('[data-model-id]') ?? control.querySelector<HTMLElement>('[data-model-id]')
+  if (model?.dataset.modelId && /deepseek/i.test(model.dataset.modelId)) return model.dataset.modelId
+  const candidates = [label?.textContent, model?.textContent, control.title, control.getAttribute('aria-label'), control.textContent]
   return candidates.find((candidate) => typeof candidate === 'string' && candidate.trim() !== '')?.trim() ?? ''
 }
 
@@ -438,12 +439,12 @@ export function installOrcaPricingLight(
       modelObserver.disconnect()
       observedModelControl = modelControl
       // ModelSelect edits the visible name in place. Observe the named slot's
-      // trigger so text, accessible-label fallbacks and label-class changes
+      // trigger so text, accessible-label fallbacks and model id changes
       // all keep the verdict current without scanning unrelated menu buttons.
       if (modelControl !== null) {
         modelObserver.observe(modelControl, {
           attributes: true,
-          attributeFilter: ['aria-label', 'title', 'class'],
+          attributeFilter: ['aria-label', 'title', 'data-model-id', 'data-slot'],
           characterData: true,
           childList: true,
           subtree: true,

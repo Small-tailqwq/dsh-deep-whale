@@ -1,6 +1,8 @@
 # Install dsh-deep-whale
 
-For official DSH, choose the desktop or CLI Web steps below. The skins ship in two lines: npm tag `latest` (GitHub branch `main`) for DSH 0.3, and `next` (branch `dev`) for the DSH 0.4 preview. The steps below use `latest` and `main`; on the 0.4 preview, replace `@latest` with `@next` and `#main` with `#dev`. Use the same line for the manager and every skin. If you use dsh-web (`@linxin666/dsh-web-all`), use its built-in skin center.
+Both skins on `main` have been tested with DSH `0.4.0-rc.1`. Update the manager and skins together to keep your composer visibility settings. If the npm tag `@latest` still points to 0.3, install from `#main` on GitHub using the steps below. For DSH 0.3.0, use `@0.3.0-rc.4` or `#v0.3.0-rc.4` instead.
+
+If you use dsh-web (`@linxin666/dsh-web-all`), use its built-in skin center.
 
 **One skin** can run on its own. The manager adds customization, version compatibility approval and switching. **For multiple skins, install the manager first** and keep it enabled so only one skin runs at a time.
 
@@ -57,7 +59,7 @@ Restart DSH once after adding packages. With the manager enabled, open **Setting
 
 ## Update
 
-**Plugin page (desktop and Web)** — For npm installs, open the plugin under **Plugins**, expand **Versions**, tick **Show prereleases** and update to the version you want. Alternatively, uninstall the plugin, add it again, enable it and restart DSH.
+**Plugin page (desktop and Web)** — For npm installs, open the plugin under **Plugins**, expand the available releases under **Version information**, tick **Show prereleases** and update to the version you want. Alternatively, uninstall the plugin, add it again, enable it and restart DSH.
 
 **CLI Web, npm** — Rerun the `add` commands above to get the newest release on that tag, then refresh the page. Prereleases are pinned to the installed version, so `dsh plugin update` does not upgrade them.
 

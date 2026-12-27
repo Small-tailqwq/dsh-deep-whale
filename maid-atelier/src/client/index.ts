@@ -4,7 +4,9 @@
  * independent layers. The sidebar keeps the product's native vector
  * wordmark; every skin-owned write is restored by the Cordis effect disposer.
  */
+import { createElement, type ReactNode } from 'react'
 import { installPanelPageState, type PanelContext } from '../../../shared/panel-page-state.ts'
+import { HEADLINE_SLOT, INPUT_OVERLAY_SLOT, type SkinSlots } from '../../../shared/skin-slots.mts'
 import {
   MAID_ATELIER_BOW_CLEAN,
   MAID_ATELIER_CHIBI,
@@ -307,34 +309,31 @@ function ensureChatAreaChrome(...chrome: HTMLElement[]): boolean {
   return true
 }
 
-function createComposerLaceRail(): HTMLDivElement {
-  const rail = document.createElement('div')
-  const center = document.createElement('span')
-  rail.dataset.skinChrome = 'composer-lace'
-  rail.dataset.skinOwner = SKIN_OWNER
-  rail.setAttribute('aria-hidden', 'true')
-  center.dataset.maidComposerLaceCenter = ''
-  rail.append(center)
-  return rail
+const laceAttributes = { 'data-skin-chrome': 'composer-lace', 'data-skin-owner': SKIN_OWNER, 'aria-hidden': 'true' } as const
+
+function ComposerLace() {
+  return createElement('div', laceAttributes, createElement('span', { 'data-maid-composer-lace-center': '' }))
 }
 
-/**
- * Every composer card carries its own lace rail. The main conversation mounts
- * its card under the phase root, but embedded conversations (the Forge review
- * pane since 0.2.3-alpha.2) mount theirs without one, and several cards can be
- * on screen at once. Rails whose card left the document, or that the card's
- * own render dropped, are released before the missing ones are added.
- */
-function syncComposerLaceRails(rails: Map<HTMLElement, HTMLElement>, ownedNodes: Set<Element>): void {
+// InputBar omits its session-scoped overlay while choosing a workspace.
+// Only those cards (including embedded ones) need a local fallback.
+const UNSLOTTED_CARD = '[data-composer-card]:not([data-composer-session])'
+
+function syncUnslottedLace(rails: Map<HTMLElement, HTMLElement>, ownedNodes: Set<Element>): void {
+  const unslotted = new Set(document.querySelectorAll<HTMLElement>(UNSLOTTED_CARD))
   for (const [card, rail] of rails) {
-    if (card.isConnected && rail.parentElement === card) continue
+    if (unslotted.has(card) && rail.parentElement === card) continue
     rail.remove()
     ownedNodes.delete(rail)
     rails.delete(card)
   }
-  for (const card of document.querySelectorAll<HTMLElement>('[data-composer-card]')) {
+  for (const card of unslotted) {
     if (rails.has(card)) continue
-    const rail = createComposerLaceRail()
+    const rail = document.createElement('div')
+    for (const [name, value] of Object.entries(laceAttributes)) rail.setAttribute(name, value)
+    const center = document.createElement('span')
+    center.dataset.maidComposerLaceCenter = ''
+    rail.append(center)
     rails.set(card, rail)
     ownedNodes.add(rail)
     card.prepend(rail)
@@ -544,14 +543,26 @@ function decorateWorkspaceTree(decoratedElements: Set<HTMLElement>): void {
   }
 }
 
-export const inject = ['layout']
+export const inject = ['layout', 'slots']
+
+// The inline outlet and any forwarding layers are display:contents. Give the
+// title its own grid item and preserve the account layer's localized children.
+function MaidHeadline({ children }: { children: ReactNode }) {
+  return createElement('span', { 'data-maid-hero-title': '' }, children)
+}
 
 /**
  * Apply the skin-owned background and independently retractable chrome.
  * @param ctx - owning context whose effect retracts every DOM and CSS write.
  */
-export function apply(ctx: PanelContext): void {
+export function apply(ctx: PanelContext & { slots: SkinSlots }): void {
   const body = document.body
+  ctx.slots.inject(HEADLINE_SLOT, () => ctx.slots.register({
+    name: HEADLINE_SLOT, id: 'maid-atelier-headline', order: -100,
+  }, MaidHeadline))
+  ctx.slots.inject(INPUT_OVERLAY_SLOT, () => ctx.slots.register({
+    name: INPUT_OVERLAY_SLOT, id: 'maid-atelier-lace', order: -100,
+  }, ComposerLace))
   installPanelPageState(ctx, body, 'data-maid-panel-page')
   installMaidRelationalMarkers(ctx)
   ctx.effect(() => installMaidCustomization(), 'ui-skin-maid-atelier: customization declaration')
@@ -604,8 +615,6 @@ export function apply(ctx: PanelContext): void {
       if (value === null) body.removeAttribute(attribute)
       else body.setAttribute(attribute, value)
     }
-    disposeMaidComposerCapsule()
-    disposeMaidComposerScroll()
     disposeMaidTableCards()
     disposeMaidMarkdownWidth()
     if (composerMotionTimer !== undefined) clearTimeout(composerMotionTimer)
@@ -676,8 +685,8 @@ export function apply(ctx: PanelContext): void {
   // Composer presentation modes (skin setting 「输入框显示方式」):
   // capsule collapses the empty unfocused card, scroll fades it on scroll-up.
   ctx.effect(() => installMaidComposerDismiss(body), 'ui-skin-maid-atelier: composer stats dismissal')
-  const disposeMaidComposerCapsule = installMaidComposerCapsule(body)
-  const disposeMaidComposerScroll = installMaidComposerScroll(body)
+  ctx.effect(() => installMaidComposerCapsule(body), 'ui-skin-maid-atelier: composer capsule')
+  ctx.effect(() => installMaidComposerScroll(body), 'ui-skin-maid-atelier: composer visibility')
   const settingsNavigation = createMaidSettingsNavigation(body)
   ctx.effect(() => settingsNavigation.dispose, 'ui-skin-maid-atelier: settings navigation hint')
   ctx.effect(() => installMaidMobileDrawerAutoClose(body), 'ui-skin-maid-atelier: mobile drawer auto-close')
@@ -1031,7 +1040,7 @@ export function apply(ctx: PanelContext): void {
   syncShellKind()
   ensureChatAreaStage(characterStage)
   ensureChatAreaChrome(topTrim, bottomTrim)
-  syncComposerLaceRails(composerLaceRails, ownedNodes)
+  syncUnslottedLace(composerLaceRails, ownedNodes)
   ensureResizeObserved()
   const initialSidebar = document.querySelector<HTMLElement>(SIDEBAR_COLUMN_SELECTOR)
   if (initialSidebar) applySidebarWidth(initialSidebar.getBoundingClientRect().width)
@@ -1079,6 +1088,7 @@ export function apply(ctx: PanelContext): void {
     let workspaceStateChanged = false
     let backdropChanged = false
     let composerChanged = false
+    let laceChanged = false
     let chatStructureChanged = false
     let settingsStateChanged = false
     let projectedStateChanged = false
@@ -1088,6 +1098,10 @@ export function apply(ctx: PanelContext): void {
       if (target?.closest(TERMINAL_SELECTOR) !== null) continue
 
       if (record.type === 'attributes') {
+        if (record.attributeName === 'data-composer-session') {
+          laceChanged = true
+          continue
+        }
         const conversationPhaseChanged = record.attributeName === 'data-phase'
           && isConversationPhaseRoot(target)
         if (record.attributeName === 'aria-expanded'
@@ -1122,6 +1136,11 @@ export function apply(ctx: PanelContext): void {
         && ((target !== undefined && target.closest(SIDEBAR_COLUMN_SELECTOR) !== null)
           || appNodes.some(node => nodeTouches(node, sidebarChromeSelector)))) {
         sidebarStructureChanged = true
+      }
+      if (!laceChanged) {
+        const rail = target instanceof HTMLElement ? composerLaceRails.get(target) : undefined
+        laceChanged = (rail !== undefined && rail.parentElement !== target)
+          || appNodes.some(node => nodeTouches(node, UNSLOTTED_CARD))
       }
       if (!composerChanged && appNodes.length > 0
         && ((target !== undefined && target.closest(composerSelector) !== null)
@@ -1160,10 +1179,8 @@ export function apply(ctx: PanelContext): void {
       ensureResizeObserved()
     }
     if (backdropChanged) syncBackdrop()
-    if (composerChanged) {
-      syncComposerLaceRails(composerLaceRails, ownedNodes)
-      syncComposerMotion()
-    }
+    if (laceChanged) syncUnslottedLace(composerLaceRails, ownedNodes)
+    if (composerChanged) syncComposerMotion()
     if (settingsStateChanged || projectedStateChanged) syncSettingsBackdropFrame()
   })
   observer.observe(body, {
@@ -1172,6 +1189,7 @@ export function apply(ctx: PanelContext): void {
       'aria-expanded',
       'aria-selected',
       'data-cordis-panel',
+      'data-composer-session',
       'data-ds-dark-theme',
       'data-phase',
       'data-slot',

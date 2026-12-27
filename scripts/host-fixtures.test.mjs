@@ -6,7 +6,7 @@ import test from 'node:test'
 import { iconCandidate } from '../orca-link/scripts/test-host-icons.mjs'
 import { applyChanges, planMetadata } from './host-fixtures.mjs'
 import { coversHost, hostRelease } from './host-release.mts'
-import { managerContracts, primitiveShape, visibleBundles, widthCandidate } from './style-audit/host-contracts.mjs'
+import { managerContracts, primitiveShape, skinSlotContracts, visibleBundles, widthCandidate } from './style-audit/host-contracts.mjs'
 import { repository, skins } from './style-audit/inventory.mjs'
 import { surfaceInventory } from './style-audit/surface.mjs'
 import { scanTestFixtures } from './style-audit/test-fixtures.mjs'
@@ -66,6 +66,24 @@ function projected(text) {
     ['src/style.css', { text: '[data-retired] { color: red; }' }],
   ]) })
 }
+
+test('skin slot checks report missing declarations, missing renders and incompatible layers', () => {
+  const headline = 'conversation.hero.headline'
+  const check = text => skinSlotContracts(projected(text))
+  const declaration = `const children = { '${headline}': { kind: 'hoc', scope: 'root', inline: true } }`
+  const rendered = `${declaration}
+    renderSlot('${headline}', {}, { children: title })
+    renderSlot('conversation.hero.frame', { hero }, { children: body })`
+  const problems = text => check(text).issues.filter(issue => issue.includes(headline))
+  assert.match(problems('')[0], /no declaration/)
+  assert.deepEqual(problems(rendered), [])
+  assert.match(problems(declaration + `; ctx.slots.inject('${headline}', setup)`)[0], /missing slot renderer/)
+  for (const change of [['hoc', 'single'], ['root', 'session'], ['inline: true', 'inline: false']]) {
+    assert.match(problems(rendered.replace(...change))[0], /expected hoc\/root inline/)
+  }
+  assert.match(problems(rendered.replace('children: title', 'fallback: title'))[0], /slot children/)
+  assert.ok(check(rendered.replace('{ hero }', '{}')).issues.some(issue => issue.includes('hero prop')))
+})
 
 const surface = projected(`
   const THEME = 'data-color-mode'

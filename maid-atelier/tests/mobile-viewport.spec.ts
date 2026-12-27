@@ -83,9 +83,10 @@ function varOf(name: string): string {
   return document.documentElement.style.getPropertyValue(name)
 }
 
-/** Let a queued animation frame and the settle timers run. */
-function flush(ms = 60): Promise<void> {
-  return new Promise(resolve => { setTimeout(resolve, ms) })
+/** The viewport measures on one frame and scrolls the hero on the next. */
+async function flush(): Promise<void> {
+  vi.advanceTimersToNextFrame()
+  vi.advanceTimersToNextFrame()
 }
 
 function viewportMeta(): HTMLMetaElement {
@@ -112,6 +113,7 @@ function install(): () => void {
 }
 
 beforeEach(() => {
+  vi.useFakeTimers()
   document.head.innerHTML = ''
   document.body.innerHTML = ''
   document.body.removeAttribute('data-maid-conversation-active')
@@ -133,6 +135,7 @@ beforeEach(() => {
 afterEach(() => {
   for (const dispose of disposers) dispose()
   vi.restoreAllMocks()
+  vi.useRealTimers()
   vi.unstubAllGlobals()
   disposers = []
   document.documentElement.removeAttribute('data-maid-keyboard')

@@ -10,6 +10,11 @@
     "maid-atelier/src/client/customization.ts",
     "orca-link/src/client/customization.ts",
     "orca-link/src/client/settings-overlay.ts",
+    "shared/skin-slots.mts",
+    "orca-link/src/css-modules.d.ts",
+    "orca-link/src/client/headline-slot.tsx",
+    "orca-link/src/client/sidebar-slots.tsx",
+    "orca-link/src/client/scene.tsx",
     "shared/attribute-lease.ts"
   ]
 }
