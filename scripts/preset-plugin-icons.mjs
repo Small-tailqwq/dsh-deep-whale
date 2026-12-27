@@ -8,6 +8,7 @@ export const PRESET_PLUGIN_ICONS = [
   { item: 'subagent', art: 'subagent' },
   { item: 'web-search', art: 'search' },
   { item: 'ui-cua', art: 'computer-use' },
+  { item: 'auxiliary-model:session-title', art: 'session-titles' },
   { package: '@deepseek-ai/dsh-experimental-voice-input-bundle', art: 'voice-input' },
   { package: '@deepseek-ai/dsh-experimental-plugin-market-bundle', art: 'plugin-market' },
   { package: '@deepseek-ai/dsh-experimental-auto-review', art: 'auto-review' },
@@ -21,7 +22,6 @@ export const PRESET_PLUGIN_ICONS = [
   { package: '@deepseek-ai/dsh-experimental-inspector-profile', art: 'inspector' },
   { package: '@deepseek-ai/dsh-experimental-session-search', art: 'session-search' },
   { package: '@deepseek-ai/dsh-experimental-terminal-bundle', art: 'terminal' },
-  { package: '@deepseek-ai/dsh-experimental-ralph-bundle', art: 'loop' },
   { package: '@deepseek-ai/dsh-timeline', art: 'timeline' },
   { package: '@deepseek-ai/dsh-read-aloud-bundle', art: 'read-aloud' },
   { package: '@deepseek-ai/dsh-client-ui-connectors', art: 'connectors' },
@@ -34,21 +34,35 @@ function targets(entry, bodyAttr) {
   const attributes = entry.item
     ? [`data-plugin-item="${entry.item}"`, `data-plugin-item-detail="${entry.item}"`]
     : [`data-plugin-package="${entry.package}"`, `data-plugin-detail="${entry.package}"`]
-  return [
-    `body[${bodyAttr}] [${attributes[0]}] > [class$="_cardHead"] > [class$="_cardIcon"]`,
-    `body[${bodyAttr}] [${attributes[1]}] > [class$="_detailTop"] > [class$="_detailHead"] > [class$="_cardIcon"]`,
-  ]
+  return {
+    row: `body[${bodyAttr}] [${attributes[0]}] > [class$="_entry"] > [class$="_icon"]`,
+    detail: `body[${bodyAttr}] [${attributes[1]}] > [class$="_hero"] > [class$="_identity"] > [class$="_icon"]`,
+  }
 }
 
 /** Embed the SVG source unchanged, with each image isolated from the page's SVG ids. */
 export function presetPluginIconCss(root) {
   const { bodyAttr } = JSON.parse(readFileSync(join(root, 'skin.json'), 'utf8'))
-  const bindings = PRESET_PLUGIN_ICONS.map(entry => ({ art: entry.art, selectors: targets(entry, bodyAttr) }))
+  const rows = [], details = []
+  const bindings = PRESET_PLUGIN_ICONS.map(entry => {
+    const { row, detail } = targets(entry, bodyAttr)
+    rows.push(row)
+    details.push(detail)
+    return { art: entry.art, selectors: [row, detail] }
+  })
   // MarketIcon renders a direct SVG only for the default or failed-image fallback.
-  bindings.push({ art: 'default', selectors: [
+  const market = [
     `body[${bodyAttr}] [data-plugin-tab="discover"] [data-market-entry] > [class$="_icon"]:has(> svg[viewBox="0 0 36 36"])`,
     `body[${bodyAttr}] [data-plugin-tab="discover"] [data-market-detail] > [class$="_detailHead"] > [class$="_icon"]:has(> svg[viewBox="0 0 36 36"])`,
-  ] })
+  ]
+  bindings.push({ art: 'default', selectors: market })
+  // The detail icon reserves ::after for its hairline border. List artwork is
+  // 22px in a 24px box, while details and market fallbacks use 36px.
+  const artwork = [
+    ...rows.map(selector => `${selector}::after`),
+    ...details.map(selector => `${selector}::before`),
+    ...market.map(selector => `${selector}::after`),
+  ]
   const all = bindings.flatMap(binding => binding.selectors)
   const mappings = bindings.map(({ art, selectors }) => {
     const svg = readFileSync(join(root, 'assets/plugin-icons', `${art}.svg`), 'utf8')
@@ -56,6 +70,7 @@ export function presetPluginIconCss(root) {
   })
   return `/* Generated from assets/plugin-icons/ by npm run build. */\n${mappings.join('\n')}
 ${all.join(',')}{position:relative}
+${rows.join(',')}{--dsh-preset-plugin-size:22px}
 ${all.flatMap(selector => [`${selector}>svg`, `${selector}>img`]).join(',')}{visibility:var(--dsh-preset-plugin-native,visible)}
-${all.map(selector => `${selector}::after`).join(',')}{content:"";display:var(--dsh-preset-plugin-display,none);position:absolute;inset:0;margin:auto;width:36px;height:36px;pointer-events:none;background:var(--dsh-preset-plugin-icon) center/contain no-repeat}\n`
+${artwork.join(',')}{content:"";display:var(--dsh-preset-plugin-display,none);position:absolute;inset:0;margin:auto;width:var(--dsh-preset-plugin-size,36px);height:var(--dsh-preset-plugin-size,36px);pointer-events:none;background:var(--dsh-preset-plugin-icon) center/contain no-repeat}\n`
 }

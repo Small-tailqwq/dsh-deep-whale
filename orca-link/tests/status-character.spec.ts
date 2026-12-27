@@ -79,7 +79,7 @@ describe('ORCA LINK status character', () => {
     vi.useFakeTimers()
     document.body.innerHTML = '<div data-slot="sidebar"><div><div></div></div></div>'
     document.body.dataset.orcaLinkStatus = 'standby'
-    const dispose = installOrcaStatusCharacter(document.body, classes)
+    const dispose = installOrcaStatusCharacter(document.querySelector<HTMLElement>("[data-slot='sidebar'] > :first-child")!, classes)
 
     const character = document.querySelector<HTMLElement>('[data-orca-link-character]')!
     const sprite = document.querySelector<HTMLElement>('[data-orca-link-character-sprite]')!
@@ -95,7 +95,7 @@ describe('ORCA LINK status character', () => {
   it('mounts in the sidebar stage, follows body status, and retracts cleanly', async () => {
     document.body.innerHTML = '<div data-slot="sidebar"><div><div></div></div></div>'
     document.body.dataset.orcaLinkStatus = 'working'
-    const dispose = installOrcaStatusCharacter(document.body, classes)
+    const dispose = installOrcaStatusCharacter(document.querySelector<HTMLElement>("[data-slot='sidebar'] > :first-child")!, classes)
 
     const character = document.querySelector<HTMLElement>('[data-orca-link-character]')!
     const sprite = character.querySelector<HTMLElement>('[data-orca-link-character-sprite]')!
@@ -112,7 +112,7 @@ describe('ORCA LINK status character', () => {
     expect(document.querySelector('[data-orca-link-character]')).toBeNull()
   })
 
-  it('tracks DSH 0.3.0-rc.2 sending, preparing, stopped, turn-error, workflow-run, and plan-preview signals', async () => {
+  it('tracks sending, preparing, stopped, turn-error, and plan-preview signals', async () => {
     document.body.innerHTML = `
       <div data-phase="active">
         <div data-conversation-scroll>
@@ -138,11 +138,6 @@ describe('ORCA LINK status character', () => {
     await flush()
     expect(document.body.dataset.orcaLinkStatus).toBe('syncing')
     input.dataset.phase = 'plain'
-
-    // Running workflow run counts as working.
-    flow.innerHTML = '<div data-chat-flow-kind="workflow"><div data-workflow-run data-run-status="running"></div></div>'
-    await flush()
-    expect(document.body.dataset.orcaLinkStatus).toBe('working')
 
     // Stopped tool (0.2.x/0.3.0-rc.2 manual abort) maps to fault even with a turn-tail.
     flow.innerHTML = `

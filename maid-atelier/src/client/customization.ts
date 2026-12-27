@@ -15,11 +15,11 @@ const ATTR_MODEL_EXIT = 'data-dsh-whale-maid-model-exit'
 const ATTR_MODEL = 'data-dsh-whale-model'
 const ATTR_FLASH_GLASSES = 'data-dsh-whale-maid-flash-glasses'
 const ATTR_COMPOSER_MODE = 'data-maid-composer-mode'
-const ATTR_COMPOSER_BOTTOM_ONLY = 'data-maid-composer-bottom-only'
 const ATTR_COMPOSER_EMBEDDED = 'data-maid-composer-embedded'
 const ATTR_PLAIN_PROCESS = 'data-maid-plain-process'
 const ATTR_SIDEBAR_LACE = 'data-maid-sidebar-lace'
 
+const COMPOSER_MODES = new Set(['persistent', 'scroll', 'bottom', 'capsule'])
 const WORKSPACE_FONTS = new Set(['serif', 'system', 'conversation'])
 
 // Keep the original banner height unless the user chooses a compact layout.
@@ -179,8 +179,8 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
     projector.set(ATTR_WORKSPACE_FONT, typeof workspaceFont === 'string' && WORKSPACE_FONTS.has(workspaceFont) ? workspaceFont : 'serif')
     projector.set(ATTR_FLASH_GLASSES, state.values.flashGlasses === true ? 'on' : 'off')
     synchronizeModelMode()
-    projector.set(ATTR_COMPOSER_MODE, typeof state.values.composerMode === 'string' ? state.values.composerMode : 'persistent')
-    projector.set(ATTR_COMPOSER_BOTTOM_ONLY, state.values.composerBottomOnly === true ? 'on' : 'off')
+    const composer = state.values.composerVisibility
+    projector.set(ATTR_COMPOSER_MODE, typeof composer === 'string' && COMPOSER_MODES.has(composer) ? composer : 'persistent')
     projector.set(ATTR_COMPOSER_EMBEDDED, state.values.composerEmbedded === true ? 'on' : 'off')
     properties.set(WORKSPACE_ROW_HEIGHT_PROPERTY, `${workspaceRowHeight(state.values.workspaceRowHeight)}px`)
     properties.set('--maid-scene-brightness-light', sceneBrightness(state.values.sceneBrightnessLight))
@@ -334,7 +334,7 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         unit: 'px',
       },
       {
-        key: 'composerMode',
+        key: 'composerVisibility',
         group: 'composer',
         type: 'select',
         label: '显示方式',
@@ -342,19 +342,15 @@ export function installMaidCustomization(root: HTMLElement = document.documentEl
         defaultValue: 'persistent',
         options: [
           { value: 'persistent', label: '始终显示', labelEn: 'Always visible' },
+          { value: 'scroll', label: '上滚时隐藏', labelEn: 'Hide on scroll up' },
+          { value: 'bottom', label: '只在底部显示', labelEn: 'Only at the bottom' },
           { value: 'capsule', label: '空闲时收起为胶囊', labelEn: 'Collapse to a capsule when idle' },
-          { value: 'scroll', label: '上滚隐藏，下滚显示', labelEn: 'Hide on scroll up, show on scroll down' },
         ],
-      },
-      {
-        key: 'composerBottomOnly',
-        group: 'composer',
-        type: 'boolean',
-        label: '只在底部显示',
-        labelEn: 'Only at the bottom',
-        description: '翻看上文时隐藏输入框，优先于「上滚隐藏」。',
-        descriptionEn: 'Hide the composer while reading back; takes precedence over hide on scroll.',
-        defaultValue: false,
+        // Bottom-only used to be a switch that overrode the mode select.
+        legacyValue: [
+          { key: 'composerBottomOnly', map: { true: 'bottom' } },
+          { key: 'composerMode', map: { persistent: 'persistent', scroll: 'scroll', capsule: 'capsule' } },
+        ],
       },
       {
         key: 'composerEmbedded',

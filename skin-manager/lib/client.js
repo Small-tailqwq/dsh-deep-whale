@@ -171,13 +171,17 @@ window.__ModuleLoader__.load({
 			return normalizeVisibilitySchedule(value, setting.defaultValue);
 		}
 		function settingSourceValue(setting, source) {
-			if (Object.hasOwn(source, setting.key)) return source[setting.key];
-			const legacy = setting.legacyValue;
-			if (legacy === void 0) return void 0;
-			const legacyValue = source[legacy.key];
-			if (typeof legacyValue !== "boolean" && typeof legacyValue !== "string" && typeof legacyValue !== "number") return;
-			const key = String(legacyValue);
-			return Object.hasOwn(legacy.map, key) ? legacy.map[key] : void 0;
+			const own = Object.hasOwn(source, setting.key) ? source[setting.key] : void 0;
+			const aliases = setting.legacyValue;
+			if (aliases === void 0) return own;
+			if (own !== void 0 && (setting.type !== "select" || setting.options.some((option) => option.value === own))) return own;
+			for (const { key, map } of Array.isArray(aliases) ? aliases : [aliases]) {
+				if (!Object.hasOwn(source, key)) continue;
+				const value = source[key];
+				if (typeof value !== "boolean" && typeof value !== "string" && typeof value !== "number") continue;
+				if (Object.hasOwn(map, String(value))) return map[String(value)];
+			}
+			return own;
 		}
 		function normalizeSkinValues(definition, value) {
 			const source = object(value);

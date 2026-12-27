@@ -2,7 +2,7 @@
   "name": "@smalltailqwq/dsh-client-ui-skin-maid-atelier",
   "description": "Two whale maids, navy lace and a chibi sidebar turn DSH into a maid atelier.",
   "icon": "assets/plugin-icon.png",
-  "version": "0.3.0-rc.4",
+  "version": "0.4.0-rc.1",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -55,7 +55,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh": ">=0.3.0-rc.2 <0.3.1-0"
+    "@deepseek-ai/dsh": ">=0.4.0-rc.1 <0.4.1-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": {
@@ -64,8 +64,10 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
+    "@types/react": "18.3.32",
     "jsdom": "29.1.1",
     "lightningcss": "^1.32.0",
+    "react": "18.3.1",
     "tsdown": "0.22.14",
     "vitest": "4.1.10"
   },

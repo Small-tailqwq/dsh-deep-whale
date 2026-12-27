@@ -44,9 +44,13 @@ client stylesheet. These skin artwork assets retain LICENSE-ARTWORK terms.
 The timeline, read-aloud, connectors, office-preview, auto-resume and
 liveshare presets are original geometric drawings for this skin.
 
+The package-add, update and enable glyphs in src/client/icons.ts are
+ORCA LINK artwork from the 0.4.0-alpha.1 preview. The session-title entry
+uses the existing session-titles.svg preset.
+
 The host SVG test fixtures in tests/fixtures/dsh-icons.json are
 rendered from deepseek-ai/deepseek-harness at commit
-22a53e17f6b4c38096bfa655da76c46f2f9887b3, copyright (c) 2026 DeepSeek,
+a27af8b2726eccfcbdbffc1c79b5100248bb81bc, copyright (c) 2026 DeepSeek,
 under the MIT License reproduced in tests/fixtures/DSH-LICENSE. These test
 fixtures are separate from the character artwork licensed above.
 

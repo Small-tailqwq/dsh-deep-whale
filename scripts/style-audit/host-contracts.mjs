@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from 'node:util'
+import { BRAND_MARK_SLOT, BRAND_NAME_SLOT, FRAME_SLOT, HEADLINE_SLOT, INPUT_OVERLAY_SLOT, SESSION_ACTION_SLOT } from '../../shared/skin-slots.mts'
 import { ts } from './inventory.mjs'
 
 function parse(path, text) {
@@ -6,6 +7,40 @@ function parse(path, text) {
   const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true)
   if (source.parseDiagnostics.length) throw new Error('Cannot parse ' + path + ': ' + source.parseDiagnostics[0].messageText)
   return source
+}
+
+// Both React occupants and typography depend on the shape of these anchors.
+const skinSlots = [
+  [HEADLINE_SLOT, 'hoc', 'root', true],
+  [FRAME_SLOT, 'hoc', 'root'],
+  [INPUT_OVERLAY_SLOT, 'list', 'session'],
+  [SESSION_ACTION_SLOT, 'hoc', 'root'],
+  [BRAND_MARK_SLOT, 'single', 'root'],
+  [BRAND_NAME_SLOT, 'single', 'root'],
+  ['sidebar.workspaces', 'single', 'root'],
+  ['conversation.hero.brand.mark', 'single', 'root'],
+  ['conversation.view', 'list', 'session'],
+  ['conversation.chat.flow', 'single', 'session'],
+  ['conversation.composer.bar', 'single', 'session-maybe'],
+  ['conversation.input.attachments', 'single', 'session-maybe'],
+  ['conversation.input.model', 'single', 'session'],
+  ['conversation.input.model.label', 'single', 'session', true],
+]
+
+export function skinSlotContracts(target) {
+  const issues = [], checked = []
+  for (const [name, kind, scope, inline = false] of skinSlots) {
+    const actual = target.slots.declarations.get(name)
+    const render = target.slots.renders.get(name)
+    checked.push(name)
+    if (!isDeepStrictEqual(actual, { kind, scope, inline })) {
+      issues.push(`Review slot ${name}: expected ${kind}/${scope}${inline ? ' inline' : ''}, found ${JSON.stringify(actual) ?? 'no declaration'}`)
+    }
+    if (!render) issues.push('Review missing slot renderer: ' + name)
+    else if (kind === 'hoc' && !render.children) issues.push('Review slot children: ' + name)
+    if (name === FRAME_SLOT && render && !render.hero) issues.push('Review frame hero prop: ' + name)
+  }
+  return { checked, issues }
 }
 
 export function visibleBundles(text) {

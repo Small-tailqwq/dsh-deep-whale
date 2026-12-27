@@ -33,14 +33,9 @@ Nhấp vào ảnh để xem kích thước đầy đủ.
 ## Cài đặt
 
 > [!IMPORTANT]
-> Giao diện được phát hành theo hai nhánh, mỗi nhánh có một tag npm và một branch riêng. Hãy chọn theo phiên bản DSH của bạn, và dùng cùng một nhánh cho trình quản lý và giao diện:
+> Cả hai giao diện trên nhánh `main` đã được kiểm thử với DSH `0.4.0-rc.1`. Hãy cập nhật trình quản lý và giao diện cùng lúc để giữ cách hiển thị ô nhập đã chọn.
 >
-> | Tag npm | Branch GitHub | Phiên bản DSH |
-> |---|---|---|
-> | `latest` | `main` | dòng 0.3 |
-> | `next` | `dev` | bản xem trước 0.4 |
->
-> Các bước bên dưới dùng `latest` và `main`. Với bản xem trước 0.4, thay `@latest` bằng `@next` và `#main` bằng `#dev`.
+> Các lệnh npm bên dưới dùng `@latest`. Nếu tag này vẫn trỏ đến bản 0.3, hãy làm theo hướng dẫn cài từ GitHub với `#main`. Nếu dùng DSH 0.3.0, thay `@latest` bằng `@0.3.0-rc.4` hoặc `#main` bằng `#v0.3.0-rc.4`.
 
 > [!NOTE]
 > Nếu bạn dùng dsh-web (đã cài `@linxin666/dsh-web-all`), hãy cài `maid-atelier` và `orca-link` từ trung tâm giao diện của chính dsh-web, đừng chạy các lệnh bên dưới. Hai bản được điều chỉnh riêng, cài lẫn vào cùng một profile sẽ làm giao diện hiển thị sai.
@@ -118,7 +113,7 @@ Sau đó **khởi động lại DSH một lần**. Nếu đã cài trình quản
 
 ## Cập nhật
 
-**Từ trang plugin (desktop và Web):** với giao diện cài từ npm, mở nó trong **Plugins**, mở rộng **Versions**, chọn **Show prereleases**, rồi bấm nút cập nhật ở phiên bản cần dùng. DSH không tự thông báo bản cập nhật prerelease. Bạn cũng có thể gỡ giao diện, cài lại theo các bước trên rồi khởi động lại DSH.
+**Từ trang plugin (desktop và Web):** với giao diện cài từ npm, mở nó trong **Plugins**, mở danh sách phiên bản trong **Version information**, chọn **Show prereleases**, rồi bấm nút cập nhật ở phiên bản cần dùng. DSH không tự thông báo bản cập nhật prerelease. Bạn cũng có thể gỡ giao diện, cài lại theo các bước trên rồi khởi động lại DSH.
 
 **Nguồn npm, bằng dòng lệnh:** chạy lại lệnh cài đặt ở trên để nhận bản mới nhất của tag đó. Ví dụ:
 

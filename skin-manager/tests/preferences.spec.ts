@@ -39,6 +39,22 @@ describe('generic skin preferences', () => {
     })
   })
 
+  it('maps legacy keys in order when the own value is missing or retired', () => {
+    const renamed: SkinCustomizationDefinition = {
+      ...definition,
+      settings: [{
+        key: 'font', type: 'select', label: 'Font', defaultValue: 'system',
+        options: [{ value: 'system', label: 'System' }, { value: 'serif', label: 'Serif' }, { value: 'mono', label: 'Mono' }],
+        legacyValue: [{ key: 'useMono', map: { true: 'mono' } }, { key: 'font', map: { georgia: 'serif' } }],
+      }],
+    }
+    const font = (input: Record<string, unknown>) => normalizeSkinValues(renamed, input).font
+    expect(font({ font: 'georgia' })).toBe('serif')
+    expect(font({ font: 'georgia', useMono: true })).toBe('mono')
+    expect(font({ font: 'serif', useMono: true })).toBe('serif')
+    expect(font({ font: 'gone', useMono: false })).toBe('system')
+  })
+
   it('migrates the old fixed schema without carrying the obsolete cycle timer', () => {
     const storage = {
       getItem(key: string) {

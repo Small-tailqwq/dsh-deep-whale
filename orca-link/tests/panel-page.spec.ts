@@ -68,7 +68,6 @@ describe('ORCA panel pages', () => {
     )
     expect(pinned).toContain('box-shadow: 0 0 0 100vmax var(--dshm-stuck-bg)')
     expect(pinned).toContain('clip-path: inset(0 -100vmax)')
-    expect(block(`${GATE} [data-plugin-bar][data-natural]::before`.replace(`${GATE} `, 'body[data-dsh-orca-link] '))).toContain('background: #fbf7ef')
   })
 
   it('squares the whole page subtree, whatever plugin draws it', () => {

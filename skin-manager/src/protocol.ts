@@ -78,8 +78,12 @@ interface SettingBase<T> {
   disabledWhen?: string
   /** Only render this control while the referenced value matches one of these values. */
   visibleWhen?: SkinSettingVisibility
-  /** Use a mapped legacy key only while this setting has no stored value of its own. */
-  legacyValue?: LegacySettingValue<T>
+  /**
+   * Mapped legacy keys, tried in order while this setting has no usable stored
+   * value of its own: nothing stored, or a select option that no longer exists.
+   * A manager that predates the array form falls back to `defaultValue`.
+   */
+  legacyValue?: LegacySettingValue<T> | readonly LegacySettingValue<T>[]
 }
 
 export interface BooleanSetting extends SettingBase<boolean> {

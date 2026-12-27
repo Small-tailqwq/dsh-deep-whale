@@ -43,18 +43,18 @@ describe('preset plugin icons', () => {
   })
 
   it.each(['maid-atelier', 'orca-link'])('%s matches installed and market fallback owners while preserving custom images', skin => {
-    // Mirror 177e67313e96: CardHead, DetailTop, EntryCard and EntryDetail.
+    // MyPluginsWorkspace, PluginDetailHero, EntryCard and EntryDetail in DSH 0.4.0-rc.1.
     document.body.innerHTML = `
-      <li data-plugin-item="shell"><div class="host_cardHead"><span class="host_cardIcon" id="shell"><svg></svg></span></div></li>
-      <li data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"><div class="host_cardHead"><span class="host_cardIcon" id="voice"><img src="/voice.svg"></span></div></li>
-      <li data-plugin-package="@deepseek-ai/dsh-timeline"><div class="host_cardHead"><span class="host_cardIcon" id="timeline"><img src="/timeline.svg"></span></div></li>
-      <li data-plugin-item="ui-cua"><div class="host_cardHead"><span class="host_cardIcon" id="cua-card"><img src="/cua.svg"></span></div></li>
-      <div data-plugin-item-detail="ui-cua"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="cua"><img src="/cua.svg"></span></div></div></div>
-      <div data-plugin-detail="@deepseek-ai/dsh-subagent-codex"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="codex"><img src="/codex.svg"></span></div></div>
-        <li data-plugin-package="third-party"><div class="host_cardHead"><span class="host_cardIcon" id="nested"><svg></svg></span></div></li>
+      <div data-plugin-item="shell"><button class="host_entry"><span class="host_icon" id="shell"><svg></svg></span></button></div>
+      <div data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"><button class="host_entry"><span class="host_icon" id="voice"><img src="/voice.svg"></span></button></div>
+      <div data-plugin-package="@deepseek-ai/dsh-timeline"><button class="host_entry"><span class="host_icon" id="timeline"><img src="/timeline.svg"></span></button></div>
+      <div data-plugin-item="ui-cua"><button class="host_entry"><span class="host_icon" id="cua-row"><img src="/cua.svg"></span></button></div>
+      <div data-plugin-item-detail="ui-cua"><div class="host_hero"><div class="host_identity"><span class="host_icon" id="cua"><img src="/cua.svg"></span></div></div></div>
+      <div data-plugin-detail="@deepseek-ai/dsh-subagent-codex"><div class="host_hero"><div class="host_identity"><span class="host_icon" id="codex"><img src="/codex.svg"></span></div></div>
+        <div data-plugin-package="third-party"><button class="host_entry"><span class="host_icon" id="nested"><svg></svg></span></button></div>
       </div>
-      <div data-plugin-item-detail="web-search"><div class="host_detailTop"><div class="host_detailHead"><span class="host_cardIcon" id="search"><svg></svg></span></div></div></div>
-      <li data-plugin-package="third-party"><div class="host_cardHead"><span class="host_cardIcon" id="unknown"><svg></svg></span></div></li>
+      <div data-plugin-item-detail="web-search"><div class="host_hero"><div class="host_identity"><span class="host_icon" id="search"><svg></svg></span></div></div></div>
+      <div data-plugin-package="third-party"><button class="host_entry"><span class="host_icon" id="unknown"><svg></svg></span></button></div>
       <div data-plugin-tab="discover">
         <ul>
           <li data-market-entry="third-party"><span class="market_icon" id="market-default"><svg viewBox="0 0 36 36"></svg></span></li>
@@ -76,10 +76,19 @@ describe('preset plugin icons', () => {
     cleanups.push(() => definition.apply(null))
     definition.apply(enabled)
     const rules = [...skinStyle.sheet!.cssRules] as CSSStyleRule[]
-    for (const id of ['shell', 'voice', 'timeline', 'cua-card', 'cua', 'codex', 'search', 'market-default', 'market-detail']) {
+    for (const id of ['shell', 'voice', 'timeline', 'cua-row', 'cua', 'codex', 'search', 'market-default', 'market-detail']) {
       const target = document.getElementById(id)!
       expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(true)
     }
+    const sizes = rules.find(rule => rule.style.getPropertyValue('--dsh-preset-plugin-size') === '22px')!
+    const artwork = rules.find(rule => rule.style.getPropertyValue('content') === '""')!
+    expect(document.getElementById('shell')!.matches(sizes.selectorText)).toBe(true)
+    for (const id of ['cua', 'market-default', 'market-detail']) {
+      expect(document.getElementById(id)!.matches(sizes.selectorText), id).toBe(false)
+    }
+    // PluginDetailHero already uses ::after for its border.
+    expect(artwork.selectorText).toContain('[class$="_identity"] > [class$="_icon"]::before')
+    expect(artwork.selectorText).not.toContain('[class$="_identity"] > [class$="_icon"]::after')
     for (const id of ['nested', 'unknown', 'market-image', 'market-nested', 'outside-market']) {
       const target = document.getElementById(id)!
       expect(rules.some(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && target.matches(rule.selectorText)), id).toBe(false)
@@ -88,7 +97,7 @@ describe('preset plugin icons', () => {
     expect(document.body.innerHTML).toBe(original)
   })
 
-  it.each(['maid-atelier', 'orca-link'])('uses the reviewed %s artwork on every visible experimental card and detail', skin => {
+  it.each(['maid-atelier', 'orca-link'])('uses the reviewed %s artwork on every visible experimental row and detail', skin => {
     const expected: Record<string, string> = JSON.parse(readFileSync(resolve('tests/fixtures/experimental-icons.json'), 'utf8'))
     const root = resolve('..', skin)
     const style = document.createElement('style')
@@ -101,10 +110,12 @@ describe('preset plugin icons', () => {
     for (const [name, art] of Object.entries(expected)) {
       const pkg = '@deepseek-ai/dsh-' + name
       document.body.innerHTML = `
-        <li data-plugin-package="${pkg}"><div class="x_cardHead"><span class="x_cardIcon"><img></span></div></li>
-        <div data-plugin-detail="${pkg}"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img></span></div></div></div>`
+        <div data-plugin-package="${pkg}"><button class="x_entry"><span class="x_icon"><img></span></button></div>
+        <div data-plugin-detail="${pkg}"><div class="x_hero"><div class="x_identity"><span class="x_icon"><img></span></div></div></div>`
       const svg = readFileSync(join(root, 'assets/plugin-icons', art + '.svg'), 'utf8')
-      for (const icon of document.querySelectorAll('.x_cardIcon')) {
+      const icons = document.querySelectorAll('.x_icon')
+      expect(icons, pkg).toHaveLength(2)
+      for (const icon of icons) {
         const matched = rules.filter(rule => rule.style.getPropertyValue('--dsh-preset-plugin-icon') && icon.matches(rule.selectorText))
         expect(matched, pkg).toHaveLength(1)
         // CSSOM serializes parentheses in unquoted data URLs as CSS escapes.
@@ -114,7 +125,10 @@ describe('preset plugin icons', () => {
     }
   })
 
-  it.each(['maid-atelier', 'orca-link'])('applies %s computer-use artwork and hides native img on built-in ui-cua card and detail', skin => {
+  it.each(['maid-atelier', 'orca-link'].flatMap(skin => [
+    [skin, 'computer-use', 'ui-cua'],
+    [skin, 'session-titles', 'auxiliary-model:session-title'],
+  ]))('applies %s %s artwork and hides native img on built-in %s row and detail', (skin, art, item) => {
     const root = resolve('..', skin)
     const style = document.createElement('style')
     style.textContent = readFileSync(join(root, 'src/client/plugin-icons.generated.module.css'), 'utf8')
@@ -123,15 +137,15 @@ describe('preset plugin icons', () => {
     document.body.setAttribute(attr, '')
     cleanups.push(() => { style.remove(); document.body.removeAttribute(attr) })
     document.body.innerHTML = `
-      <li data-plugin-item="ui-cua"><div class="x_cardHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></li>
-      <div data-plugin-item-detail="ui-cua"><div class="x_detailTop"><div class="x_detailHead"><span class="x_cardIcon"><img src="/cua.svg"></span></div></div></div>`
+      <div data-plugin-item="${item}"><button class="x_entry"><span class="x_icon"><img src="/native.svg"></span></button></div>
+      <div data-plugin-item-detail="${item}"><div class="x_hero"><div class="x_identity"><span class="x_icon"><img src="/native.svg"></span></div></div></div>`
     const rules = [...style.sheet!.cssRules] as CSSStyleRule[]
-    const svg = readFileSync(join(root, 'assets/plugin-icons/computer-use.svg'), 'utf8')
+    const svg = readFileSync(join(root, 'assets/plugin-icons', `${art}.svg`), 'utf8')
     const definition = createPresetPluginIcons()
     cleanups.push(() => definition.apply(null))
     definition.apply(enabled)
     expect(getComputedStyle(document.documentElement).getPropertyValue('--dsh-preset-plugin-native')).toBe('hidden')
-    const icons = document.querySelectorAll('.x_cardIcon')
+    const icons = document.querySelectorAll('.x_icon')
     expect(icons).toHaveLength(2)
     for (const icon of icons) {
       const img = icon.querySelector('img')!

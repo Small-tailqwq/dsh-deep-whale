@@ -33,14 +33,9 @@ Click an image for the full size.
 ## Installation
 
 > [!IMPORTANT]
-> The skins ship in two lines, each with its own npm tag and repository branch. Pick the one for your DSH version, and use the same line for the manager and the skins:
+> Both skins on `main` have been tested with DSH `0.4.0-rc.1`. Update the manager and skins together to keep your composer visibility settings.
 >
-> | npm tag | GitHub branch | DSH version |
-> |---|---|---|
-> | `latest` | `main` | 0.3 series |
-> | `next` | `dev` | 0.4 preview |
->
-> The steps below use `latest` and `main`. On the 0.4 preview, replace `@latest` with `@next` and `#main` with `#dev`.
+> The npm examples use `@latest`. If it still points to a 0.3 release, use the GitHub instructions for `#main` below. On DSH 0.3.0, replace `@latest` with `@0.3.0-rc.4` or `#main` with `#v0.3.0-rc.4`.
 
 > [!NOTE]
 > If you use dsh-web (you installed `@linxin666/dsh-web-all`), install `maid-atelier` and `orca-link` from dsh-web's own skin center instead of running the commands below. The two distributions are adapted separately, and mixing them in one profile breaks the layout.
@@ -118,7 +113,7 @@ Then **restart DSH once**. If you installed the manager, open **Settings → Ski
 
 ## Updating
 
-**From the plugin page (desktop and Web):** for a skin installed from npm, open it under **Plugins**, expand **Versions**, tick **Show prereleases**, then click the update button on the version you want. DSH does not announce prerelease updates on its own. You can also uninstall the skin, reinstall it with the steps above, and restart DSH.
+**From the plugin page (desktop and Web):** for a skin installed from npm, open it under **Plugins**, expand the available releases under **Version information**, tick **Show prereleases**, then click the update button on the version you want. DSH does not announce prerelease updates on its own. You can also uninstall the skin, reinstall it with the steps above, and restart DSH.
 
 **npm installs, from the command line:** rerun the install command above to get the newest release on that tag. For example:
 

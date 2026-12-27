@@ -61,7 +61,7 @@ describe('ORCA LINK streaming cost', () => {
     document.body.dataset.orcaLinkStatus = 'complete'
     const cls = { character: 'c', characterBubble: 'b', characterFrame: 'f', characterSprite: 's' }
     const spy = vi.spyOn(window, 'setTimeout')
-    const dispose = installOrcaStatusCharacter(document.body, cls)
+    const dispose = installOrcaStatusCharacter(document.querySelector<HTMLElement>("[data-slot='sidebar'] > :first-child")!, cls)
     await vi.advanceTimersByTimeAsync(2_000)
     const settledCalls = spy.mock.calls.length
     await vi.advanceTimersByTimeAsync(5_000)

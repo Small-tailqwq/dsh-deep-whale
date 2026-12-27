@@ -29,7 +29,7 @@ DeepSeek Harness Web GUI 的深海女仆工坊皮肤：两位鲸鱼娘女仆、�
 dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest'
 ```
 
-`@latest` 适用于 DSH 0.3 系列；DSH 0.4 预览版请把命令里的 `@latest` 都换成 `@next`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
+请同时更新皮肤和管理器。DSH `0.4.0-rc.1` 用户若发现 `@latest` 仍指向 0.3 版，请从 GitHub 的 `main` 分支安装。DSH 0.3.0 用户可将 `@latest` 换成 `@0.3.0-rc.4`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
 
 首次安装后重启一次 DSH，然后在“设置 → 皮肤管理”中选择“深海女仆工坊”；之后切换走配置热重载。独立子包 link 仅用于本地开发。
 

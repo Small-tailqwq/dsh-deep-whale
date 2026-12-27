@@ -4,7 +4,7 @@ A DeepSeek Harness (DSH) plugin for switching between installed skins and tuning
 
 ![皮肤管理器功能预览](https://raw.githubusercontent.com/Small-tailqwq/dsh-deep-whale/main/skin-manager/docs/preview.zh.svg)
 
-当前适配官方 `dsh-v0.3.0-rc.4`（`22a53e17f6b4c38096bfa655da76c46f2f9887b3`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
+当前适配官方 `dsh-v0.4.0-rc.1`（`a27af8b2726eccfcbdbffc1c79b5100248bb81bc`），管理请求使用 WebServer 的路由认证和 owner 身份参数；早于 0.2.3-alpha.2 的宿主没有这套路由接口。
 
 `skin-manager` 是常驻的通用皮肤管理模块。它在 DSH 设置页注册“皮肤管理”一级页面，并提供：
 
@@ -29,7 +29,7 @@ A DeepSeek Harness (DSH) plugin for switching between installed skins and tuning
 dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-maid-atelier@latest' && dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-orca-link@latest'
 ```
 
-`@latest` 适用于 DSH 0.3 系列；DSH 0.4 预览版请把命令里的 `@latest` 都换成 `@next`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
+请同时更新皮肤和管理器。DSH `0.4.0-rc.1` 用户若发现 `@latest` 仍指向 0.3 版，请从 GitHub 的 `main` 分支安装。DSH 0.3.0 用户可将 `@latest` 换成 `@0.3.0-rc.4`。桌面版安装、从 GitHub 安装、更新与排错见[仓库 README](https://github.com/Small-tailqwq/dsh-deep-whale#readme)（[English](https://github.com/Small-tailqwq/dsh-deep-whale/blob/main/README.en.md)）。
 
 首次安装后重启一次 DSH；首次重启时管理器兜底检测到两套及以上皮肤同时启用会原子回退官方默认，之后在“设置 → 皮肤管理”切换。本地开发时对 skin-manager 与皮肤目录分别以绝对路径 link，不要与 npm 安装混跑（同一包名，后 add 覆盖）。
 
@@ -80,7 +80,9 @@ const dispose = exposeSkinCustomization({
 })
 ```
 
-使用 `visibleWhen.anyOf` 时，顶层的 `key` 和 `values` 也要对应其中一个条件，旧版管理器只读取这两个字段。完整类型见 [protocol.ts](src/protocol.ts)。
+使用 `visibleWhen.anyOf` 时，顶层的 `key` 和 `values` 也要对应其中一个条件，旧版管理器只读取这两个字段。
+
+设置项改名或合并时，可以用 `legacyValue` 映射旧值。传入数组时，管理器依次查找并采用第一个匹配项。当前值有效时优先使用当前值，下拉框已移除的选项也可以通过映射迁移。完整类型见 [protocol.ts](src/protocol.ts)。
 
 将返回的 `dispose` 注册到皮肤的 Cordis effect 中。
 

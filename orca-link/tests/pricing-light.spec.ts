@@ -413,7 +413,7 @@ describe('ORCA LINK pricing light model and desktop caption', () => {
   const composer = (model: string): string => (
     '<div data-composer-card><div class="trailing">'
     + '<button aria-haspopup="menu"><span class="u91W7W_triggerLabel">Balanced</span></button>'
-    + `<div data-slot="conversation.input.model"><button aria-haspopup="menu" title="${model}" aria-label="${model}"><span class="u91W7W_triggerLabel">${model}</span></button></div>`
+    + `<div data-slot="conversation.input.model"><button aria-haspopup="menu" title="${model}" aria-label="${model}"><span data-slot="conversation.input.model.label">${model}</span></button></div>`
     + '</div></div>'
   )
   const mountBody = (model: string, collapsed = false): void => {
@@ -422,7 +422,7 @@ describe('ORCA LINK pricing light model and desktop caption', () => {
       + `${composer(model)}</div>`
   }
   const light = (): HTMLElement => document.body.querySelector<HTMLElement>('[data-orca-link-price-light]')!
-  const modelText = (): Text => document.body.querySelector("[data-slot='conversation.input.model'] [class*='triggerLabel']")!.firstChild as Text
+  const modelText = (): Text => document.body.querySelector("[data-slot='conversation.input.model'] [data-slot='conversation.input.model.label']")!.firstChild as Text
   const modelControl = (): HTMLButtonElement => document.body.querySelector("[data-slot='conversation.input.model'] button")!
   const flush = (): Promise<void> => new Promise(resolve => { setTimeout(resolve, 0) })
 
@@ -463,13 +463,24 @@ describe('ORCA LINK pricing light model and desktop caption', () => {
     dispose()
   })
 
+  it('follows a model id change when a label plugin keeps the same alias', async () => {
+    mountBody('Custom name')
+    modelControl().innerHTML = '<span data-model-id="deepseek-v4-flash"><span data-slot="conversation.input.model.label">Alias</span></span>'
+    const dispose = installOrcaPricingLight(document.body, classes, () => beijing(5, 10, 0), true)
+    expect(light().hasAttribute('data-orca-link-price-other-model')).toBe(false)
+    modelControl().querySelector('[data-model-id]')!.setAttribute('data-model-id', 'other')
+    await flush()
+    expect(light().hasAttribute('data-orca-link-price-other-model')).toBe(true)
+    dispose()
+  })
+
   it('scopes model detection to its slot and falls back to title and ARIA labels', async () => {
     mountBody('DeepSeek V4 Flash')
     const dispose = installOrcaPricingLight(document.body, classes, () => beijing(5, 10, 0), true)
     expect(light().hasAttribute('data-orca-link-price-other-model')).toBe(false)
 
-    // A changed CSS-module token falls back to the model control's title.
-    modelControl().querySelector('span')!.className = 'renamedLabel'
+    // Unresolved choices have no label slot and use the control's title.
+    modelControl().querySelector('span')!.removeAttribute('data-slot')
     modelControl().setAttribute('title', 'Claude Sonnet 5')
     await flush()
     expect(light().hasAttribute('data-orca-link-price-other-model')).toBe(true)

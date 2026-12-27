@@ -120,7 +120,7 @@ describe('maid customization declaration', () => {
     window.addEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
     const dispose = installMaidCustomization()
     const definition = registration!.definition
-    expect(definition.settings.map(setting => setting.key)).toEqual(['artwork', 'modelExit', 'mobileModelExit', 'flashGlasses', 'sfwMode', 'sceneBrightnessLight', 'plainProcess', 'font', 'workspaceFont', 'sidebarLace', 'workspaceRowHeight', 'composerMode', 'composerBottomOnly', 'composerEmbedded'])
+    expect(definition.settings.map(setting => setting.key)).toEqual(['artwork', 'modelExit', 'mobileModelExit', 'flashGlasses', 'sfwMode', 'sceneBrightnessLight', 'plainProcess', 'font', 'workspaceFont', 'sidebarLace', 'workspaceRowHeight', 'composerVisibility', 'composerEmbedded'])
     const state = {
       values: normalizeSkinValues(definition, { artwork: true, sfwMode: { enabled: true, outside: 'visible', ranges: [] }, font: 'serif', modelExit: false, mobileNav: 'topbar', composerMode: 'scroll' }),
       visibility: { sfwMode: false },
@@ -131,7 +131,6 @@ describe('maid customization declaration', () => {
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-art')).toBe('hidden')
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-font')).toBe('serif')
     expect(document.documentElement.getAttribute('data-maid-composer-mode')).toBe('scroll')
-    expect(document.documentElement.getAttribute('data-maid-composer-bottom-only')).toBe('off')
     // A value stored by the retired phone-navigation setting projects nothing.
     expect(document.documentElement.hasAttribute('data-maid-nav-mode')).toBe(false)
     expect(document.documentElement.getAttribute('data-dsh-whale-maid-model-exit')).toBe('disabled')
@@ -163,11 +162,17 @@ describe('maid customization declaration', () => {
     const receive = (event: Event) => { registration = (event as CustomEvent<SkinCustomizationRegistration>).detail }
     window.addEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
     const dispose = installMaidCustomization()
-    const composerMode = registration!.definition.settings.find(setting => setting.key === 'composerMode')
-    expect(composerMode?.type).toBe('select')
-    expect(composerMode && composerMode.type === 'select' ? composerMode.options.map(option => option.value) : []).toEqual(['persistent', 'capsule', 'scroll'])
-    expect(composerMode && composerMode.type === 'select' ? composerMode.options.map(option => option.label) : []).toEqual(['始终显示', '空闲时收起为胶囊', '上滚隐藏，下滚显示'])
-    expect(composerMode && composerMode.type === 'select' ? composerMode.options.map(option => option.labelEn) : []).toEqual(['Always visible', 'Collapse to a capsule when idle', 'Hide on scroll up, show on scroll down'])
+    const definition = registration!.definition
+    const composer = definition.settings.find(setting => setting.key === 'composerVisibility')
+    expect(composer && composer.type === 'select' ? composer.options.map(option => option.value) : []).toEqual(['persistent', 'scroll', 'bottom', 'capsule'])
+    const migrated = (input: Record<string, unknown>) => normalizeSkinValues(definition, input).composerVisibility
+    expect(migrated({})).toBe('persistent')
+    expect(migrated({ composerMode: 'capsule' })).toBe('capsule')
+    expect(migrated({ composerMode: 'scroll', composerBottomOnly: false })).toBe('scroll')
+    expect(migrated({ composerMode: 'scroll', composerBottomOnly: true })).toBe('bottom')
+    expect(migrated({ composerBottomOnly: true, composerVisibility: 'persistent' })).toBe('persistent')
+    definition.apply({ values: normalizeSkinValues(definition, { composerBottomOnly: true }), visibility: {} })
+    expect(document.documentElement.getAttribute('data-maid-composer-mode')).toBe('bottom')
     dispose()
     window.removeEventListener(SKIN_CUSTOMIZATION_REGISTER_EVENT, receive)
   })
