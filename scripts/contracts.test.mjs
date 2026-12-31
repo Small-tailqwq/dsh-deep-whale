@@ -63,6 +63,21 @@ test('selector checks distinguish skin roots, local relational matches, and keyf
   checkCss('.card {background:var(--dsw-alias-settings-card-fill)}', undefined, true)
 })
 
+test('MIT text stays separate from artwork terms in packages and translated READMEs', () => {
+  const mit = read('LICENSE')
+  assert.match(mit, /^MIT License\n\nCopyright [^\n]+\n\nPermission is hereby granted,[\s\S]+SOFTWARE\.\n?$/)
+  for (const pkg of packages) assert.equal(read(pkg, 'LICENSE'), mit, pkg)
+
+  const notice = read('NOTICE')
+  for (const id of skins) {
+    assert.ok(notice.includes(id + '/NOTICE') && notice.includes(id + '/LICENSE-ARTWORK'), id)
+  }
+  const readmes = readdirSync(repository).filter(name => /^README(?:\.[\w-]+)?\.md$/.test(name))
+  for (const file of [...readmes, ...skins.map(id => id + '/README.md')]) {
+    assert.equal(read(file).trimEnd().split('\n').at(-1), '**Software code: MIT；Artwork: CC BY-NC-SA 4.0**', file)
+  }
+})
+
 for (const pkg of packages) {
   const meta = json(pkg, 'package.json')
   test(pkg + ' ships its declared module, patch and locally resolved resources', async () => {
@@ -71,6 +86,8 @@ for (const pkg of packages) {
     assert.equal(lock.name, meta.name)
     assert.equal(lock.packages[''].name, meta.name)
     assert.equal(lock.packages[''].version, meta.version)
+    assert.equal(lock.packages[''].license, meta.license)
+    assert.equal(meta.license, skins.includes(pkg) ? '(MIT AND CC-BY-NC-SA-4.0)' : 'MIT')
     assert.equal(meta.dsh.client.platform, 'web')
     assert.equal(meta.dsh.bundle.patch, './cordis.patch.yml')
     assert.equal(meta.exports['./client'], './lib/client.js')
@@ -151,7 +168,6 @@ test('both skins track the reviewed host and ship attributable artwork', () => {
       assert.ok(notice.includes(credit), id + ' is missing ' + credit)
     }
     if (id === 'maid-atelier') assert.match(notice, /ZipZipPipe[\s\S]+pixiv.net\/users\/18604994/)
-    assert.match(read(id, 'LICENSE'), /MIT License/)
     const runtime = readdirSync(join(repository, id, 'assets/runtime')).filter(path => path !== 'manifest.json')
     assert.deepEqual(runtime.sort(), json(id, 'assets/runtime/manifest.json'))
   }

@@ -1,0 +1,40 @@
+dsh-deep-whale
+==============
+
+Software code
+-------------
+The MIT License in LICENSE covers project-owned software, including source
+code, scripts, configuration and the code portions of generated bundles.
+
+Artwork
+-------
+This project's MIT grant excludes artwork. The artwork in maid-atelier and
+orca-link retains its existing CC BY-NC-SA 4.0 license. Copyright remains
+with the respective rights holders. Both skins build on the whale-girl
+character by 上善. The maid-atelier skin also builds on ZipZipPipe's maid
+redesign. Small-tailqwq created the skin adaptations.
+
+This covers character designs and illustrations, backgrounds, button graphics,
+decorations, icons, previews and other images, including AI-generated and
+AI-assisted images. Embedded or transformed copies retain the same terms,
+including artwork in source files, CSS, data URLs and lib/ bundles.
+
+No commercial use of the artwork is granted here. When sharing artwork,
+preserve the full attribution chain and license notices, indicate changes
+and share adaptations under the same terms. Each skin includes its own
+credits and license text.
+
+  maid-atelier/NOTICE    maid-atelier/LICENSE-ARTWORK
+  orca-link/NOTICE       orca-link/LICENSE-ARTWORK
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Third-party materials and earlier versions
+-----------------------------------------
+Third-party materials and contributions retain their applicable notices
+and licenses unless their rights holders authorize MIT licensing. The
+DeepSeek test fixtures identified in orca-link/NOTICE retain the MIT
+License in orca-link/tests/fixtures/DSH-LICENSE.
+
+Permissions already granted for previously distributed versions remain
+in effect.

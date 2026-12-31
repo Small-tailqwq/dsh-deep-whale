@@ -1,6 +1,23 @@
 maid-atelier (深海女仆工坊 · Abyssal Maid Atelier)
 ====================================================
 
+Licensing scope
+
+LICENSE (MIT) covers project-owned source code, scripts, configuration
+and the code portions of generated bundles. Artwork is excluded from MIT.
+
+LICENSE-ARTWORK (CC BY-NC-SA 4.0) covers this skin's character designs,
+illustrations, backgrounds, button graphics, decorations, icons, previews
+and other images, including AI-generated and AI-assisted images. Embedded
+and transformed copies retain these terms, including artwork in source
+files, CSS, data URLs and lib/ bundles. Copyright remains with the respective
+rights holders. When sharing the artwork, retain the credits and license
+notices and indicate any changes.
+
+Third-party materials and contributions retain their applicable notices
+and licenses unless their rights holders authorize MIT licensing.
+Permissions already granted for earlier versions remain in effect.
+
 Third-party derivative notice (CC BY-NC-SA 4.0 attribution chain)
 
 This skin's artwork is a tertiary derivative. Per the ShareAlike and
@@ -32,9 +49,6 @@ chain is credited:
 
 Artwork usage terms (LICENSE-ARTWORK): CC BY-NC-SA 4.0 —— 署名 (attribution) 必须保留以上完整创作链；
 非商业性使用 (non-commercial only)；衍生作品必须以相同方式共享 (share-alike)。
-
-Software code is covered by LICENSE (MIT). Artwork copyright remains with the
-respective authors above, including embedded and transformed copies.
 
 The preset plugin SVGs in assets/plugin-icons/ are included unchanged in the
 client stylesheet. These skin artwork assets retain LICENSE-ARTWORK terms.

@@ -43,7 +43,7 @@
     "orca",
     "whale"
   ],
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "(MIT AND CC-BY-NC-SA-4.0)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Small-tailqwq/dsh-deep-whale.git",

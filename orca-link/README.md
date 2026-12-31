@@ -47,14 +47,12 @@ dsh plugin --profile web add '@smalltailqwq/dsh-client-ui-skin-deep-whale-manage
 
 ## 素材来源与许可
 
-本皮肤代码采用 **MIT**；全部美术资源（包括 AI 生成及加工的图片）**禁止商业性使用**，保留相应权利人的版权及既有 **CC BY-NC-SA 4.0** 授权（署名、非商业、相同方式共享）。内嵌于代码或构建产物中的图片同样遵守美术许可。
+本皮肤代码采用 [MIT](LICENSE)。角色形象、立绘、背景、图标等全部美术资源（含 AI 生成或辅助制作的图片）版权归各自权利人所有，沿用 [CC BY-NC-SA 4.0](LICENSE-ARTWORK)，**禁止商业性使用**。随包分发、转换或嵌入代码和构建产物的美术资源仍适用美术许可。分享时须保留完整署名和许可声明，注明所作修改，并以相同方式共享改编作品。
 
-皮肤素材为衍生创作，署名链（详见 `NOTICE`）：
+本皮肤为衍生创作，许可范围和完整署名见 [NOTICE](NOTICE)。
 
 1. **一创 上善**（[Pixiv](https://www.pixiv.net/users/62155430) · [Bilibili：上善无形](https://b23.tv/8h5L4xz)）—— 鲸鱼娘角色形象原作者
 2. **二创（本皮肤）Small-tailqwq** —— 基于上善原作角色身份的 ORCA LINK 皮肤场景、状态角色图集与 UI 素材衍生设计
-
-许可范围与 MIT 正文见 [LICENSE](LICENSE)，美术许可正文见 [LICENSE-ARTWORK](LICENSE-ARTWORK)，署名链见 [NOTICE](NOTICE)。
 
 ## 开发与构建
 
@@ -69,4 +67,4 @@ PNG/WebP 以原字节随包分发，通过宿主同源资源路由加载。升�
 
 ## 许可
 
-许可范围与 MIT 正文见 [LICENSE](LICENSE)，美术许可正文见 [LICENSE-ARTWORK](LICENSE-ARTWORK)，署名链见 [NOTICE](NOTICE)。
+**Software code: MIT；Artwork: CC BY-NC-SA 4.0**

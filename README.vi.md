@@ -291,6 +291,13 @@ Các PR sau xung đột với implementation upstream hiện có nên chưa đư
 
 ## Giấy phép
 
-Code thuộc dự án được cấp phép theo **MIT**; xem [LICENSE](LICENSE) for scope. Bản quyền artwork và các quyền hiện có vẫn thuộc về tác giả gốc. Toàn bộ artwork trong cả hai giao diện, bao gồm ảnh do AI tạo và AI hỗ trợ, vẫn thuộc CC BY-NC-SA 4.0; **cấm sử dụng thương mại**; xem `NOTICE` và `LICENSE-ARTWORK` của mỗi giao diện. Ảnh nhúng trong source, CSS, hoặc bundle sinh ra vẫn nằm ngoài phạm vi MIT. Tài liệu bên thứ ba giữ giấy phép áp dụng; các quyền đã cấp cho phiên bản trước không bị thu hồi.
+Mã nguồn của dự án được cấp phép theo [MIT](LICENSE). Xem [NOTICE](NOTICE) để biết phạm vi áp dụng. Nội dung của bên thứ ba giữ nguyên giấy phép riêng. Các quyền đã cấp cho những phiên bản trước vẫn có hiệu lực.
 
-Khung sườn giao diện bắt nguồn từ [zhu1090093659/dsh-web-ui](https://github.com/zhu1090093659/dsh-web-ui); kho này chỉ phân phối giao diện hoàn chỉnh, không bao gồm khung sườn.
+Bản quyền thiết kế nhân vật, tranh minh họa, hình nền, biểu tượng và các tác phẩm mỹ thuật khác của cả hai giao diện vẫn thuộc về từng chủ sở hữu. Những tác phẩm này, kể cả hình ảnh do AI tạo hoặc có sự hỗ trợ của AI, vẫn theo giấy phép CC BY-NC-SA 4.0. **Cấm sử dụng cho mục đích thương mại.** Khi chia sẻ, phải ghi công đầy đủ, giữ nguyên thông báo giấy phép, nêu rõ các thay đổi và chia sẻ tác phẩm phái sinh theo cùng điều kiện. Các tác phẩm này vẫn nằm ngoài phạm vi MIT kể cả khi được chuyển đổi hoặc nhúng vào mã nguồn, CSS hay bản dựng.
+
+- Xưởng hầu biển sâu · [Ghi công](maid-atelier/NOTICE) · [Giấy phép mỹ thuật](maid-atelier/LICENSE-ARTWORK)
+- ORCA LINK · [Ghi công](orca-link/NOTICE) · [Giấy phép mỹ thuật](orca-link/LICENSE-ARTWORK)
+
+Khung sườn giao diện bắt nguồn từ [zhu1090093659/dsh-web-ui](https://github.com/zhu1090093659/dsh-web-ui). Kho này chỉ phân phối giao diện hoàn chỉnh, không bao gồm khung sườn.
+
+**Software code: MIT；Artwork: CC BY-NC-SA 4.0**

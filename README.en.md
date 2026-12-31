@@ -291,6 +291,13 @@ These PRs conflicted with the existing upstream implementation and were not merg
 
 ## License
 
-Project-owned code is licensed under **MIT**; see [LICENSE](LICENSE) for scope. Artwork copyright and existing permissions remain with the original authors. All artwork in both skins, including AI-generated and AI-assisted images, remains under CC BY-NC-SA 4.0; **commercial use is prohibited**; see each skin's `NOTICE` and `LICENSE-ARTWORK`. Images embedded in source, CSS, or generated bundles remain outside MIT. Third-party materials retain their applicable licenses, and permissions already granted for earlier versions are not revoked.
+Project-owned code is licensed under [MIT](LICENSE). See [NOTICE](NOTICE) for the scope. Third-party materials retain their own licenses, and permissions already granted for earlier versions remain in effect.
 
-The skin scaffolding originates from [zhu1090093659/dsh-web-ui](https://github.com/zhu1090093659/dsh-web-ui); this repository distributes finished skins only and does not include the scaffolding.
+The rights holders retain copyright in both skins’ character designs, illustrations, backgrounds, icons and other artwork, including AI-generated and AI-assisted images. This artwork remains under CC BY-NC-SA 4.0. **Commercial use is prohibited.** When sharing artwork, keep the full credits and license notices, indicate any changes and share adaptations under the same terms. Artwork remains outside MIT even when transformed or embedded in source code, CSS or generated bundles.
+
+- Maid Atelier · [Credits](maid-atelier/NOTICE) · [Artwork license](maid-atelier/LICENSE-ARTWORK)
+- ORCA LINK · [Credits](orca-link/NOTICE) · [Artwork license](orca-link/LICENSE-ARTWORK)
+
+The skins use scaffolding from [zhu1090093659/dsh-web-ui](https://github.com/zhu1090093659/dsh-web-ui). This repository distributes only the finished skins and does not include the scaffolding.
+
+**Software code: MIT；Artwork: CC BY-NC-SA 4.0**

@@ -289,6 +289,13 @@ document.documentElement.outerHTML.match(/\/plugins\/@smalltailqwq\/[^"'\s]+/g) 
 
 ## 许可
 
-项目自有代码采用 **MIT**，许可范围见 [LICENSE](LICENSE)。美术资源保留原作者版权与既有授权：两套皮肤的全部美术（包括 AI 生成及加工的图片）按 CC BY-NC-SA 4.0 使用，**禁止商业性使用**，署名链见各自 `NOTICE`，许可正文见 `LICENSE-ARTWORK`。图片即使嵌入源码、CSS 或构建产物，也不属于 MIT 授权范围。第三方材料保留其适用许可；历史版本已授出的权限不因本说明而撤销。
+项目自有代码采用 [MIT](LICENSE)，许可范围见 [NOTICE](NOTICE)。第三方材料沿用各自的许可，历史版本已授出的权限继续有效。
+
+两套皮肤的角色形象、立绘、背景、图标等美术资源（含 AI 生成或辅助制作的图片）版权归各自权利人所有，沿用 CC BY-NC-SA 4.0，**禁止商业性使用**。分享时须保留完整署名和许可声明，注明所作修改，并以相同方式共享改编作品。美术资源即使经过转换或嵌入源码、CSS 和构建产物，也不属于 MIT 授权范围。
+
+- 深海女仆工坊 · [创作署名](maid-atelier/NOTICE) · [美术许可](maid-atelier/LICENSE-ARTWORK)
+- 虎鲸链路 · [创作署名](orca-link/NOTICE) · [美术许可](orca-link/LICENSE-ARTWORK)
 
 皮肤工程脚手架来自 [zhu1090093659/dsh-web-ui](https://github.com/zhu1090093659/dsh-web-ui)，本仓库仅分发皮肤成品，不包含脚手架。
+
+**Software code: MIT；Artwork: CC BY-NC-SA 4.0**
